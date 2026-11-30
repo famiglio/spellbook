@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": ["../base.json", "../layers/emit.json"],
+  "compilerOptions": {
+    "composite": true,
+    "tsBuildInfoFile": "${configDir}/dist/tsconfig.tsbuildinfo",
+    "declaration": true,
+    "declarationMap": true
+  }
+}

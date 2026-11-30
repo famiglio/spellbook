@@ -1,0 +1,6 @@
+{
+  "extends": [
+    "@famiglio/typescript-config/check/express.json",
+    "@famiglio/typescript-config/test/playwright.json"
+  ]
+}

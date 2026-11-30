@@ -1,0 +1,6 @@
+{
+  "extends": [
+    "@famiglio/typescript-config/check/react-library.json",
+    "@famiglio/typescript-config/test/jest.json"
+  ]
+}

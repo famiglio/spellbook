@@ -1,0 +1,21 @@
+/**
+ * @file Prettier configuration for projects that use Tailwind CSS.
+ */
+
+import type { Config } from 'prettier';
+
+import { mergeConfigs } from '../merge.js';
+import { plugins } from '../plugins.js';
+import { recommended } from './recommended.js';
+
+/**
+ * The recommended configuration with `prettier-plugin-tailwindcss`, which sorts
+ * Tailwind CSS classes. Install `prettier-plugin-tailwindcss` next to this
+ * package. To combine it with another configuration, use {@link mergeConfigs},
+ * which keeps this plugin last.
+ */
+export const tailwind: Config = mergeConfigs(recommended, {
+  plugins: [plugins.tailwindcss],
+});
+
+export default tailwind;

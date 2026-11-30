@@ -1,0 +1,5 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "include": ["${configDir}/**/*"],
+  "exclude": ["${configDir}/node_modules"]
+}

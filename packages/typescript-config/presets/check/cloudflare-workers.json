@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": [
+    "../base.json",
+    "../layers/bundler.json",
+    "../layers/check.json",
+    "../layers/check-files.json"
+  ],
+  "compilerOptions": {
+    "types": []
+  },
+  "include": ["${configDir}/worker-configuration.d.ts", "${configDir}/src/**/*"]
+}

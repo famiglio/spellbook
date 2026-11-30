@@ -1,0 +1,32 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
+  "baseBranch": "main",
+  "access": "public",
+  "format": "auto",
+  "changelog": [
+    "@changesets/changelog-github",
+    {
+      "repo": "famiglio/spellbook"
+    }
+  ],
+  "commit": false,
+  "ignore": [],
+  "fixed": [
+    [
+      "@famiglio/commitlint-config",
+      "@famiglio/cspell-config",
+      "@famiglio/cz-config",
+      "@famiglio/editorconfig",
+      "@famiglio/eslint-plugin",
+      "@famiglio/eslint-plugin-vuoto",
+      "@famiglio/prettier-config",
+      "@famiglio/shared-spells",
+      "@famiglio/sbx",
+      "@famiglio/typescript-config",
+      "@famiglio/vscode-config",
+      "@famiglio/vuoto"
+    ]
+  ],
+  "linked": [],
+  "updateInternalDependencies": "patch"
+}

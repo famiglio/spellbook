@@ -1,0 +1,78 @@
+name: Publish to GitHub Packages
+
+# Publishes every package of the workspace to the GitHub Packages npm registry
+# (npm.pkg.github.com) when a version tag such as v1.2.3 is pushed. The
+# packages keep being published to npmjs.com with "pnpm release:publish".
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+# Never cancel a publish halfway: queue the next one instead.
+concurrency:
+  group: publish-github-packages
+  cancel-in-progress: false
+
+env:
+  # Git hooks are not needed in CI.
+  LEFTHOOK: 0
+  TURBO_TELEMETRY_DISABLED: 1
+
+jobs:
+  publish:
+    name: publish to npm.pkg.github.com
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      # pnpm version comes from "packageManager" in package.json
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      # All the packages share one version (the "fixed" group of
+      # .changeset/config.json), so the tag must match it.
+      - name: Check the tag
+        if: github.ref_type == 'tag'
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="v$(node -p "require('./packages/sbx/package.json').version")"
+          if [ "$TAG" != "$version" ]; then
+            echo "::error::Tag $TAG does not match the package version $version."
+            exit 1
+          fi
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Test
+        run: pnpm test
+
+      # Send the @famiglio scope to GitHub Packages for this job only. The
+      # token comes from the environment, so it is never written to disk.
+      - name: Use GitHub Packages
+        run: |
+          {
+            echo '@famiglio:registry=https://npm.pkg.github.com'
+            echo '//npm.pkg.github.com/:_authToken=${{ secrets.NODE_AUTH_TOKEN }}'
+          } >> .npmrc
+
+      # pnpm skips the packages whose version is already published, so the
+      # workflow can be run again safely. It replaces "workspace:*" and
+      # "catalog:" with real versions when it packs the packages.
+      - name: Publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm -r publish --no-git-checks

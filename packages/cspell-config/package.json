@@ -1,0 +1,76 @@
+{
+  "name": "@famiglio/cspell-config",
+  "version": "1.0.0",
+  "private": false,
+  "description": "A shareable CSpell configuration for spell-checking",
+  "keywords": [
+    "cspell",
+    "cspell-config",
+    "spellcheck",
+    "spellchecker"
+  ],
+  "homepage": "https://github.com/famiglio/spellbook#readme",
+  "bugs": {
+    "url": "https://github.com/famiglio/spellbook/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/famiglio/spellbook.git",
+    "directory": "packages/cspell-config"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Davide Di Criscito",
+    "email": "info@dcdavidev.me",
+    "url": "https://dcdavidev.me"
+  },
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./configs": {
+      "types": "./dist/configs/index.d.ts",
+      "import": "./dist/configs/index.js",
+      "default": "./dist/configs/index.js"
+    },
+    "./configs/recommended": {
+      "types": "./dist/configs/recommended.d.ts",
+      "import": "./dist/configs/recommended.js",
+      "default": "./dist/configs/recommended.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint:types": "tsc -p tsconfig.json && tsc -p tests",
+    "prepack": "node -e \"require('node:fs').copyFileSync('../../LICENSE', 'LICENSE')\"",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@famiglio/shared-spells": "workspace:*"
+  },
+  "devDependencies": {
+    "@cspell/cspell-types": "catalog:",
+    "@famiglio/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "@typescript/native": "catalog:",
+    "cspell": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "cspell": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

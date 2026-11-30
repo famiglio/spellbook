@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "paths": { "$lib": ["../src/lib"], "$lib/*": ["../src/lib/*"] },
+    "rootDirs": ["..", "./types"]
+  },
+  "include": ["ambient.d.ts", "../src/**/*.js", "../src/**/*.ts"]
+}

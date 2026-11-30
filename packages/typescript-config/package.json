@@ -1,0 +1,55 @@
+{
+  "name": "@famiglio/typescript-config",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Shareable tsconfig presets for Node.js, React, Vite, Next.js, Astro, SvelteKit and Cloudflare Workers projects",
+  "keywords": [
+    "typescript",
+    "tsconfig",
+    "configuration"
+  ],
+  "license": "MIT",
+  "exports": {
+    "./package.json": "./package.json",
+    "./base.json": "./presets/base.json",
+    "./build/express.json": "./presets/build/express.json",
+    "./build/node-app.json": "./presets/build/node-app.json",
+    "./build/node-library-bundled.json": "./presets/build/node-library-bundled.json",
+    "./build/node-library.json": "./presets/build/node-library.json",
+    "./build/node-native.json": "./presets/build/node-native.json",
+    "./build/react-library.json": "./presets/build/react-library.json",
+    "./check/astro.json": "./presets/check/astro.json",
+    "./check/cloudflare-workers.json": "./presets/check/cloudflare-workers.json",
+    "./check/express.json": "./presets/check/express.json",
+    "./check/nextjs.json": "./presets/check/nextjs.json",
+    "./check/node-app.json": "./presets/check/node-app.json",
+    "./check/node-library.json": "./presets/check/node-library.json",
+    "./check/node-native.json": "./presets/check/node-native.json",
+    "./check/react-app.json": "./presets/check/react-app.json",
+    "./check/react-library.json": "./presets/check/react-library.json",
+    "./check/sveltekit.json": "./presets/check/sveltekit.json",
+    "./check/vite-node.json": "./presets/check/vite-node.json",
+    "./test/jest.json": "./presets/test/jest.json",
+    "./test/node-test.json": "./presets/test/node-test.json",
+    "./test/playwright.json": "./presets/test/playwright.json",
+    "./test/vitest-globals.json": "./presets/test/vitest-globals.json",
+    "./test/vitest.json": "./presets/test/vitest.json"
+  },
+  "files": [
+    "LICENSE",
+    "presets/**/*.json"
+  ],
+  "scripts": {
+    "prepack": "node -e \"require('node:fs').copyFileSync('../../LICENSE', 'LICENSE')\"",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@typescript/native": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

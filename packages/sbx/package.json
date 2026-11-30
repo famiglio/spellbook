@@ -1,0 +1,79 @@
+{
+  "name": "@famiglio/sbx",
+  "version": "1.0.0",
+  "private": false,
+  "description": "The spellbook command-line interface: sets up the spellbook configurations in a project",
+  "keywords": [
+    "cli",
+    "spellbook",
+    "spellbookx",
+    "sbx",
+    "init",
+    "eslint",
+    "prettier",
+    "cspell",
+    "commitlint",
+    "czg",
+    "editorconfig",
+    "vscode"
+  ],
+  "homepage": "https://github.com/famiglio/spellbook#readme",
+  "bugs": {
+    "url": "https://github.com/famiglio/spellbook/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/famiglio/spellbook.git",
+    "directory": "packages/sbx"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Davide Di Criscito",
+    "email": "info@dcdavidev.me",
+    "url": "https://dcdavidev.me"
+  },
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "sbx": "./dist/cli.js",
+    "spellbookx": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint:types": "tsc -p tsconfig.json && tsc -p tests",
+    "prepack": "node -e \"require('node:fs').copyFileSync('../../LICENSE', 'LICENSE')\"",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@famiglio/shared-spells": "workspace:*",
+    "chalk": "catalog:",
+    "jsonc-parser": "catalog:",
+    "yaml": "catalog:"
+  },
+  "devDependencies": {
+    "@famiglio/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "@typescript/native": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

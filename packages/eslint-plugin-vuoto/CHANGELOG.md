@@ -1,0 +1,1 @@
+# @famiglio/eslint-plugin-vuoto

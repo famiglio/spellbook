@@ -1,0 +1,47 @@
+/**
+ * @file Main entry point for `@famiglio/sbx`.
+ * Exports the functions that the commands call, so that they can be run from
+ * code and tested.
+ */
+
+export { init, INIT_HELP_TEXT } from './commands/init.js';
+export type { Context, Exec } from './context.js';
+export { processContext, spawnExec } from './context.js';
+export type { LefthookOptions } from './lefthook.js';
+export { buildLefthookConfig } from './lefthook.js';
+export { mergeEditorconfig } from './merge/editorconfig.js';
+export { mergeJson } from './merge/json.js';
+export { createLinesMerge } from './merge/lines.js';
+export type { Merge, MergeOptions } from './merge/types.js';
+export { mergeYaml } from './merge/yaml.js';
+export type { MessageKind, MessageStyle } from './output.js';
+export { formatHelp, formatMessage, MESSAGE_STYLES } from './output.js';
+export type { Command } from './package-manager.js';
+export {
+  getExecCommand,
+  getInstallCommand,
+  getPackageManager,
+  getRunCommand,
+  LOCK_FILES,
+} from './package-manager.js';
+export type { PnpmListSettings } from './pnpm-workspace.js';
+export {
+  findPnpmWorkspace,
+  mergePnpmSettings,
+  PNPM_WORKSPACE_FILE,
+} from './pnpm-workspace.js';
+export {
+  COMMAND_ALIAS,
+  COMMAND_NAME,
+  getVersion,
+  HELP_TEXT,
+  run,
+} from './run.js';
+export type {
+  GenerateOptions,
+  Tool,
+  ToolFile,
+  ToolFileSource,
+  ToolName,
+} from './tools.js';
+export { isToolName, TOOL_NAMES, TOOLS } from './tools.js';

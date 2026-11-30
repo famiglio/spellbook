@@ -1,0 +1,6 @@
+!presets/**/*
+!presets/build
+
+# Scratch folders of tests/compile.test.ts and tests/resolved-config.test.ts
+tests/.tmp/
+tests/.tmp-resolved/

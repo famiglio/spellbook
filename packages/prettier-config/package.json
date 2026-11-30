@@ -1,0 +1,154 @@
+{
+  "name": "@famiglio/prettier-config",
+  "version": "1.0.0",
+  "private": false,
+  "description": "A shareable Prettier configuration with plugins for package.json, shell, TOML, XML, properties and EditorConfig files, and configs for Astro, Svelte, Tailwind CSS, SQL and nginx",
+  "keywords": [
+    "prettier",
+    "prettier-config",
+    "formatter",
+    "code-style",
+    "astro",
+    "svelte",
+    "tailwindcss",
+    "sql",
+    "nginx"
+  ],
+  "homepage": "https://github.com/famiglio/spellbook#readme",
+  "bugs": {
+    "url": "https://github.com/famiglio/spellbook/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/famiglio/spellbook.git",
+    "directory": "packages/prettier-config"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Davide Di Criscito",
+    "email": "info@dcdavidev.me",
+    "url": "https://dcdavidev.me"
+  },
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./configs": {
+      "types": "./dist/configs/index.d.ts",
+      "import": "./dist/configs/index.js",
+      "default": "./dist/configs/index.js"
+    },
+    "./configs/astro": {
+      "types": "./dist/configs/astro.d.ts",
+      "import": "./dist/configs/astro.js",
+      "default": "./dist/configs/astro.js"
+    },
+    "./configs/multiline-arrays": {
+      "types": "./dist/configs/multiline-arrays.d.ts",
+      "import": "./dist/configs/multiline-arrays.js",
+      "default": "./dist/configs/multiline-arrays.js"
+    },
+    "./configs/nginx": {
+      "types": "./dist/configs/nginx.d.ts",
+      "import": "./dist/configs/nginx.js",
+      "default": "./dist/configs/nginx.js"
+    },
+    "./configs/recommended": {
+      "types": "./dist/configs/recommended.d.ts",
+      "import": "./dist/configs/recommended.js",
+      "default": "./dist/configs/recommended.js"
+    },
+    "./configs/sql": {
+      "types": "./dist/configs/sql.d.ts",
+      "import": "./dist/configs/sql.js",
+      "default": "./dist/configs/sql.js"
+    },
+    "./configs/svelte": {
+      "types": "./dist/configs/svelte.d.ts",
+      "import": "./dist/configs/svelte.js",
+      "default": "./dist/configs/svelte.js"
+    },
+    "./configs/tailwind": {
+      "types": "./dist/configs/tailwind.d.ts",
+      "import": "./dist/configs/tailwind.js",
+      "default": "./dist/configs/tailwind.js"
+    },
+    "./prettierignore": {
+      "types": "./dist/prettierignore.d.ts",
+      "import": "./dist/prettierignore.js",
+      "default": "./dist/prettierignore.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint:types": "tsc -p tsconfig.json && tsc -p tests",
+    "prepack": "node -e \"require('node:fs').copyFileSync('../../LICENSE', 'LICENSE')\"",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@famiglio/shared-spells": "workspace:*",
+    "@prettier/plugin-xml": "catalog:",
+    "prettier-plugin-ini": "catalog:",
+    "prettier-plugin-packagejson": "catalog:",
+    "prettier-plugin-properties": "catalog:",
+    "prettier-plugin-sh": "catalog:",
+    "prettier-plugin-toml": "catalog:"
+  },
+  "devDependencies": {
+    "@famiglio/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "@typescript/native": "catalog:",
+    "prettier": "catalog:",
+    "prettier-plugin-astro": "catalog:",
+    "prettier-plugin-multiline-arrays": "catalog:",
+    "prettier-plugin-nginx": "catalog:",
+    "prettier-plugin-sql": "catalog:",
+    "prettier-plugin-svelte": "catalog:",
+    "prettier-plugin-tailwindcss": "catalog:",
+    "svelte": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "prettier": "catalog:",
+    "prettier-plugin-astro": "catalog:",
+    "prettier-plugin-multiline-arrays": "catalog:",
+    "prettier-plugin-nginx": "catalog:",
+    "prettier-plugin-sql": "catalog:",
+    "prettier-plugin-svelte": "catalog:",
+    "prettier-plugin-tailwindcss": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "prettier-plugin-astro": {
+      "optional": true
+    },
+    "prettier-plugin-multiline-arrays": {
+      "optional": true
+    },
+    "prettier-plugin-nginx": {
+      "optional": true
+    },
+    "prettier-plugin-sql": {
+      "optional": true
+    },
+    "prettier-plugin-svelte": {
+      "optional": true
+    },
+    "prettier-plugin-tailwindcss": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

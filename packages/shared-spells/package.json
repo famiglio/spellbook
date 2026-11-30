@@ -1,0 +1,88 @@
+{
+  "name": "@famiglio/shared-spells",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Shared building blocks for spellbook configs, such as standard ignore glob patterns",
+  "keywords": [
+    "spellbook",
+    "ignores",
+    "glob",
+    "shared-config"
+  ],
+  "homepage": "https://github.com/famiglio/spellbook#readme",
+  "bugs": {
+    "url": "https://github.com/famiglio/spellbook/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/famiglio/spellbook.git",
+    "directory": "packages/shared-spells"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Davide Di Criscito",
+    "email": "info@dcdavidev.me",
+    "url": "https://dcdavidev.me"
+  },
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./commit-types": {
+      "types": "./dist/commit-types.d.ts",
+      "import": "./dist/commit-types.js",
+      "default": "./dist/commit-types.js"
+    },
+    "./discover-workspace-scopes": {
+      "types": "./dist/discover-workspace-scopes.d.ts",
+      "import": "./dist/discover-workspace-scopes.js",
+      "default": "./dist/discover-workspace-scopes.js"
+    },
+    "./get-workspace-scopes-description": {
+      "types": "./dist/get-workspace-scopes-description.d.ts",
+      "import": "./dist/get-workspace-scopes-description.js",
+      "default": "./dist/get-workspace-scopes-description.js"
+    },
+    "./ignores": {
+      "types": "./dist/ignores.d.ts",
+      "import": "./dist/ignores.js",
+      "default": "./dist/ignores.js"
+    },
+    "./imports": {
+      "types": "./dist/imports.d.ts",
+      "import": "./dist/imports.js",
+      "default": "./dist/imports.js"
+    },
+    "./workspace-scopes": {
+      "types": "./dist/workspace-scopes.d.ts",
+      "import": "./dist/workspace-scopes.js",
+      "default": "./dist/workspace-scopes.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint:types": "tsc -p tsconfig.json && tsc -p tests",
+    "prepack": "node -e \"require('node:fs').copyFileSync('../../LICENSE', 'LICENSE')\"",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@famiglio/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "@typescript/native": "catalog:",
+    "vitest": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

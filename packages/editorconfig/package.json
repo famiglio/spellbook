@@ -1,0 +1,43 @@
+{
+  "name": "@famiglio/editorconfig",
+  "version": "1.0.0",
+  "private": false,
+  "description": "A shareable EditorConfig file with the indentation and line rules of the spellbook configs",
+  "keywords": [
+    "editorconfig",
+    "editor",
+    "indentation",
+    "configuration"
+  ],
+  "homepage": "https://github.com/famiglio/spellbook#readme",
+  "bugs": {
+    "url": "https://github.com/famiglio/spellbook/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/famiglio/spellbook.git",
+    "directory": "packages/editorconfig"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Davide Di Criscito",
+    "email": "info@dcdavidev.me",
+    "url": "https://dcdavidev.me"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./.editorconfig": "./.editorconfig",
+    "./editorconfig": "./.editorconfig"
+  },
+  "files": [
+    "LICENSE",
+    ".editorconfig"
+  ],
+  "scripts": {
+    "prepack": "node -e \"const { copyFileSync } = require('node:fs'); copyFileSync('../../LICENSE', 'LICENSE'); copyFileSync('../../.editorconfig', '.editorconfig')\"",
+    "postpack": "node -e \"const { rmSync } = require('node:fs'); for (const file of ['.editorconfig']) rmSync(file, { force: true })\""
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

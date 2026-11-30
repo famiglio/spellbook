@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": [
+    "../base.json",
+    "../layers/dom.json",
+    "../layers/bundler.json",
+    "../layers/check.json"
+  ],
+  "compilerOptions": {
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "allowJs": true,
+    "jsx": "preserve",
+    "incremental": true
+  },
+  "include": [
+    "${configDir}/next-env.d.ts",
+    "${configDir}/**/*.ts",
+    "${configDir}/**/*.tsx",
+    "${configDir}/.next/types/**/*.ts"
+  ],
+  "exclude": [
+    "${configDir}/node_modules",
+    "${configDir}/tests",
+    "${configDir}/e2e"
+  ]
+}
