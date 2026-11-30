@@ -21,6 +21,7 @@ export const words: string[] = [
   'distros',
   'dotenvx',
   'drpx',
+  'dropdx',
   'eneedauth',
   'eotp',
   'esmock',
