@@ -58,6 +58,14 @@ const explorer = cosmiconfig('vuoto', {
   },
 });
 
+/**
+ * Clear the cached config searches and loads, so that the next load reads the
+ * files on disk again. Call it after a config file is created or changed.
+ */
+export function clearVuotoConfigCache(): void {
+  explorer.clearCaches();
+}
+
 export interface LoadedVuotoConfig {
   filepath: string;
   ignore: string[];

@@ -74,7 +74,7 @@ Options:
   -h, --help            display help for command
 
 Commands:
-  init [options]        create a .config/vuoto.json configuration file
+  init [options]        create a .config/vuoto.yml configuration file
 ```
 
 ### Examples
@@ -101,7 +101,7 @@ vuoto --silent
 # Use a config file in another place
 vuoto --config configs/vuoto.json
 
-# Generate a .config/vuoto.json file
+# Generate a .config/vuoto.yml file
 vuoto init
 ```
 
@@ -151,14 +151,15 @@ To use a file in another place, pass `--config <path>`. Vuoto then loads that fi
 | `ignore`       | `string[]` | `[]`    | Paths and globs to skip, on top of the built-in ignores and `.gitignore`.                                |
 | `useGitIgnore` | `boolean`  | `true`  | Read ignore patterns from the root `.gitignore`. `--use-gitignore` and `--no-use-gitignore` override it. |
 
-Example `.config/vuoto.json`:
+Example `.config/vuoto.yml`:
 
-```json
-{
-  "$schema": "../node_modules/@famiglio/vuoto/schemas/vuoto.schema.json",
-  "ignore": ["dist/**", "build/**", "*.min.js"],
-  "useGitIgnore": true
-}
+```yaml
+# yaml-language-server: $schema=../node_modules/@famiglio/vuoto/schemas/vuoto.schema.json
+ignore:
+  - dist/**
+  - build/**
+  - '*.min.js'
+useGitIgnore: true
 ```
 
 The same config in `package.json`:
@@ -171,9 +172,9 @@ The same config in `package.json`:
 }
 ```
 
-Create `.config/vuoto.json` with `vuoto init`. It does nothing if a config already exists; `vuoto init --force` overwrites `.config/vuoto.json`.
+Create `.config/vuoto.yml` with `vuoto init`. It does nothing if a config already exists; `vuoto init --force` overwrites `.config/vuoto.yml`.
 
-The package ships JSON and YAML versions of the config schema: [`schemas/vuoto.schema.json`](../../schemas/vuoto.schema.json) and [`schemas/vuoto.schema.yml`](../../schemas/vuoto.schema.yml). Point `$schema` at the installed copy, as above, to validate a JSON config in your editor.
+The package ships JSON and YAML versions of the config schema: [`schemas/vuoto.schema.json`](../../schemas/vuoto.schema.json) and [`schemas/vuoto.schema.yml`](../../schemas/vuoto.schema.yml). The first line of the YAML example points editors that use the YAML language server, such as VS Code with the Red Hat YAML extension, at the installed copy. In a JSON config, set `"$schema": "../node_modules/@famiglio/vuoto/schemas/vuoto.schema.json"` instead.
 
 ### Git Integration
 
@@ -270,7 +271,7 @@ console.log(`Has remaining issues: ${result.hasIssues}`);
 
 ### `initConfig(cwd?, options?)`
 
-Create a `.config/vuoto.json` configuration file programmatically.
+Create a `.config/vuoto.yml` configuration file programmatically.
 
 ```typescript
 import { initConfig } from '@famiglio/vuoto';

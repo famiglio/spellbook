@@ -31,8 +31,8 @@ Run it once without installing: `npx @famiglio/vuoto`. The installed command is 
 | Check quietly (exit code 1 on issues)  | `pnpm exec vuoto --silent`                                  |
 | Scan files that `.gitignore` excludes  | `pnpm exec vuoto "dist/**/*.js" --no-use-gitignore`         |
 | Use a config file in another place     | `pnpm exec vuoto --config configs/vuoto.json`               |
-| Create `.config/vuoto.json`            | `pnpm exec vuoto init`                                      |
-| Overwrite `.config/vuoto.json`         | `pnpm exec vuoto init --force`                              |
+| Create `.config/vuoto.yml`             | `pnpm exec vuoto init`                                      |
+| Overwrite `.config/vuoto.yml`          | `pnpm exec vuoto init --force`                              |
 
 Flags: `--fix`, `-c, --check` (the default), `--exclude <globs...>`, `--config <path>`, `--use-gitignore`, `--no-use-gitignore` (alias `--no-gitignore`), `--verbose`, `--silent`, `-v, --version`, `-h, --help`.
 
@@ -64,15 +64,16 @@ vuoto looks in the current folder and uses the first config it finds:
 | `ignore`       | `string[]` | `[]`    | Globs to skip, on top of the built-in ignores and `.gitignore`.                     |
 | `useGitIgnore` | `boolean`  | `true`  | Read the root `.gitignore`. `--use-gitignore` and `--no-use-gitignore` override it. |
 
-```json
-{
-  "$schema": "../node_modules/@famiglio/vuoto/schemas/vuoto.schema.json",
-  "ignore": ["dist/**", "build/**", "*.min.js"],
-  "useGitIgnore": true
-}
+```yaml
+# yaml-language-server: $schema=../node_modules/@famiglio/vuoto/schemas/vuoto.schema.json
+ignore:
+  - dist/**
+  - build/**
+  - '*.min.js'
+useGitIgnore: true
 ```
 
-New configs go in `.config/vuoto.json` (`pnpm exec vuoto init`). Keep an existing config where it is, and edit it there.
+New configs go in `.config/vuoto.yml` (`pnpm exec vuoto init`). Keep an existing config where it is, and edit it there.
 
 Write `.gitignore` entries that vuoto should follow as globs, such as `dist/**`: a bare folder entry such as `dist/` is not applied.
 
@@ -104,7 +105,7 @@ const result = await runNormalize({
 // result.totalFiles, result.fixedCount, result.issuesCount, result.files
 ```
 
-`initConfig(cwd, { force })` creates `.config/vuoto.json`. `runNormalize` also takes `config` (a config path) and `gitignore` (overrides `useGitIgnore`). The character patterns and names are exported from `@famiglio/vuoto/consts`.
+`initConfig(cwd, { force })` creates `.config/vuoto.yml`. `runNormalize` also takes `config` (a config path) and `gitignore` (overrides `useGitIgnore`). The character patterns and names are exported from `@famiglio/vuoto/consts`.
 
 ## 6. CI and Git Hooks
 

@@ -5,7 +5,10 @@ import chalk from 'chalk';
 
 import { VUOTO_CONFIG_FILENAME } from '../consts.js';
 import { isNodeError } from '../helpers/instance-of-node-error.js';
-import { loadVuotoConfig } from '../helpers/load-config.js';
+import {
+  clearVuotoConfigCache,
+  loadVuotoConfig,
+} from '../helpers/load-config.js';
 import type { InitConfigOptions } from '../types/index.js';
 
 /* eslint-disable unicorn/prefer-options-parameter -- Preserve the existing public API. */
@@ -23,13 +26,16 @@ export interface InitConfigResult {
   path: string;
 }
 
-const DEFAULT_VUOTO_CONFIG_TEMPLATE = `{
-  "ignore": []
-}
+/**
+ * Content of a new `.config/vuoto.yml` file. The first line points editors with
+ * the YAML language server to the schema of the installed package.
+ */
+const DEFAULT_VUOTO_CONFIG_TEMPLATE = `# yaml-language-server: $schema=../node_modules/@famiglio/vuoto/schemas/vuoto.schema.json
+ignore: []
 `;
 
 /**
- * Initialize a Vuoto JSON config file in the target directory.
+ * Initialize a Vuoto YAML config file, `.config/vuoto.yml`, in the target directory.
  * @param cwd Current working directory (defaults to process.cwd()).
  * @param options Configuration options.
  * @returns Object indicating if created and file path.
@@ -69,6 +75,7 @@ export async function initConfig(
 
   await fsp.mkdir(path.dirname(targetPath), { recursive: true });
   await fsp.writeFile(targetPath, DEFAULT_VUOTO_CONFIG_TEMPLATE, 'utf8');
+  clearVuotoConfigCache();
 
   if (!silent) {
     console.log(

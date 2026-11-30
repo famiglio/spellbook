@@ -28,8 +28,8 @@ program
 // Subcommand: init
 program
   .command('init')
-  .description('create a .config/vuoto.json configuration file')
-  .option('-f, --force', 'overwrite the .config/vuoto.json file')
+  .description('create a .config/vuoto.yml configuration file')
+  .option('-f, --force', 'overwrite the .config/vuoto.yml file')
   .option('--silent', 'suppress all output')
   .action(async (options: { force?: boolean; silent?: boolean }) => {
     try {
@@ -86,11 +86,11 @@ ${chalk.bold('Examples:')}
   ${chalk.gray('# Use a config file in another place')}
   ${chalk.cyanBright('$ vuoto --config configs/vuoto.json')}
 
-  ${chalk.gray('# Scaffold a .config/vuoto.json file')}
+  ${chalk.gray('# Scaffold a .config/vuoto.yml file')}
   ${chalk.cyanBright('$ vuoto init')}
 
 ${chalk.bold('Configuration:')}
-  Add an ${chalk.cyanBright('ignore')} array to .config/vuoto.json (or .config/vuoto.*,
+  Add an ${chalk.cyanBright('ignore')} array to .config/vuoto.yml (or .config/vuoto.*,
   a "vuoto" key in package.json, .vuotorc, vuoto.config.*), or pass --config.
   Vuoto also respects the root ${chalk.cyanBright('.gitignore')} file. Turn it off with
   ${chalk.cyanBright('"useGitIgnore": false')} in the config or ${chalk.cyanBright('--no-use-gitignore')}.

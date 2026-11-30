@@ -35,7 +35,7 @@ export const DEFAULT_IGNORES: string[] = [
  * Default path of the Vuoto configuration file, relative to the project root.
  * `vuoto init` creates it.
  */
-export const VUOTO_CONFIG_FILENAME = '.config/vuoto.json';
+export const VUOTO_CONFIG_FILENAME = '.config/vuoto.yml';
 
 /**
  * @deprecated Vuoto now reads ignore patterns from its configuration file.

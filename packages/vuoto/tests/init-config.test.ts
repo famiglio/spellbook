@@ -5,6 +5,7 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { initConfig } from '../src/actions/init-config.js';
+import { loadVuotoConfig } from '../src/helpers/load-config.js';
 
 describe('initConfig', () => {
   let cwd: string;
@@ -17,15 +18,39 @@ describe('initConfig', () => {
     await fsp.rm(cwd, { force: true, recursive: true });
   });
 
-  it('creates .config/vuoto.json when no config exists', async () => {
+  it('creates .config/vuoto.yml when no config exists', async () => {
     const result = await initConfig(cwd, { silent: true });
 
     expect(result).toEqual({
       created: true,
-      path: path.join(cwd, '.config', 'vuoto.json'),
+      path: path.join(cwd, '.config', 'vuoto.yml'),
     });
+    await expect(loadVuotoConfig(cwd)).resolves.toEqual({
+      filepath: result.path,
+      ignore: [],
+    });
+  });
+
+  it('points the new config to the schema of the installed package', async () => {
+    const result = await initConfig(cwd, { silent: true });
+
     const configContent = await fsp.readFile(result.path, 'utf8');
-    expect(JSON.parse(configContent)).toEqual({ ignore: [] });
+    expect(configContent.split('\n', 1)[0]).toBe(
+      '# yaml-language-server: $schema=../node_modules/@famiglio/vuoto/schemas/vuoto.schema.json',
+    );
+  });
+
+  it('does not overwrite an existing .config/vuoto.yml when force is false', async () => {
+    const configPath = path.join(cwd, '.config', 'vuoto.yml');
+    await fsp.mkdir(path.dirname(configPath));
+    await fsp.writeFile(configPath, 'ignore:\n  - existing/**\n', 'utf8');
+
+    const result = await initConfig(cwd, { silent: true });
+
+    expect(result).toEqual({ created: false, path: configPath });
+    await expect(fsp.readFile(configPath, 'utf8')).resolves.toBe(
+      'ignore:\n  - existing/**\n',
+    );
   });
 
   it('does not overwrite an existing supported config when force is false', async () => {
@@ -44,23 +69,25 @@ describe('initConfig', () => {
       path: path.join(existingPath, 'vuoto.toml'),
     });
     await expect(
-      fsp.access(path.join(existingPath, 'vuoto.json')),
+      fsp.access(path.join(existingPath, 'vuoto.yml')),
     ).rejects.toThrow();
   });
 
-  it('overwrites .config/vuoto.json when force is true', async () => {
-    const configPath = path.join(cwd, '.config', 'vuoto.json');
+  it('overwrites .config/vuoto.yml when force is true', async () => {
+    const configPath = path.join(cwd, '.config', 'vuoto.yml');
     await fsp.mkdir(path.dirname(configPath));
-    await fsp.writeFile(configPath, '{"ignore":["existing/**"]}', 'utf8');
+    await fsp.writeFile(configPath, 'ignore:\n  - existing/**\n', 'utf8');
 
     const result = await initConfig(cwd, { force: true, silent: true });
 
     expect(result).toEqual({ created: true, path: configPath });
-    const configContent = await fsp.readFile(configPath, 'utf8');
-    expect(JSON.parse(configContent)).toEqual({ ignore: [] });
+    await expect(loadVuotoConfig(cwd)).resolves.toEqual({
+      filepath: configPath,
+      ignore: [],
+    });
   });
 
-  it('does not create .config/vuoto.json when package.json has a vuoto key', async () => {
+  it('does not create .config/vuoto.yml when package.json has a vuoto key', async () => {
     await fsp.writeFile(
       path.join(cwd, 'package.json'),
       '{"name":"demo","vuoto":{"ignore":["dist/**"]}}',
