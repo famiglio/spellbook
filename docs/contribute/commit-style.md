@@ -65,7 +65,7 @@ The emoji is optional: Commitlint accepts messages with or without it.
 
 The scope is optional. The valid scopes are found when the configuration is loaded, by asking pnpm for the workspace packages, so a new package becomes a valid scope automatically:
 
-- The package names: `@famiglio/commitlint-config`, `@famiglio/cspell-config`, `@famiglio/cz-config`, `@famiglio/editorconfig`, `@famiglio/eslint-plugin`, `@famiglio/eslint-plugin-vuoto`, `@famiglio/prettier-config`, `@famiglio/shared-spells`, `@famiglio/sbx`, `@famiglio/typescript-config`, `@famiglio/vscode-config` and `@famiglio/vuoto`.
+- The package names: `@famiglio/commitlint-config`, `@famiglio/cspell-config`, `@famiglio/cz-config`, `@famiglio/drpx`, `@famiglio/editorconfig`, `@famiglio/eslint-plugin`, `@famiglio/eslint-plugin-vuoto`, `@famiglio/prettier-config`, `@famiglio/shared-spells`, `@famiglio/sbx`, `@famiglio/typescript-config`, `@famiglio/vscode-config` and `@famiglio/vuoto`.
 - `release`: reserved for release commits. Do not use it for other commits.
 
 Leave the scope out when a commit changes files in the repository root, such as `turbo.json` or the root `package.json`, or the documentation in `docs/`.

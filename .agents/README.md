@@ -4,9 +4,9 @@
 
 ## Skills
 
-| Skill                           | Package                          | Use it to                                                                                               |
-| ------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `spellbook-setup`               | `@famiglio/sbx`          | Set up the whole suite with `sbx init`: ESLint, Prettier, CSpell, Commitlint, czg, Lefthook.            |
+| Skill                           | Package                         | Use it to                                                                                               |
+| ------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `spellbook-setup`               | `@famiglio/sbx`                 | Set up the whole suite with `sbx init`: ESLint, Prettier, CSpell, Commitlint, czg, Lefthook.            |
 | `spellbook-eslint-plugin`       | `@famiglio/eslint-plugin`       | Choose and extend the ESLint flat configurations, and follow their rules.                               |
 | `spellbook-prettier-config`     | `@famiglio/prettier-config`     | Configure Prettier and its plugins, including the pnpm `publicHoistPattern`.                            |
 | `spellbook-cspell-config`       | `@famiglio/cspell-config`       | Configure CSpell, add project words and fix spelling problems.                                          |
@@ -17,6 +17,7 @@
 | `spellbook-vscode-config`       | `@famiglio/vscode-config`       | Add and update the `.vscode/` settings and extension recommendations.                                   |
 | `spellbook-shared-spells`       | `@famiglio/shared-spells`       | Use the shared ignores, import groups, commit types and workspace discovery.                            |
 | `spellbook-vuoto`               | `@famiglio/vuoto`               | Find and fix invisible Unicode whitespace in any file with the `vuoto` CLI or API, in CI and Git hooks. |
+| `spellbook-drpx`                | `@famiglio/drpx`                | Release and publish packages with the `drpx` CLI: version bumps, changelogs, npm and JSR.               |
 | `spellbook-eslint-plugin-vuoto` | `@famiglio/eslint-plugin-vuoto` | Report and fix invisible Unicode whitespace in JavaScript and TypeScript with ESLint.                   |
 
 Each skill is a `SKILL.md` file in [`skills/`](./skills).

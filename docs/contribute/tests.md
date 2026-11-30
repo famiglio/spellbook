@@ -54,17 +54,18 @@ The [Code Quality, Tests, and Build](../../.github/workflows/code-quality-and-te
 
 ## What the Tests Cover
 
-| Package                         | Tests                                                                                                                                                                 |
-| :------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@famiglio/shared-spells`       | Ignore patterns and import groups, commit types, and workspace discovery on temporary Bun workspaces and on this pnpm workspace.                                      |
-| `@famiglio/eslint-plugin`       | The import group builder, and the configurations linting code samples with the ESLint API.                                                                            |
-| `@famiglio/prettier-config`     | The configuration formatting files of a temporary project, with its overrides and plugins, and the ignore patterns with `prettier.getFileInfo`.                       |
-| `@famiglio/cspell-config`       | The dictionaries, ignores and custom words.                                                                                                                           |
-| `@famiglio/commitlint-config`   | The rules, linting valid and invalid commit messages with `@commitlint/lint`, and the prompt.                                                                         |
-| `@famiglio/cz-config`           | The prompt types, scopes and limits.                                                                                                                                  |
-| `@famiglio/typescript-config`   | The presets and layers and how they extend each other, sample projects compiled with TypeScript 6 and 7, and snapshots of the settings each preset resolves to.       |
-| `@famiglio/vuoto`               | Detection and normalization of each character, glob expansion, loading the configuration files and `.gitignore`, `vuoto init`, and checking and fixing files on disk. |
-| `@famiglio/eslint-plugin-vuoto` | The plugin and its presets, the rule options, and every rule reporting and fixing code samples with the ESLint `RuleTester`.                                          |
+| Package                         | Tests                                                                                                                                                                                   |
+| :------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@famiglio/shared-spells`       | Ignore patterns and import groups, commit types, and workspace discovery on temporary Bun workspaces and on this pnpm workspace.                                                        |
+| `@famiglio/eslint-plugin`       | The import group builder, and the configurations linting code samples with the ESLint API.                                                                                              |
+| `@famiglio/prettier-config`     | The configuration formatting files of a temporary project, with its overrides and plugins, and the ignore patterns with `prettier.getFileInfo`.                                         |
+| `@famiglio/cspell-config`       | The dictionaries, ignores and custom words.                                                                                                                                             |
+| `@famiglio/commitlint-config`   | The rules, linting valid and invalid commit messages with `@commitlint/lint`, and the prompt.                                                                                           |
+| `@famiglio/cz-config`           | The prompt types, scopes and limits.                                                                                                                                                    |
+| `@famiglio/typescript-config`   | The presets and layers and how they extend each other, sample projects compiled with TypeScript 6 and 7, and snapshots of the settings each preset resolves to.                         |
+| `@famiglio/vuoto`               | Detection and normalization of each character, glob expansion, loading the configuration files and `.gitignore`, `vuoto init`, and checking and fixing files on disk.                   |
+| `@famiglio/drpx`                | Configuration loading and schemas, SemVer and Conventional Commits bumps, `.npmrc` registry resolution, package discovery and sorting, release engines, JSR publishing and `drpx init`. |
+| `@famiglio/eslint-plugin-vuoto` | The plugin and its presets, the rule options, and every rule reporting and fixing code samples with the ESLint `RuleTester`.                                                            |
 
 ## Write Tests
 

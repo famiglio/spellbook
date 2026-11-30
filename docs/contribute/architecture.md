@@ -31,20 +31,21 @@ spellbook/
 
 ## Packages
 
-| Package                         | Role                                                                                                                                                                            |
-| :------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `@famiglio/sbx`                 | The `spellbookx` command-line interface, also installed as `sbx`.                                                                                                               |
-| `@famiglio/shared-spells`       | Shared data and helpers: ignore patterns, import groups, commit types and workspace discovery.                                                                                  |
-| `@famiglio/eslint-plugin`       | ESLint flat configurations.                                                                                                                                                     |
-| `@famiglio/prettier-config`     | Prettier configuration.                                                                                                                                                         |
-| `@famiglio/cspell-config`       | CSpell configuration.                                                                                                                                                           |
-| `@famiglio/commitlint-config`   | Commitlint configuration.                                                                                                                                                       |
-| `@famiglio/cz-config`           | czg prompt configuration.                                                                                                                                                       |
-| `@famiglio/typescript-config`   | `tsconfig` presets, published as plain JSON files.                                                                                                                              |
-| `@famiglio/editorconfig`        | EditorConfig file, copied from the root `.editorconfig` when the package is packed.                                                                                             |
-| `@famiglio/vscode-config`       | VS Code settings and extension recommendations, copied from the root `.vscode/` folder when the package is packed.                                                              |
-| `@famiglio/vuoto`               | The `vuoto` command-line interface and library, which find and fix invisible and unusual Unicode whitespace. It also ships the JSON and YAML schemas of its configuration file. |
-| `@famiglio/eslint-plugin-vuoto` | ESLint rules for the same characters, built on the character patterns of `@famiglio/vuoto`.                                                                                     |
+| Package                         | Role                                                                                                                                                                                                                                               |
+| :------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@famiglio/sbx`                 | The `spellbookx` command-line interface, also installed as `sbx`.                                                                                                                                                                                  |
+| `@famiglio/shared-spells`       | Shared data and helpers: ignore patterns, import groups, commit types and workspace discovery.                                                                                                                                                     |
+| `@famiglio/eslint-plugin`       | ESLint flat configurations.                                                                                                                                                                                                                        |
+| `@famiglio/prettier-config`     | Prettier configuration.                                                                                                                                                                                                                            |
+| `@famiglio/cspell-config`       | CSpell configuration.                                                                                                                                                                                                                              |
+| `@famiglio/commitlint-config`   | Commitlint configuration.                                                                                                                                                                                                                          |
+| `@famiglio/cz-config`           | czg prompt configuration.                                                                                                                                                                                                                          |
+| `@famiglio/typescript-config`   | `tsconfig` presets, published as plain JSON files.                                                                                                                                                                                                 |
+| `@famiglio/editorconfig`        | EditorConfig file, copied from the root `.editorconfig` when the package is packed.                                                                                                                                                                |
+| `@famiglio/vscode-config`       | VS Code settings and extension recommendations, copied from the root `.vscode/` folder when the package is packed.                                                                                                                                 |
+| `@famiglio/vuoto`               | The `vuoto` command-line interface and library, which find and fix invisible and unusual Unicode whitespace. It also ships the JSON and YAML schemas of its configuration file, copied from the root `schemas/` folder when the package is packed. |
+| `@famiglio/eslint-plugin-vuoto` | ESLint rules for the same characters, built on the character patterns of `@famiglio/vuoto`.                                                                                                                                                        |
+| `@famiglio/drpx`                | The `drpx` command-line interface and library, which version, tag and publish packages to npm and JSR. It also ships the JSON and YAML schemas of its configuration file, copied from the root `schemas/` folder when the package is packed.       |
 
 ### Dependencies Between Packages
 
@@ -55,9 +56,11 @@ shared-spells  ◄── eslint-plugin
                ◄── cspell-config
                ◄── commitlint-config
                ◄── cz-config
-               ◄── spellbookx
+               ◄── sbx
 
 vuoto  ◄── eslint-plugin-vuoto
+
+drpx  (no workspace runtime dependencies)
 
 prettier-config  (no workspace runtime dependencies)
 ```

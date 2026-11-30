@@ -173,7 +173,7 @@ The same config in `package.json`:
 
 Create `.config/vuoto.json` with `vuoto init`. It does nothing if a config already exists; `vuoto init --force` overwrites `.config/vuoto.json`.
 
-The package ships JSON and YAML versions of the config schema: [`schemas/vuoto.schema.json`](./schemas/vuoto.schema.json) and [`schemas/vuoto.schema.yaml`](./schemas/vuoto.schema.yaml). Point `$schema` at the installed copy, as above, to validate a JSON config in your editor.
+The package ships JSON and YAML versions of the config schema: [`schemas/vuoto.schema.json`](../../schemas/vuoto.schema.json) and [`schemas/vuoto.schema.yml`](../../schemas/vuoto.schema.yml). Point `$schema` at the installed copy, as above, to validate a JSON config in your editor.
 
 ### Git Integration
 

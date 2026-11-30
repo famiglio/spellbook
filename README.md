@@ -17,6 +17,7 @@
 | [`@famiglio/sbx`](./packages/sbx)                                 | The `spellbookx` (`sbx`) CLI: `sbx init` sets up the configs in a project.               |
 | [`@famiglio/shared-spells`](./packages/shared-spells)             | Shared ignore patterns, import groups, commit types and workspace discovery.             |
 | [`@famiglio/vuoto`](./packages/vuoto)                             | The `vuoto` CLI and API: finds and fixes invisible and unusual Unicode whitespace.       |
+| [`@famiglio/drpx`](./packages/drpx)                               | The `drpx` CLI and API: versions, tags and publishes packages to npm and JSR.            |
 | [`@famiglio/eslint-plugin-vuoto`](./packages/eslint-plugin-vuoto) | ESLint rules that report and fix invisible and unusual Unicode whitespace.               |
 
 Each package README explains how to install and use it.

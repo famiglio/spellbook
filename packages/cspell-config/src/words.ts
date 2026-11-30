@@ -7,6 +7,7 @@
  */
 export const words: string[] = [
   'auctor',
+  'bumpp',
   'bunfig',
   'bunx',
   'chackra',
@@ -19,6 +20,9 @@ export const words: string[] = [
   'dcdavidev',
   'distros',
   'dotenvx',
+  'drpx',
+  'eneedauth',
+  'eotp',
   'esmock',
   'famiglio',
   'feff',
@@ -37,6 +41,7 @@ export const words: string[] = [
   'pacman',
   'pitto',
   'pittorica',
+  'releaserc',
   'resx',
   'shadcn',
   'smol',
@@ -47,6 +52,7 @@ export const words: string[] = [
   'unrs',
   'unstub',
   'valtio',
+  'versionrc',
   'vuoto',
   'vuotoignore',
   'vuotorc',

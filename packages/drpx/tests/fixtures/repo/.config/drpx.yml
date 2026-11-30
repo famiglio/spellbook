@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../../../../schemas/drpx.schema.json
+# drpx release configuration
+conventionalCommits: true
+engine: auto
+skipBuild: false
+skipGit: false
+skipPublish: false
+allowDirty: false
