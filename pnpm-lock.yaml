@@ -207,6 +207,18 @@ catalogs:
     '@cspell/cspell-types':
       specifier: ^10.6.0
       version: 10.6.0
+    '@cspell/dict-de-de':
+      specifier: ^4.1.4
+      version: 4.1.4
+    '@cspell/dict-es-es':
+      specifier: ^3.0.9
+      version: 3.0.9
+    '@cspell/dict-fr-fr':
+      specifier: ^2.3.2
+      version: 2.3.2
+    '@cspell/dict-it-it':
+      specifier: ^3.1.7
+      version: 3.1.7
     '@eslint-react/eslint-plugin':
       specifier: ^5.30.7
       version: 5.30.7
@@ -471,6 +483,18 @@ importers:
 
   packages/cspell-config:
     dependencies:
+      '@cspell/dict-de-de':
+        specifier: 'catalog:'
+        version: 4.1.4
+      '@cspell/dict-es-es':
+        specifier: 'catalog:'
+        version: 3.0.9
+      '@cspell/dict-fr-fr':
+        specifier: 'catalog:'
+        version: 2.3.2
+      '@cspell/dict-it-it':
+        specifier: 'catalog:'
+        version: 3.1.7
       '@famiglio/shared-spells':
         specifier: workspace:*
         version: link:../shared-spells
@@ -560,6 +584,9 @@ importers:
       '@eslint/shell':
         specifier: 'catalog:'
         version: 0.1.2
+      '@famiglio/eslint-plugin-vuoto':
+        specifier: workspace:*
+        version: link:../eslint-plugin-vuoto
       '@famiglio/shared-spells':
         specifier: workspace:*
         version: link:../shared-spells
@@ -1130,6 +1157,9 @@ packages:
   '@cspell/dict-data-science@2.0.17':
     resolution: {integrity: sha512-6KuM1tXc1PROGu2VJjRMIkFI3lf/1c3ReFqbjV148m5w8SwNVej4Jp6nJa2f64xyaR5Z+LSRTr5RvDDJVovP8A==}
 
+  '@cspell/dict-de-de@4.1.4':
+    resolution: {integrity: sha512-ArZSaEppopoDYfCrk6FoZXOdIgFDRiQTbXeVv7/oom25+WpRqBtVNJWeoChbw+4PZVj/st5ERA6+WZNSwuaNqQ==}
+
   '@cspell/dict-django@4.1.7':
     resolution: {integrity: sha512-94LIxiF/StBTxDkmBhi1eoOX9D/B7gk6pabBvIZFh0gmREAU6ESqU2Wv/RfGARdueMQMPfOJka+vbtL4yKv0oA==}
 
@@ -1151,6 +1181,9 @@ packages:
   '@cspell/dict-en_us@4.4.43':
     resolution: {integrity: sha512-RK0zfFXSPi0G/zmV9YgUhS2xw9eTV/8DtQ+ouLIiRZ8ejWRt2zhAonu5di+qmIhzhQ62fg7d3tMz3WwRy82yJA==}
 
+  '@cspell/dict-es-es@3.0.9':
+    resolution: {integrity: sha512-OQG7g1th8Py73CKTLyJPeJKzwZXmlIvYA5wyoIGpWYsmDKR+cT3Mx0kCGjC3dnk5OO58WqjF5BZlRr3gqMRGjg==}
+
   '@cspell/dict-filetypes@3.0.18':
     resolution: {integrity: sha512-yU7RKD/x1IWmDLzWeiItMwgV+6bUcU/af23uS0+uGiFUbsY1qWV/D4rxlAAO6Z7no3J2z8aZOkYIOvUrJq0Rcw==}
 
@@ -1159,6 +1192,9 @@ packages:
 
   '@cspell/dict-fonts@4.0.6':
     resolution: {integrity: sha512-aR/0csY01dNb0A1tw/UmN9rKgHruUxsYsvXu6YlSBJFu60s26SKr/k1o4LavpHTQ+lznlYMqAvuxGkE4Flliqw==}
+
+  '@cspell/dict-fr-fr@2.3.2':
+    resolution: {integrity: sha512-cPNjlavSiMfH/bB/Zl5GEF+94s6C77mdvghvVsclco1Ly0VWN3EpH5L9EE3bDGLDpE7m9EnYfRs8TOfZugGrUg==}
 
   '@cspell/dict-fsharp@1.1.1':
     resolution: {integrity: sha512-imhs0u87wEA4/cYjgzS0tAyaJpwG7vwtC8UyMFbwpmtw+/bgss+osNfyqhYRyS/ehVCWL17Ewx2UPkexjKyaBA==}
@@ -1186,6 +1222,9 @@ packages:
 
   '@cspell/dict-html@4.0.16':
     resolution: {integrity: sha512-9B6/Cpb5YVcYgsEAlKudun1yd4ONllYS/ZibKLYea2apPR+l2vQdARnPrP9kTqa7NUNfRKl7m9Fb6k9rjimnow==}
+
+  '@cspell/dict-it-it@3.1.7':
+    resolution: {integrity: sha512-GquBAhKh/399WTFPH2aY2oRElKJX/XX3vF+zxRx34dCiG0z2/BDKiMzkFavl9u9Lmjx3FP2Vqf5Kxs5AuhSEeA==}
 
   '@cspell/dict-java@5.0.12':
     resolution: {integrity: sha512-qPSNhTcl7LGJ5Qp6VN71H8zqvRQK04S08T67knMq9hTA8U7G1sTKzLmBaDOFhq17vNX/+rT+rbRYp+B5Nwza1A==}
@@ -4527,6 +4566,8 @@ snapshots:
 
   '@cspell/dict-data-science@2.0.17': {}
 
+  '@cspell/dict-de-de@4.1.4': {}
+
   '@cspell/dict-django@4.1.7': {}
 
   '@cspell/dict-docker@1.1.17': {}
@@ -4541,11 +4582,15 @@ snapshots:
 
   '@cspell/dict-en_us@4.4.43': {}
 
+  '@cspell/dict-es-es@3.0.9': {}
+
   '@cspell/dict-filetypes@3.0.18': {}
 
   '@cspell/dict-flutter@1.1.1': {}
 
   '@cspell/dict-fonts@4.0.6': {}
+
+  '@cspell/dict-fr-fr@2.3.2': {}
 
   '@cspell/dict-fsharp@1.1.1': {}
 
@@ -4564,6 +4609,8 @@ snapshots:
   '@cspell/dict-html-symbol-entities@4.0.5': {}
 
   '@cspell/dict-html@4.0.16': {}
+
+  '@cspell/dict-it-it@3.1.7': {}
 
   '@cspell/dict-java@5.0.12': {}
 

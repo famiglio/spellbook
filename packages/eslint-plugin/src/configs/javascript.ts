@@ -4,16 +4,18 @@
  */
 
 import type { Linter } from 'eslint';
-import { defineConfig } from 'eslint/config';
+import { defineConfig, globalIgnores } from 'eslint/config';
 import jsdoc from 'eslint-plugin-jsdoc';
 import nodeDependencies from 'eslint-plugin-node-dependencies';
 import prettierPlugin from 'eslint-plugin-prettier';
+import prettierRecommended from 'eslint-plugin-prettier/recommended';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import unicorn from 'eslint-plugin-unicorn';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 import js from '@eslint/js';
-import { imports } from '@famiglio/shared-spells/imports';
+import vuoto from '@famiglio/eslint-plugin-vuoto';
+import { ignores, imports } from '@famiglio/shared-spells';
 
 import { defineImports } from '../lib/define-imports.js';
 
@@ -22,7 +24,13 @@ import { defineImports } from '../lib/define-imports.js';
  * Includes unicorn, typescript-eslint, jsdoc, simple-import-sort, and node dependencies rules.
  */
 export const configJavascript: Linter.Config[] = defineConfig([
-  // --- Common for JS/TS/JSX/TSX ---
+  // Skip dependencies, build output and generated files, using the shared
+  // list from @famiglio/shared-spells. An ignores-only object applies to the
+  // whole project, wherever it sits in the array.
+  globalIgnores([...ignores.all]),
+
+  // Rules for every JavaScript and TypeScript file: the ESLint,
+  // typescript-eslint and unicorn recommended sets, plus import sorting.
   {
     files: ['**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'],
     plugins: {
@@ -37,13 +45,17 @@ export const configJavascript: Linter.Config[] = defineConfig([
     ],
     rules: {
       'prettier/prettier': 'error',
+
+      // The TypeScript version of the rule understands types; a leading
+      // underscore marks a variable or argument as intentionally unused.
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': [
         'error',
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
       ],
 
-      // Enforce structured and grouped imports using simple-import-sort
+      // Sort imports into groups (built-ins, frameworks, third-party,
+      // monorepo, relative…) with simple-import-sort instead of sort-imports.
       'sort-imports': 'off',
       'simple-import-sort/exports': 'error',
       'simple-import-sort/imports': [
@@ -76,6 +88,10 @@ export const configJavascript: Linter.Config[] = defineConfig([
         },
       ],
 
+      // unicorn rules that are too strict here: `null` is allowed, short names
+      // such as `props` and `e` are allowed, modules may run code when they
+      // load, JSDoc keeps its `*` line prefix, and CLIs may call
+      // `process.exit()`.
       'unicorn/no-null': 'off',
       'unicorn/prevent-abbreviations': 'off',
       'unicorn/name-replacements': 'off',
@@ -86,7 +102,8 @@ export const configJavascript: Linter.Config[] = defineConfig([
     },
   },
 
-  // --- Node.js Specifics (TS/JS files) ---
+  // Rules for modules that are not React components: Node.js globals,
+  // dependency version checks, JSDoc and kebab-case file names.
   {
     files: ['**/*.{ts,js,mts,mjs,cts,cjs}'],
     ignores: ['**/*.{tsx,jsx}'],
@@ -106,6 +123,7 @@ export const configJavascript: Linter.Config[] = defineConfig([
           ignore: ['__tests__'],
         },
       ],
+      // Document every function, method and class declaration.
       'jsdoc/require-jsdoc': [
         'warn',
         {
@@ -120,7 +138,7 @@ export const configJavascript: Linter.Config[] = defineConfig([
     },
   },
 
-  // --- CommonJS Overrides ---
+  // CommonJS files may use `require()` and `module.exports`.
   {
     files: ['**/*.{cjs,cts}'],
     languageOptions: { globals: { ...globals.commonjs } },
@@ -129,6 +147,14 @@ export const configJavascript: Linter.Config[] = defineConfig([
       'unicorn/prefer-module': 'off',
     },
   },
+
+  // Report invisible and irregular Unicode whitespace, such as zero-width
+  // spaces, non-breaking spaces and byte order marks.
+  vuoto.configs.recommended,
+
+  // Keep this at the end: it reports Prettier differences as lint errors and
+  // turns off every earlier rule that would fight with Prettier.
+  prettierRecommended,
 ]);
 
 export default configJavascript;

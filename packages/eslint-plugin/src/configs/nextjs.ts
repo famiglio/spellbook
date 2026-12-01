@@ -8,6 +8,7 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import prettierRecommended from 'eslint-plugin-prettier/recommended';
 import globals from 'globals';
 import eslintReact from '@eslint-react/eslint-plugin';
+import vuoto from '@famiglio/eslint-plugin-vuoto';
 import { ignores } from '@famiglio/shared-spells';
 import nextPlugin from '@next/eslint-plugin-next';
 
@@ -24,15 +25,22 @@ import shellBash from './shell-bash.js';
  * `@next/next` Core Web Vitals rules. Use it instead of `recommended`.
  */
 export const nextjs: Linter.Config[] = defineConfig([
+  // Skip dependencies, build output and generated files, using the shared
+  // list from @famiglio/shared-spells. An ignores-only object applies to the
+  // whole project, wherever it sits in the array.
   globalIgnores([...ignores.all]),
 
+  // One config per language. Each one also brings the ignores, vuoto and
+  // Prettier so that it works on its own; ESLint merges the repeats.
   js,
   json,
   markdown,
   css,
   shellBash,
 
-  // --- React & Next.js (JS/TS/JSX/TSX) ---
+  // Next.js rules, including the Core Web Vitals ones, for every script.
+  // Code may run in the browser or on the server, so both sets of globals
+  // are defined.
   {
     files: ['**/*.{js,jsx,mjs,ts,tsx,mts}'],
     extends: [nextPlugin.configs['core-web-vitals']],
@@ -40,20 +48,24 @@ export const nextjs: Linter.Config[] = defineConfig([
       globals: { ...globals.browser, ...globals.node },
     },
   },
+  // React and Hooks rules for JavaScript files.
   {
     files: ['**/*.{js,jsx,mjs}'],
     extends: [eslintReact.configs.recommended],
   },
+  // The same React and Hooks rules, tuned for TypeScript: rules that the
+  // type checker already covers are turned off.
   {
     files: ['**/*.{ts,tsx,mts}'],
     extends: [eslintReact.configs['recommended-typescript']],
   },
 
-  // --- Next.js file conventions ---
+  // Next.js names files after their routes, so file names may break the
+  // kebab-case rule of the JavaScript config.
   {
     files: ['**/*.{ts,js,mts,mjs}'],
     rules: {
-      // Dynamic route segments such as `[slug].ts` or `[...params].ts`.
+      // Allow dynamic route segments such as `[slug].ts` or `[...params].ts`.
       'unicorn/filename-case': [
         'error',
         {
@@ -63,14 +75,13 @@ export const nextjs: Linter.Config[] = defineConfig([
       ],
     },
   },
-  {
-    files: ['**/next-env.d.ts'],
-    rules: {
-      '@typescript-eslint/triple-slash-reference': 'off',
-    },
-  },
 
-  // must come last
+  // Report invisible and irregular Unicode whitespace, such as zero-width
+  // spaces, non-breaking spaces and byte order marks.
+  vuoto.configs.recommended,
+
+  // Keep this at the end: it reports Prettier differences as lint errors and
+  // turns off every earlier rule that would fight with Prettier.
   prettierRecommended,
 ]);
 
