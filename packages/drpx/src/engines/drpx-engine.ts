@@ -29,12 +29,17 @@ import { resolveRegistry } from '../utils/npmrc.js';
 import {
   extractStageId,
   fetchStagedPackageId,
+  isInteractiveTty,
+  isOtpRequiredError,
   isTwoFactorRequiredError,
+  promptOtpInteractive,
 } from '../utils/registry.js';
 import { resolveTargetVersion } from '../utils/semver.js';
 
 export interface PublishDependencies {
   execFn?: typeof exec;
+  isInteractiveFn?: () => boolean;
+  promptOtpFn?: (pkgName: string, version: string) => string;
 }
 
 interface MutablePackageJson {
@@ -336,7 +341,7 @@ function logManualStageApprovalInstructions(
  * @param options - CLI options.
  * @param rootDir - Workspace root directory.
  * @param isPnpm - Whether pnpm lockfile exists.
- * @param deps - Injectable execution dependencies.
+ * @param deps - Injectable execution and prompt dependencies.
  * @returns PublishResult for the staged package.
  */
 function stagePackage(
@@ -415,9 +420,73 @@ function stagePackage(
 }
 
 /**
+ * Maximum number of OTP codes asked for one package before falling back to staging.
+ */
+const MAX_OTP_ATTEMPTS = 3;
+
+/**
+ * Publishes a package directly. When the registry asks for a 2FA one-time password
+ * and drpx runs in an interactive terminal, it prompts for the code and retries
+ * the direct publish with `--otp`. An empty answer stops the retries.
+ *
+ * @param pkg - Workspace package.
+ * @param targetVersion - Target version string.
+ * @param targetRegistry - Resolved registry URL.
+ * @param options - CLI options.
+ * @param rootDir - Workspace root directory.
+ * @param isPnpm - Whether pnpm lockfile exists.
+ * @param deps - Injectable execution and prompt dependencies.
+ * @throws The last publish error when the package could not be published.
+ */
+function publishDirectly(
+  pkg: WorkspacePackage,
+  targetVersion: string,
+  targetRegistry: string,
+  options: CliOptions,
+  rootDir: string,
+  isPnpm: boolean,
+  deps: Required<PublishDependencies>,
+): void {
+  let otp = options.otp;
+  for (let attempt = 0; ; attempt++) {
+    const publishCmd = buildPublishCommand(
+      pkg,
+      targetRegistry,
+      { ...options, otp },
+      rootDir,
+      isPnpm,
+    );
+    logInfo(
+      `Command: ${dim(otp ? publishCmd.replace(otp, '******') : publishCmd)}`,
+    );
+
+    try {
+      deps.execFn(publishCmd, { cwd: pkg.directory });
+      return;
+    } catch (error: unknown) {
+      const err = error as Error;
+      const canPromptOtp =
+        !options.dryRun &&
+        attempt < MAX_OTP_ATTEMPTS &&
+        isOtpRequiredError(err.message) &&
+        deps.isInteractiveFn();
+      if (!canPromptOtp) {
+        throw err;
+      }
+      otp = deps.promptOtpFn(pkg.name, targetVersion);
+      if (!otp) {
+        throw err;
+      }
+    }
+  }
+}
+
+/**
  * Publishes packages to their designated registries. Each package is published directly
- * first; when the registry rejects the token with a 2FA / EOTP / stage-only error, the
- * package is staged with `npm stage publish` instead and left for manual approval.
+ * first, prompting for a 2FA one-time password in an interactive terminal when the
+ * registry asks for one. When direct publishing still fails with a 2FA / EOTP /
+ * stage-only error, the package is staged with `npm stage publish` instead and left
+ * for manual approval.
  * With `--stage`, the direct attempt is skipped and every package is staged.
  *
  * @param packages - Publishable packages.
@@ -438,6 +507,8 @@ export function publishPackages(
   const results: PublishResult[] = [];
   const deps: Required<PublishDependencies> = {
     execFn: customDeps.execFn ?? exec,
+    isInteractiveFn: customDeps.isInteractiveFn ?? isInteractiveTty,
+    promptOtpFn: customDeps.promptOtpFn ?? promptOtpInteractive,
   };
 
   for (const pkg of packages) {
@@ -493,17 +564,17 @@ export function publishPackages(
       continue;
     }
 
-    const publishCmd = buildPublishCommand(
-      pkg,
-      targetRegistry,
-      options,
-      rootDir,
-      isPnpm,
-    );
-    logInfo(`Command: ${dim(publishCmd)}`);
-
+    let publishError: Error | undefined;
     try {
-      deps.execFn(publishCmd, { cwd: pkg.directory });
+      publishDirectly(
+        pkg,
+        targetVersion,
+        targetRegistry,
+        options,
+        rootDir,
+        isPnpm,
+        deps,
+      );
       logSuccess(
         `Successfully published ${bold(green(`${pkg.name}@${targetVersion}`))}`,
       );
@@ -513,15 +584,18 @@ export function publishPackages(
         success: true,
         registry: targetRegistry,
       });
+      continue;
     } catch (error: unknown) {
-      const err = error as Error;
+      publishError = error as Error;
+    }
 
-      if (isTwoFactorRequiredError(err.message)) {
-        logWarn(
-          `Direct publish for ${bold(`${pkg.name}@${targetVersion}`)} requires Two-Factor Authentication (2FA/EOTP). Falling back to staged publishing (https://docs.npmjs.com/staged-publishing)...`,
-        );
-        try {
-          const stageResult = stagePackage(
+    if (isTwoFactorRequiredError(publishError.message)) {
+      logWarn(
+        `Direct publish for ${bold(`${pkg.name}@${targetVersion}`)} was not completed (2FA/EOTP or stage-only token). Falling back to staged publishing (https://docs.npmjs.com/staged-publishing)...`,
+      );
+      try {
+        results.push(
+          stagePackage(
             pkg,
             targetVersion,
             targetRegistry,
@@ -529,45 +603,44 @@ export function publishPackages(
             rootDir,
             isPnpm,
             deps,
-          );
-          results.push(stageResult);
-          continue;
-        } catch (stageError: unknown) {
-          const stageErr = stageError as Error;
-          logError(
-            `Staged publish fallback also failed for ${pkg.name}@${targetVersion}: ${stageErr.message}`,
-          );
-          results.push({
-            name: pkg.name,
-            version: targetVersion,
-            success: false,
-            staged: true,
-            reason: stageErr.message,
-            registry: targetRegistry,
-          });
-          if (!options.dryRun) {
-            logError('Halting remaining package publishing due to failure.');
-            break;
-          }
-          continue;
+          ),
+        );
+        continue;
+      } catch (stageError: unknown) {
+        const stageErr = stageError as Error;
+        logError(
+          `Staged publish fallback also failed for ${pkg.name}@${targetVersion}: ${stageErr.message}`,
+        );
+        results.push({
+          name: pkg.name,
+          version: targetVersion,
+          success: false,
+          staged: true,
+          reason: stageErr.message,
+          registry: targetRegistry,
+        });
+        if (!options.dryRun) {
+          logError('Halting remaining package publishing due to failure.');
+          break;
         }
+        continue;
       }
+    }
 
-      logError(
-        `Failed to publish ${pkg.name}@${targetVersion}: ${err.message}`,
-      );
-      results.push({
-        name: pkg.name,
-        version: targetVersion,
-        success: false,
-        reason: err.message,
-        registry: targetRegistry,
-      });
+    logError(
+      `Failed to publish ${pkg.name}@${targetVersion}: ${publishError.message}`,
+    );
+    results.push({
+      name: pkg.name,
+      version: targetVersion,
+      success: false,
+      reason: publishError.message,
+      registry: targetRegistry,
+    });
 
-      if (!options.dryRun) {
-        logError('Halting remaining package publishing due to failure.');
-        break;
-      }
+    if (!options.dryRun) {
+      logError('Halting remaining package publishing due to failure.');
+      break;
     }
   }
 

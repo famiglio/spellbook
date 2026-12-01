@@ -57,6 +57,7 @@ export {
   fetchNpmRegistryInfo,
   fetchStagedPackageId,
   isInteractiveTty,
+  isOtpRequiredError,
   isTwoFactorRequiredError,
   promptOtpInteractive,
 } from './utils/registry.js';

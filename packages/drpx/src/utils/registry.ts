@@ -148,6 +148,29 @@ export function isTwoFactorRequiredError(errorMessage: string): boolean {
 }
 
 /**
+ * Determines whether a publish failure asks for a 2FA one-time password that the
+ * user can type in. Stage-only token errors return false, because an OTP does not
+ * let those tokens publish directly.
+ *
+ * @param errorMessage - Error output from `npm publish` or `pnpm publish`.
+ * @returns True if retrying the publish with `--otp` can succeed.
+ */
+export function isOtpRequiredError(errorMessage: string): boolean {
+  const stageOnlyPatterns = [
+    /stage[- ]only/i,
+    /only allowed to stage/i,
+    /allow-stage-publish/i,
+  ];
+  const otpPatterns = [/\beotp\b/i, /one-time pass(?:word)?/i, /--otp\b/i];
+
+  return (
+    Boolean(errorMessage) &&
+    stageOnlyPatterns.every((pattern) => !pattern.test(errorMessage)) &&
+    otpPatterns.some((pattern) => pattern.test(errorMessage))
+  );
+}
+
+/**
  * Extracts a stage ID from the stdout/stderr of `npm stage publish` or `pnpm stage publish`.
  *
  * @param output - Command output string.
@@ -249,7 +272,7 @@ export function isInteractiveTty(): boolean {
 
 /**
  * Prompts the user synchronously in a TTY terminal for a 2FA One-Time Password (OTP)
- * to approve a staged package release.
+ * to publish a package.
  *
  * @param pkgName - Package name.
  * @param version - Package version.
@@ -257,7 +280,7 @@ export function isInteractiveTty(): boolean {
  */
 export function promptOtpInteractive(pkgName: string, version: string): string {
   process.stdout.write(
-    `  ${cyan('🔐')} Enter 2FA OTP to approve staged ${bold(`${pkgName}@${version}`)} ${dim('(press Enter to skip and approve later)')}: `,
+    `  ${cyan('🔐')} Enter 2FA OTP to publish ${bold(`${pkgName}@${version}`)} ${dim('(press Enter to stage it instead)')}: `,
   );
 
   const chunks: Buffer[] = [];

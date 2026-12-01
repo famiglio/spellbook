@@ -136,7 +136,7 @@ When invoked, `drpx` executes a deterministic 7-step release pipeline:
 7. **`[7/7]` Publishing Packages to Registries**:
    - Publishes each package to npm in topological order using `pnpm publish` or `npm publish` with `--registry`, `--access`, `--no-git-checks`, `--tag`, and optional `--otp` / `--provenance` / `--dry-run`.
    - When `--jsr` is enabled and npm publishing succeeds, publishes each package to JSR using `pnpm dlx jsr publish` or `npx jsr publish`. JSR handles authentication through local login or GitHub Actions OIDC.
-   - `drpx` publishes directly first. If the registry rejects the token with a Two-Factor Authentication (`EOTP` / 2FA) or stage-only error, it stages the release via `npm stage publish` / `pnpm stage publish` instead. With `--stage` (`stage: true` in config), it skips the direct attempt and only stages. `drpx` never approves a staged release: it prints the `npm stage approve <stage-id>` command, and a maintainer approves the release on npm.
+   - `drpx` publishes directly first. If the registry asks for a one-time password (`EOTP`) in an interactive terminal, `drpx` prompts for the OTP and retries the direct publish. If the prompt is skipped, the run is not interactive, or the token is stage-only, it stages the release via `npm stage publish` / `pnpm stage publish` instead. With `--stage` (`stage: true` in config), it skips the direct attempt and only stages. `drpx` never approves a staged release: it prints the `npm stage approve <stage-id>` command, and a maintainer approves the release on npm.
    - Prints a final summary table of published/staged packages and versions.
 
 ---

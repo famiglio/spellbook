@@ -16,6 +16,7 @@ import {
   approveStagedPackage,
   extractStageId,
   fetchStagedPackageId,
+  isOtpRequiredError,
   isTwoFactorRequiredError,
 } from '../src/utils/registry.js';
 
@@ -58,6 +59,115 @@ describe('Staged publishing and 2FA / EOTP handling', () => {
       ),
     ).toBe(false);
     expect(isTwoFactorRequiredError('ENEEDAUTH')).toBe(false);
+  });
+
+  it('tells OTP errors apart from stage-only token errors', () => {
+    expect(
+      isOtpRequiredError(
+        'npm error code EOTP\nnpm error This operation requires a one-time password.',
+      ),
+    ).toBe(true);
+    expect(
+      isOtpRequiredError('Token is stage-only (allow-stage-publish)'),
+    ).toBe(false);
+    expect(isOtpRequiredError('ENEEDAUTH')).toBe(false);
+  });
+
+  it('prompts for an OTP on EOTP in a TTY and retries the direct publish', () => {
+    const executedCommands: string[] = [];
+    const mockExec = (cmd: string): string => {
+      executedCommands.push(cmd);
+      if (!cmd.includes('--otp')) {
+        throw new Error(
+          'npm error code EOTP\nnpm error This operation requires a one-time password.',
+        );
+      }
+      return '+ @scope/test-pkg@1.3.0';
+    };
+    const prompts: string[] = [];
+
+    const results = publishPackages(
+      [mockPkg],
+      new Map([['@scope/test-pkg', '1.3.0']]),
+      { ...DEFAULT_OPTIONS },
+      process.cwd(),
+      {
+        execFn: mockExec,
+        isInteractiveFn: () => true,
+        promptOtpFn: (name, version) => {
+          prompts.push(`${name}@${version}`);
+          return '123456';
+        },
+      },
+    );
+
+    expect(prompts).toStrictEqual(['@scope/test-pkg@1.3.0']);
+    expect(results[0]?.success).toBe(true);
+    expect(results[0]?.staged).toBe(undefined);
+    expect(executedCommands.length).toBe(2);
+    expect(executedCommands[1]).toMatch(/ publish .*--otp 123456/);
+  });
+
+  it('stages without approving when the OTP prompt is skipped', () => {
+    const executedCommands: string[] = [];
+    const mockExec = (cmd: string): string => {
+      executedCommands.push(cmd);
+      if (cmd.includes('stage publish')) {
+        return '+ @scope/test-pkg@1.2.0 (staged with id 77777777-1111-2222-3333-444444444444)';
+      }
+      throw new Error('npm error code EOTP');
+    };
+
+    const results = publishPackages(
+      [mockPkg],
+      new Map([['@scope/test-pkg', '1.2.0']]),
+      { ...DEFAULT_OPTIONS },
+      process.cwd(),
+      {
+        execFn: mockExec,
+        isInteractiveFn: () => true,
+        promptOtpFn: () => '',
+      },
+    );
+
+    expect(results[0]?.staged).toBe(true);
+    expect(results[0]?.approved).toBe(false);
+    expect(executedCommands.length).toBe(2);
+    expect(executedCommands[1]).toMatch(/stage publish/);
+    expect(executedCommands.some((cmd) => cmd.includes('stage approve'))).toBe(
+      false,
+    );
+  });
+
+  it('does not prompt for an OTP when the token is stage-only', () => {
+    let wasPrompted = false;
+    const executedCommands: string[] = [];
+    const mockExec = (cmd: string): string => {
+      executedCommands.push(cmd);
+      if (cmd.includes('stage publish')) {
+        return '+ @scope/test-pkg@1.2.0 (staged with id 66666666-1111-2222-3333-444444444444)';
+      }
+      throw new Error('Token is stage-only (allow-stage-publish)');
+    };
+
+    const results = publishPackages(
+      [mockPkg],
+      new Map([['@scope/test-pkg', '1.2.0']]),
+      { ...DEFAULT_OPTIONS },
+      process.cwd(),
+      {
+        execFn: mockExec,
+        isInteractiveFn: () => true,
+        promptOtpFn: () => {
+          wasPrompted = true;
+          return '123456';
+        },
+      },
+    );
+
+    expect(wasPrompted).toBe(false);
+    expect(results[0]?.staged).toBe(true);
+    expect(executedCommands.length).toBe(2);
   });
 
   it('extracts stageId from standard and JSON npm stage publish outputs', () => {
@@ -153,7 +263,7 @@ describe('Staged publishing and 2FA / EOTP handling', () => {
       new Map([['@scope/test-pkg', '1.2.0']]),
       { ...DEFAULT_OPTIONS },
       process.cwd(),
-      { execFn: mockExec },
+      { execFn: mockExec, isInteractiveFn: () => false },
     );
 
     expect(results).toStrictEqual([
@@ -168,7 +278,7 @@ describe('Staged publishing and 2FA / EOTP handling', () => {
     expect(executedCommands[0]).not.toMatch(/stage/);
   });
 
-  it('falls back to staging on EOTP error and does not approve the staged package', () => {
+  it('falls back to staging on EOTP error outside a TTY and does not approve', () => {
     const executedCommands: string[] = [];
     const mockExec = (cmd: string): string => {
       executedCommands.push(cmd);
@@ -187,7 +297,7 @@ describe('Staged publishing and 2FA / EOTP handling', () => {
       new Map([['@scope/test-pkg', '1.2.0']]),
       { ...DEFAULT_OPTIONS },
       process.cwd(),
-      { execFn: mockExec },
+      { execFn: mockExec, isInteractiveFn: () => false },
     );
 
     expect(results.length).toBe(1);
@@ -211,7 +321,7 @@ describe('Staged publishing and 2FA / EOTP handling', () => {
       new Map([['@scope/test-pkg', '1.2.0']]),
       { ...DEFAULT_OPTIONS, stage: true, otp: '654321' },
       process.cwd(),
-      { execFn: mockExec },
+      { execFn: mockExec, isInteractiveFn: () => false },
     );
 
     expect(results.length).toBe(1);
