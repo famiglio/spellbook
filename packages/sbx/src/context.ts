@@ -5,7 +5,9 @@
 
 import { spawnSync } from 'node:child_process';
 
-import chalk, { type ChalkInstance } from 'chalk';
+// chalk exports the class that sets a color level only as a named export.
+// eslint-disable-next-line unicorn/import-style
+import chalk, { Chalk, type ChalkInstance } from 'chalk';
 
 /**
  * Runs a program and waits for it to finish.
@@ -77,6 +79,34 @@ export const spawnExec: Exec = (command, args, cwd) => {
 };
 
 /**
+ * Picks the chalk instance for an environment. `NO_COLOR`, when it is set and
+ * not empty, turns the colors off (see https://no-color.org), unless
+ * `FORCE_COLOR` asks for them. Otherwise chalk detects what the terminal
+ * supports.
+ * @param env - The environment variables.
+ * @returns The chalk instance to use.
+ */
+export function chalkFor(env: NodeJS.ProcessEnv): ChalkInstance {
+  const isColorTurnedOff =
+    Boolean(env['NO_COLOR']) && env['FORCE_COLOR'] === undefined;
+  return isColorTurnedOff ? new Chalk({ level: 0 }) : chalk;
+}
+
+/**
+ * Keeps the process running when the reader of an output stream goes away,
+ * for example `sbx --help | head -1`. Writing to the closed pipe then fails
+ * with `EPIPE`, which is ignored instead of crashing the process; other
+ * errors are thrown as before.
+ * @param stream - The output stream, such as `process.stdout`.
+ */
+export function ignoreClosedPipe(stream: NodeJS.WritableStream): void {
+  stream.on('error', (error: NodeJS.ErrnoException) => {
+    if (error.code === 'EPIPE' || error.code === 'ERR_STREAM_DESTROYED') return;
+    throw error;
+  });
+}
+
+/**
  * Creates the context of the current process.
  * @returns The context, with the current folder, the process streams,
  * {@link spawnExec} and the default chalk instance, which detects whether the
@@ -85,10 +115,16 @@ export const spawnExec: Exec = (command, args, cwd) => {
 export function processContext(): Context {
   return {
     cwd: process.cwd(),
-    stdout: (text) => process.stdout.write(text),
-    stderr: (text) => process.stderr.write(text),
+    // A reader that went away, as `head` does, closes the stream: then the
+    // output is dropped, and the command still finishes its work.
+    stdout: (text) => {
+      if (!process.stdout.destroyed) process.stdout.write(text);
+    },
+    stderr: (text) => {
+      if (!process.stderr.destroyed) process.stderr.write(text);
+    },
     exec: spawnExec,
-    chalk,
+    chalk: chalkFor(process.env),
     isInteractive: Boolean(process.stdin.isTTY && process.stdout.isTTY),
     ...(process.stdout.isTTY && { columns: process.stdout.columns }),
   };

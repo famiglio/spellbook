@@ -27,7 +27,12 @@ export {
   toolsThatNeedInstall,
 } from './commands/init-interactive.js';
 export type { Context, Exec } from './context.js';
-export { processContext, spawnExec } from './context.js';
+export {
+  chalkFor,
+  ignoreClosedPipe,
+  processContext,
+  spawnExec,
+} from './context.js';
 export type { LefthookOptions } from './lefthook.js';
 export {
   buildLefthookConfig,
