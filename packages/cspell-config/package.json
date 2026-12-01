@@ -37,10 +37,35 @@
       "import": "./dist/configs/index.js",
       "default": "./dist/configs/index.js"
     },
+    "./configs/polyglot": {
+      "types": "./dist/configs/polyglot.d.ts",
+      "import": "./dist/configs/polyglot.js",
+      "default": "./dist/configs/polyglot.js"
+    },
     "./configs/recommended": {
       "types": "./dist/configs/recommended.d.ts",
       "import": "./dist/configs/recommended.js",
       "default": "./dist/configs/recommended.js"
+    },
+    "./configs/recommended-de": {
+      "types": "./dist/configs/recommended-de.d.ts",
+      "import": "./dist/configs/recommended-de.js",
+      "default": "./dist/configs/recommended-de.js"
+    },
+    "./configs/recommended-es": {
+      "types": "./dist/configs/recommended-es.d.ts",
+      "import": "./dist/configs/recommended-es.js",
+      "default": "./dist/configs/recommended-es.js"
+    },
+    "./configs/recommended-fr": {
+      "types": "./dist/configs/recommended-fr.d.ts",
+      "import": "./dist/configs/recommended-fr.js",
+      "default": "./dist/configs/recommended-fr.js"
+    },
+    "./configs/recommended-it": {
+      "types": "./dist/configs/recommended-it.d.ts",
+      "import": "./dist/configs/recommended-it.js",
+      "default": "./dist/configs/recommended-it.js"
     }
   },
   "main": "./dist/index.js",
@@ -48,6 +73,7 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
+    "!**/*.tsbuildinfo",
     "LICENSE"
   ],
   "scripts": {
@@ -57,6 +83,10 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@cspell/dict-de-de": "catalog:",
+    "@cspell/dict-es-es": "catalog:",
+    "@cspell/dict-fr-fr": "catalog:",
+    "@cspell/dict-it-it": "catalog:",
     "@famiglio/shared-spells": "workspace:*"
   },
   "devDependencies": {

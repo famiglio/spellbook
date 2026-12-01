@@ -2,7 +2,7 @@
 
 <!-- cspell:ignore myword -->
 
-A shareable CSpell configuration for spell-checking code and documentation in English, Spanish, Italian, French and German.
+Shareable CSpell configurations for spell-checking code and documentation in English alone, in English and one other language, or in English, Spanish, Italian, French and German together.
 
 ## Install
 
@@ -14,11 +14,22 @@ Peer dependency: `cspell` 10.
 
 ## Usage
 
-Create `cspell.config.mjs` in the project root:
+Create `cspell.config.mjs` in the project root and pick a configuration:
+
+| Configuration    | Languages                                 | Import                                           |
+| ---------------- | ----------------------------------------- | ------------------------------------------------ |
+| `polyglot`       | English, Spanish, Italian, French, German | `@famiglio/cspell-config` (default export)       |
+| `recommended`    | English                                   | `@famiglio/cspell-config/configs/recommended`    |
+| `recommended-it` | English, Italian                          | `@famiglio/cspell-config/configs/recommended-it` |
+| `recommended-es` | English, Spanish                          | `@famiglio/cspell-config/configs/recommended-es` |
+| `recommended-fr` | English, French                           | `@famiglio/cspell-config/configs/recommended-fr` |
+| `recommended-de` | English, German                           | `@famiglio/cspell-config/configs/recommended-de` |
 
 ```js
-export { default } from '@famiglio/cspell-config';
+export { default } from '@famiglio/cspell-config/configs/recommended-it';
 ```
+
+A bilingual configuration reports words of the languages it does not check, so it finds more mistakes than `polyglot`. Use `polyglot` when your project mixes several languages.
 
 Then check the project:
 
@@ -29,11 +40,11 @@ pnpm exec cspell --no-progress .
 To add project words, spread the configuration:
 
 ```js
-import recommended from '@famiglio/cspell-config/configs/recommended';
+import recommendedIt from '@famiglio/cspell-config/configs/recommended-it';
 
 export default {
-  ...recommended,
-  words: [...recommended.words, 'myword'],
+  ...recommendedIt,
+  words: [...recommendedIt.words, 'myword'],
 };
 ```
 
@@ -62,9 +73,10 @@ Then add these settings to `.vscode/settings.json`:
 
 ## What's included
 
-- **Languages:** `en`, `es`, `it`, `fr` and `de`, with compound words allowed.
+- **Languages:** English plus the languages of the configuration, with compound words allowed. CSpell ships only the English dictionaries; the Spanish, Italian, French and German ones are dependencies of this package, so you do not install them yourself. Case is ignored in every language, although the Spanish, French and German dictionaries turn it on, so that lowercase names in code are accepted.
 - **Dictionaries:**
-  - General: `en-gb`, `en_US`, `es-es`, `it-it`, `fr-fr`, `de-de`, `companies`, `softwareTerms`, `misc`.
+  - Languages: `en-gb` and `en_US`, plus `es-es`, `it-it`, `fr-fr` or `de-de` for the languages of the configuration.
+  - General: `companies`, `softwareTerms`, `misc`.
   - Programming: `typescript`, `node`, `php`, `go`, `python`, `powershell`, `html`, `css`, `csharp`, `latex`, `bash`, `rust`.
   - Other: `fonts`, `fileTypes`, `npm`.
 - **Custom words:** a curated list of tool names and technical terms that the dictionaries miss.

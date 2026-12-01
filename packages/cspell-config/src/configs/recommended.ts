@@ -1,32 +1,22 @@
 /**
- * @file Recommended `@famiglio` spellbook CSpell configuration.
+ * @file Recommended `@famiglio` spellbook CSpell configuration for English.
  */
 
 import type { CSpellSettings } from '@cspell/cspell-types';
-import { ignores } from '@famiglio/shared-spells';
 
-import { DICTIONARIES } from '../dictionaries.js';
-import { words } from '../words.js';
+import { defineConfig } from '../utils/index.js';
 
 /**
- * Recommended CSpell configuration.
- * Enables the multilingual and programming dictionaries, the curated custom
- * words and ignores the shared spellbook paths and the files that Git
- * ignores.
+ * CSpell configuration for English only.
+ * Checks English with the programming dictionaries and the curated custom
+ * words, and ignores the shared spellbook paths and the files that Git
+ * ignores. For English and one other language, use a
+ * `recommended-<language>` configuration.
  */
-export const recommended: CSpellSettings = {
-  version: '0.2',
-  name: 'famiglio-cspell-recommended-config',
-  description: 'Recommended CSpell configuration preset',
-  enabled: true,
-  enableGlobDot: true,
-  language: 'en,es,it,fr,de',
-  loadDefaultConfiguration: true,
-  ignorePaths: [...ignores.all],
-  useGitignore: true,
-  allowCompoundWords: true,
-  dictionaries: DICTIONARIES,
-  words,
-};
+export const recommended: CSpellSettings = defineConfig({
+  name: 'recommended',
+  description: 'CSpell configuration for English',
+  languages: ['en'],
+});
 
 export default recommended;
