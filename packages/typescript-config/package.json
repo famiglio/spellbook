@@ -1,6 +1,6 @@
 {
   "name": "@famiglio/typescript-config",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": false,
   "description": "Shareable tsconfig presets for Node.js, React, Vite, Next.js, Astro, SvelteKit and Cloudflare Workers projects",
   "keywords": [
