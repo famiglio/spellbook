@@ -1,7 +1,7 @@
 /**
  * @file tests/stage-publish.test.ts
- * Unit tests for npm staged publishing (`npm stage publish`, `npm stage approve`),
- * 2FA / EOTP detection, automatic fallback, interactive TTY OTP approval, and non-TTY instructions.
+ * Unit tests for npm staged publishing (`npm stage publish`), 2FA / EOTP detection,
+ * direct publishing with automatic fallback to staging, and manual approval instructions.
  */
 
 import { describe, expect, it } from 'vitest';
@@ -141,7 +141,34 @@ describe('Staged publishing and 2FA / EOTP handling', () => {
     );
   });
 
-  it('automatically falls back to staged publishing on EOTP error and prints instructions in non-TTY', () => {
+  it('publishes directly without staging when the token accepts direct publishing', () => {
+    const executedCommands: string[] = [];
+    const mockExec = (cmd: string): string => {
+      executedCommands.push(cmd);
+      return '+ @scope/test-pkg@1.2.0';
+    };
+
+    const results = publishPackages(
+      [mockPkg],
+      new Map([['@scope/test-pkg', '1.2.0']]),
+      { ...DEFAULT_OPTIONS },
+      process.cwd(),
+      { execFn: mockExec },
+    );
+
+    expect(results).toStrictEqual([
+      {
+        name: '@scope/test-pkg',
+        version: '1.2.0',
+        success: true,
+        registry: 'https://registry.npmjs.org/',
+      },
+    ]);
+    expect(executedCommands.length).toBe(1);
+    expect(executedCommands[0]).not.toMatch(/stage/);
+  });
+
+  it('falls back to staging on EOTP error and does not approve the staged package', () => {
     const executedCommands: string[] = [];
     const mockExec = (cmd: string): string => {
       executedCommands.push(cmd);
@@ -160,11 +187,7 @@ describe('Staged publishing and 2FA / EOTP handling', () => {
       new Map([['@scope/test-pkg', '1.2.0']]),
       { ...DEFAULT_OPTIONS },
       process.cwd(),
-      {
-        execFn: mockExec,
-        isInteractiveFn: () => false,
-        promptOtpFn: () => '',
-      },
+      { execFn: mockExec },
     );
 
     expect(results.length).toBe(1);
@@ -176,40 +199,28 @@ describe('Staged publishing and 2FA / EOTP handling', () => {
     expect(executedCommands[1]).toMatch(/stage publish/);
   });
 
-  it('prompts interactively for OTP in TTY and runs npm stage approve automatically', () => {
+  it('stages with --stage and never runs npm stage approve, even with --otp', () => {
     const executedCommands: string[] = [];
     const mockExec = (cmd: string): string => {
       executedCommands.push(cmd);
-      if (cmd.includes('stage publish')) {
-        return '+ @scope/test-pkg@1.2.0 (staged with id 88888888-1111-2222-3333-444444444444)';
-      }
-      return cmd.startsWith('npm stage approve')
-        ? 'Staged package 88888888-1111-2222-3333-444444444444 approved and published successfully.'
-        : '';
+      return '+ @scope/test-pkg@1.2.0 (staged with id 88888888-1111-2222-3333-444444444444)';
     };
 
     const results = publishPackages(
       [mockPkg],
       new Map([['@scope/test-pkg', '1.2.0']]),
-      { ...DEFAULT_OPTIONS, stage: true },
+      { ...DEFAULT_OPTIONS, stage: true, otp: '654321' },
       process.cwd(),
-      {
-        execFn: mockExec,
-        isInteractiveFn: () => true,
-        promptOtpFn: () => '654321',
-      },
+      { execFn: mockExec },
     );
 
     expect(results.length).toBe(1);
     expect(results[0]?.success).toBe(true);
     expect(results[0]?.staged).toBe(true);
-    expect(results[0]?.approved).toBe(true);
+    expect(results[0]?.approved).toBe(false);
     expect(results[0]?.stageId).toBe('88888888-1111-2222-3333-444444444444');
-    expect(executedCommands.length).toBe(2);
+    expect(executedCommands.length).toBe(1);
     expect(executedCommands[0]).toMatch(/stage publish/);
-    expect(executedCommands[1]).toBe(
-      'npm stage approve 88888888-1111-2222-3333-444444444444 --registry https://registry.npmjs.org/ --otp 654321',
-    );
   });
 
   it('executes approveStagedPackage with registry and optional otp', () => {

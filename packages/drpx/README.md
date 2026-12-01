@@ -175,7 +175,7 @@ Usage:
 | `--tag <name>`     |           | npm dist-tag (e.g., `latest`, `beta`, `next`)                   | `latest`                       |
 | `--access <level>` |           | Package access level: `public` or `restricted`                  | `public`                       |
 | `--otp <code>`     |           | Two-factor authentication (2FA) one-time password               |                                |
-| `--stage`          |           | Stage package release (`npm stage publish`) for 2FA approval    | `false` (auto-fallback on 2FA) |
+| `--stage`          |           | Stage only (`npm stage publish`); approve on npm afterwards     | `false` (auto-fallback on 2FA) |
 | `--provenance`     |           | Generate npm provenance attestation (useful in CI)              | `false`                        |
 | `--config <path>`  | `-c`      | Path to configuration file                                      | `.config/drpx.*`               |
 | `--engine <name>`  |           | Release engine: `auto`, `changeset`, `release-it`, `internal`   | `auto`                         |
@@ -347,6 +347,8 @@ When executed, `drpx` follows a structured 7-phase release pipeline:
 
 [7/7] 🚀 Publishing Packages to Registries
   ├── Publish to npm with configured access, dist-tag, and provenance
+  ├── If the token cannot publish directly (2FA / EOTP / stage-only), stage the
+  │   release with `npm stage publish` and print the `npm stage approve` command
   ├── Optionally publish to JSR after successful npm publishing
   └── Display final formatted summary table
 ```

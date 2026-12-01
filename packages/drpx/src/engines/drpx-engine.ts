@@ -27,19 +27,14 @@ import { updateChangelog } from '../utils/changelog.js';
 import { exec, runInherited } from '../utils/exec.js';
 import { resolveRegistry } from '../utils/npmrc.js';
 import {
-  approveStagedPackage,
   extractStageId,
   fetchStagedPackageId,
-  isInteractiveTty,
   isTwoFactorRequiredError,
-  promptOtpInteractive,
 } from '../utils/registry.js';
 import { resolveTargetVersion } from '../utils/semver.js';
 
 export interface PublishDependencies {
   execFn?: typeof exec;
-  isInteractiveFn?: () => boolean;
-  promptOtpFn?: (pkgName: string, version: string) => string;
 }
 
 interface MutablePackageJson {
@@ -331,8 +326,9 @@ function logManualStageApprovalInstructions(
 }
 
 /**
- * Stages a package version via `npm stage publish` (or `pnpm stage publish`) and,
- * if running in an interactive TTY or `--otp` is provided, approves the staged version.
+ * Stages a package version via `npm stage publish` (or `pnpm stage publish`).
+ * The staged version is not approved here: drpx prints the `npm stage approve`
+ * command so a maintainer can approve it with 2FA on npm.
  *
  * @param pkg - Workspace package.
  * @param targetVersion - Target version string.
@@ -340,10 +336,10 @@ function logManualStageApprovalInstructions(
  * @param options - CLI options.
  * @param rootDir - Workspace root directory.
  * @param isPnpm - Whether pnpm lockfile exists.
- * @param deps - Injectable execution and prompt dependencies.
+ * @param deps - Injectable execution dependencies.
  * @returns PublishResult for the staged package.
  */
-function stageAndApprovePackage(
+function stagePackage(
   pkg: WorkspacePackage,
   targetVersion: string,
   targetRegistry: string,
@@ -406,54 +402,6 @@ function stageAndApprovePackage(
     `Staged ${bold(green(`${pkg.name}@${targetVersion}`))}${stageIdNotice}`,
   );
 
-  // Determine if we can approve immediately via --otp or interactive TTY prompt
-  let otpToUse = options.otp;
-  if (!otpToUse && stageId && deps.isInteractiveFn()) {
-    otpToUse = deps.promptOtpFn(pkg.name, targetVersion);
-  }
-
-  if (stageId && otpToUse) {
-    logInfo(
-      `Approving staged package ${bold(pkg.name)}@${bold(targetVersion)} (${dim(stageId)})...`,
-    );
-    try {
-      approveStagedPackage(
-        stageId,
-        targetRegistry,
-        otpToUse,
-        pkg.directory,
-        deps.execFn,
-      );
-      logSuccess(
-        `Approved and published ${bold(green(`${pkg.name}@${targetVersion}`))}`,
-      );
-      return {
-        name: pkg.name,
-        version: targetVersion,
-        success: true,
-        staged: true,
-        approved: true,
-        stageId,
-        registry: targetRegistry,
-      };
-    } catch (approveError: unknown) {
-      const err = approveError as Error;
-      logWarn(
-        `Could not auto-approve staged package ${pkg.name}@${targetVersion}: ${err.message}`,
-      );
-      logManualStageApprovalInstructions(pkg.name, stageId, targetRegistry);
-      return {
-        name: pkg.name,
-        version: targetVersion,
-        success: true,
-        staged: true,
-        approved: false,
-        stageId,
-        registry: targetRegistry,
-      };
-    }
-  }
-
   logManualStageApprovalInstructions(pkg.name, stageId, targetRegistry);
   return {
     name: pkg.name,
@@ -467,8 +415,10 @@ function stageAndApprovePackage(
 }
 
 /**
- * Publishes packages to their designated registries, with support for explicit staged
- * publishing (`--stage`) and automatic fallback to `npm stage publish` when 2FA/EOTP is required.
+ * Publishes packages to their designated registries. Each package is published directly
+ * first; when the registry rejects the token with a 2FA / EOTP / stage-only error, the
+ * package is staged with `npm stage publish` instead and left for manual approval.
+ * With `--stage`, the direct attempt is skipped and every package is staged.
  *
  * @param packages - Publishable packages.
  * @param updatedVersionsMap - Name to new version map.
@@ -488,8 +438,6 @@ export function publishPackages(
   const results: PublishResult[] = [];
   const deps: Required<PublishDependencies> = {
     execFn: customDeps.execFn ?? exec,
-    isInteractiveFn: customDeps.isInteractiveFn ?? isInteractiveTty,
-    promptOtpFn: customDeps.promptOtpFn ?? promptOtpInteractive,
   };
 
   for (const pkg of packages) {
@@ -514,7 +462,7 @@ export function publishPackages(
 
     if (options.stage) {
       try {
-        const stageResult = stageAndApprovePackage(
+        const stageResult = stagePackage(
           pkg,
           targetVersion,
           targetRegistry,
@@ -573,7 +521,7 @@ export function publishPackages(
           `Direct publish for ${bold(`${pkg.name}@${targetVersion}`)} requires Two-Factor Authentication (2FA/EOTP). Falling back to staged publishing (https://docs.npmjs.com/staged-publishing)...`,
         );
         try {
-          const stageResult = stageAndApprovePackage(
+          const stageResult = stagePackage(
             pkg,
             targetVersion,
             targetRegistry,
