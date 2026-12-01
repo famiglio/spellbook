@@ -7,6 +7,15 @@
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": ["dist/**"]
     },
+    "//#fmt": {
+      "dependsOn": ["^build", "//#lint:workspace:fix"],
+      "cache": false
+    },
+    "//#fmt:check": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", ".prettierrc*", "prettier.config.*"],
+      "cache": true
+    },
     "lint": {
       "dependsOn": [
         "lint:types",
@@ -23,12 +32,12 @@
         "//#fmt"
       ]
     },
+    "//#lint:spelling": {
+      "inputs": ["$TURBO_DEFAULT$", "cspell.config.*", ".cspell*"],
+      "cache": true
+    },
     "lint:types": {
       "dependsOn": ["^build"]
-    },
-    "test": {
-      "dependsOn": ["^build"],
-      "outputs": []
     },
     "//#lint:workspace": {
       "dependsOn": ["^build"],
@@ -39,22 +48,13 @@
       "dependsOn": ["^build"],
       "cache": false
     },
-    "//#lint:spelling": {
-      "inputs": ["$TURBO_DEFAULT$", "cspell.config.*", ".cspell*"],
-      "cache": true
-    },
-    "//#fmt:check": {
+    "//#release:publish": {
       "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$", ".prettierrc*", "prettier.config.*"],
-      "cache": true
-    },
-    "//#fmt": {
-      "dependsOn": ["^build", "//#lint:workspace:fix"],
       "cache": false
     },
-    "dev": {
-      "cache": false,
-      "persistent": true
+    "test": {
+      "dependsOn": ["^build"],
+      "outputs": []
     }
   }
 }

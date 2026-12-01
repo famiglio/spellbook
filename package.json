@@ -5,7 +5,6 @@
   "scripts": {
     "build": "turbo run build",
     "commit": "czg",
-    "dev": "turbo run dev",
     "fmt": "prettier --ignore-unknown --write .",
     "fmt:check": "prettier --ignore-unknown --check .",
     "lint": "turbo run lint",
@@ -15,7 +14,7 @@
     "lint:workspace": "eslint --no-warn-ignored .",
     "lint:workspace:fix": "eslint --no-warn-ignored --fix .",
     "prepare": "lefthook install",
-    "release:publish": "turbo run build && changeset publish",
+    "release:publish": "drpx",
     "release:version": "changeset version",
     "test": "turbo run test",
     "test:coverage": "vitest run --coverage",
