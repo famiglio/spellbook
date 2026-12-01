@@ -14,19 +14,44 @@ Peer dependency: `cspell` 10.
 
 ## Usage
 
-Create `cspell.config.mjs` in the project root and pick a configuration:
+Create `.config/cspell.yaml` and an empty `.config/cspell/project-words.txt`. `sbx init cspell` creates both:
+
+```yaml
+# .config/cspell.yaml
+$schema: https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json
+version: '0.2'
+
+import:
+  - '@famiglio/cspell-config'
+
+dictionaryDefinitions:
+  - name: project-words
+    path: './cspell/project-words.txt'
+    addWords: true
+
+dictionaries:
+  - project-words
+
+ignorePaths:
+  - './cspell/**'
+```
+
+The project dictionary collects the words of your project: add one word per line, or let the editor add them. CSpell also finds `.config/cspell.yaml` on its own, so the command line and the editor need no extra options.
+
+To check other languages, import another configuration instead of the default one:
 
 | Configuration    | Languages                                 | Import                                           |
 | ---------------- | ----------------------------------------- | ------------------------------------------------ |
-| `polyglot`       | English, Spanish, Italian, French, German | `@famiglio/cspell-config` (default export)       |
-| `recommended`    | English                                   | `@famiglio/cspell-config/configs/recommended`    |
+| `recommended`    | English                                   | `@famiglio/cspell-config` (default export)       |
 | `recommended-it` | English, Italian                          | `@famiglio/cspell-config/configs/recommended-it` |
 | `recommended-es` | English, Spanish                          | `@famiglio/cspell-config/configs/recommended-es` |
 | `recommended-fr` | English, French                           | `@famiglio/cspell-config/configs/recommended-fr` |
 | `recommended-de` | English, German                           | `@famiglio/cspell-config/configs/recommended-de` |
+| `polyglot`       | English, Spanish, Italian, French, German | `@famiglio/cspell-config/configs/polyglot`       |
 
-```js
-export { default } from '@famiglio/cspell-config/configs/recommended-it';
+```yaml
+import:
+  - '@famiglio/cspell-config/configs/recommended-it'
 ```
 
 A bilingual configuration reports words of the languages it does not check, so it finds more mistakes than `polyglot`. Use `polyglot` when your project mixes several languages.
@@ -35,17 +60,6 @@ Then check the project:
 
 ```sh
 pnpm exec cspell --no-progress .
-```
-
-To add project words, spread the configuration:
-
-```js
-import recommendedIt from '@famiglio/cspell-config/configs/recommended-it';
-
-export default {
-  ...recommendedIt,
-  words: [...recommendedIt.words, 'myword'],
-};
 ```
 
 ## VS Code
@@ -65,11 +79,11 @@ Then add these settings to `.vscode/settings.json`:
 {
   // CSpell
   "cSpell.enabled": true,
-  "cSpell.import": ["${workspaceFolder}/cspell.config.mjs"]
+  "cSpell.import": ["${workspaceFolder}/.config/cspell.yaml"]
 }
 ```
 
-`cSpell.import` loads the same `cspell.config.mjs` that the `cspell` command uses, so the editor and the command line report the same words. Unknown words are underlined as you type.
+`cSpell.import` loads the same `.config/cspell.yaml` that the `cspell` command uses, so the editor and the command line report the same words. Unknown words are underlined as you type.
 
 ## What's included
 

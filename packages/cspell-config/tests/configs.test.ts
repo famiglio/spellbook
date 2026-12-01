@@ -13,7 +13,7 @@ import {
   PROGRAMMING_DICTIONARIES,
   words,
 } from '../src/data/index.js';
-import polyglotDefault, {
+import recommendedDefault, {
   polyglot,
   recommended,
   recommendedDe,
@@ -50,10 +50,6 @@ const BILINGUAL = [
 ] as const;
 
 describe('@famiglio/cspell-config (polyglot)', () => {
-  it('is the default export', () => {
-    expect(polyglotDefault).toBe(polyglot);
-  });
-
   it('checks English, Spanish, Italian, French and German', () => {
     expect(polyglot.language).toBe('en,es,it,fr,de');
     expect(polyglot.import).toEqual(
@@ -77,6 +73,10 @@ describe('@famiglio/cspell-config (polyglot)', () => {
 });
 
 describe('@famiglio/cspell-config (recommended)', () => {
+  it('is the default export', () => {
+    expect(recommendedDefault).toBe(recommended);
+  });
+
   it('checks English only', () => {
     expect(recommended.name).toBe('famiglio-cspell-recommended-config');
     expect(recommended.language).toBe('en');
