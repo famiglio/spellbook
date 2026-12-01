@@ -85,6 +85,14 @@ What each `build/` preset does:
 | `build/express.json`              | Same as `build/node-app.json`.                                                                                           |
 | `build/node-native.json`          | Same as `build/node-app.json`, and rewrites `.ts` imports to `.js`.                                                      |
 
+`build/node-library.json`, `build/react-library.json` and `build/node-app.json` build incrementally and keep their build info in `dist/tsconfig.tsbuildinfo`, so deleting `dist` always triggers a full build. Leave that file out of the published package, and add `*.tsbuildinfo` to `.gitignore`:
+
+```json
+{
+  "files": ["dist", "!**/*.tsbuildinfo"]
+}
+```
+
 The `check/` presets cover `src`, `scripts` and `*.config.ts`, except where a section below says otherwise. Tests have their own project: see [Tests](#tests).
 
 ### Bundled libraries
@@ -157,7 +165,7 @@ SvelteKit writes `.svelte-kit/tsconfig.json` with its paths and file list. List 
 
 ### Next.js and Astro
 
-`next build` reads `tsconfig.json`, so `check/nextjs.json` covers every `.ts` and `.tsx` file, `next-env.d.ts` and `.next/types`, except the `tests` and `e2e` folders. It adds the `next` plugin, `allowJs` and `jsx: "preserve"`.
+`next build` reads `tsconfig.json`, so `check/nextjs.json` covers every `.ts`, `.tsx` and `.mts` file, `next-env.d.ts`, `.next/types` and `.next/dev/types` (the route types of `next dev`), except the `tests` and `e2e` folders. It adds the `next` plugin, `allowJs` and `jsx: "preserve"`, maps `@/*` to `src/*`, and turns off `noPropertyAccessFromIndexSignature` so that CSS Modules, which are typed with an index signature, allow `styles.page`. If your app has no `src` folder, set `paths` in your `tsconfig.json`, for example `{ "@/*": ["./*"] }`.
 
 `check/astro.json` covers every file except the `tests` and `e2e` folders, plus `.astro/types.d.ts`, with DOM types, bundler module resolution, `allowJs` and `jsx: "preserve"`. Use `astro check` for `.astro` files.
 

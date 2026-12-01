@@ -478,7 +478,7 @@ exports[`resolved settings > check/nextjs.json 1`] = `
     "noImplicitOverride": true,
     "noFallthroughCasesInSwitch": true,
     "noImplicitReturns": true,
-    "noPropertyAccessFromIndexSignature": true,
+    "noPropertyAccessFromIndexSignature": false,
     "isolatedModules": true,
     "isolatedDeclarations": false,
     "verbatimModuleSyntax": true,
@@ -496,13 +496,20 @@ exports[`resolved settings > check/nextjs.json 1`] = `
     "allowJs": true,
     "jsx": "preserve",
     "incremental": true,
+    "paths": {
+      "@/*": [
+        "\${configDir}/src/*"
+      ]
+    },
     "preserveConstEnums": true
   },
   "include": [
     "\${configDir}/next-env.d.ts",
     "\${configDir}/**/*.ts",
     "\${configDir}/**/*.tsx",
-    "\${configDir}/.next/types/**/*.ts"
+    "\${configDir}/**/*.mts",
+    "\${configDir}/.next/types/**/*.ts",
+    "\${configDir}/.next/dev/types/**/*.ts"
   ],
   "exclude": [
     "\${configDir}/node_modules",
@@ -675,7 +682,6 @@ exports[`resolved settings > check/react-app.json 1`] = `
     "noEmit": true,
     "jsx": "react-jsx",
     "allowImportingTsExtensions": true,
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "preserveConstEnums": true
   },
   "include": [
@@ -801,7 +807,6 @@ exports[`resolved settings > check/vite-node.json 1`] = `
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "noEmit": true,
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
     "preserveConstEnums": true
   },
   "include": [

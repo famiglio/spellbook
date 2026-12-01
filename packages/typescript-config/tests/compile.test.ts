@@ -395,6 +395,32 @@ const CASES: readonly Case[] = [
     fixture: 'nextjs',
     steps: [{ args: ['-p', 'tsconfig.json'], ok: true }],
   },
+  {
+    name: 'resolves @/* to src and allows dot access on CSS Modules',
+    fixture: 'nextjs',
+    files: {
+      'src/styles.d.ts':
+        'declare const styles: Readonly<Record<string, string>>;\nexport default styles;\n',
+      'src/page-class.ts':
+        "import styles from '@/styles';\n\nexport const pageClass: string | undefined = styles.page;\n",
+    },
+    steps: [{ args: ['-p', 'tsconfig.json'], ok: true }],
+  },
+  {
+    name: 'checks .mts files and the route types of next dev',
+    fixture: 'nextjs',
+    files: {
+      'lib/broken.mts': TYPE_ERROR,
+      '.next/dev/types/routes.ts': TYPE_ERROR,
+    },
+    steps: [
+      {
+        args: ['-p', 'tsconfig.json'],
+        ok: false,
+        output: /broken\.mts[\s\S]*routes\.ts|routes\.ts[\s\S]*broken\.mts/,
+      },
+    ],
+  },
 
   {
     name: 'leaves tests and e2e to their own projects',

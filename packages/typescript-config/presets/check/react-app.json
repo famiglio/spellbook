@@ -9,8 +9,7 @@
     "../layers/check-files.json"
   ],
   "compilerOptions": {
-    "allowImportingTsExtensions": true,
-    "tsBuildInfoFile": "${configDir}/node_modules/.tmp/tsconfig.app.tsbuildinfo"
+    "allowImportingTsExtensions": true
   },
   "include": ["${configDir}/src/**/*"]
 }

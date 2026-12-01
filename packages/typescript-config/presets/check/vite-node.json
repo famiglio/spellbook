@@ -5,8 +5,5 @@
     "../layers/check.json",
     "../layers/check-files.json"
   ],
-  "compilerOptions": {
-    "tsBuildInfoFile": "${configDir}/node_modules/.tmp/tsconfig.node.tsbuildinfo"
-  },
   "include": ["${configDir}/*.config.ts", "${configDir}/scripts/**/*"]
 }
