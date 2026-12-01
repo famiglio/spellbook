@@ -14,7 +14,7 @@
     "lint:workspace": "eslint --no-warn-ignored .",
     "lint:workspace:fix": "eslint --no-warn-ignored --fix .",
     "prepare": "lefthook install",
-    "release:publish": "drpx",
+    "release:publish": "pnpm build && drpx",
     "release:version": "changeset version",
     "test": "turbo run test",
     "test:coverage": "vitest run --coverage",

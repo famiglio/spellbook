@@ -48,10 +48,6 @@
       "dependsOn": ["^build"],
       "cache": false
     },
-    "//#release:publish": {
-      "dependsOn": ["^build"],
-      "cache": false
-    },
     "test": {
       "dependsOn": ["^build"],
       "outputs": []
