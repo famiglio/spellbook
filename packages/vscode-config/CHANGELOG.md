@@ -1,5 +1,11 @@
 # @famiglio/vscode-config
 
+## 2.0.0
+
+### Major Changes
+
+- chore(release): automated major release bump
+
 ## 1.1.1
 
 ### Patch Changes
