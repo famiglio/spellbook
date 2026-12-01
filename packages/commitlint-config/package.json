@@ -1,6 +1,6 @@
 {
   "name": "@famiglio/commitlint-config",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": false,
   "description": "A shareable Commitlint configuration enforcing conventional commits with workspace-aware scopes",
   "keywords": [
