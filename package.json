@@ -16,6 +16,7 @@
     "prepare": "lefthook install",
     "preview:pack": "turbo run preview:pack",
     "release:publish": "turbo run build && drpx",
+    "sbx": "turbo run build && sbx",
     "test": "turbo run test",
     "test:coverage": "turbo run test:coverage"
   },
@@ -30,6 +31,7 @@
     "@famiglio/drpx": "workspace:*",
     "@famiglio/eslint-plugin": "workspace:*",
     "@famiglio/prettier-config": "workspace:*",
+    "@famiglio/sbx": "workspace:*",
     "@prettier/plugin-xml": "catalog:",
     "@typescript/native": "catalog:",
     "cspell": "catalog:",
