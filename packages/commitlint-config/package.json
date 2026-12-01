@@ -49,6 +49,7 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
+    "!**/*.tsbuildinfo",
     "LICENSE"
   ],
   "scripts": {

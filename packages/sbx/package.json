@@ -50,6 +50,7 @@
   },
   "files": [
     "dist",
+    "!**/*.tsbuildinfo",
     "LICENSE"
   ],
   "scripts": {
