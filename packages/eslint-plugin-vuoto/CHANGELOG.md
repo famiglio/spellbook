@@ -1,5 +1,13 @@
 # @famiglio/eslint-plugin-vuoto
 
+## 1.0.4
+
+### Patch Changes
+
+- chore(release): automated patch release bump
+- Updated dependencies []:
+  - @famiglio/vuoto@1.0.4
+
 ## 1.0.3
 
 ### Patch Changes
