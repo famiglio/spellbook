@@ -4,13 +4,17 @@
 
 import type { WorkspacePackageManager } from '@famiglio/shared-spells/discover-workspace-scopes';
 
-import { buildLefthookConfig, type LefthookOptions } from './lefthook.js';
+import {
+  buildLefthookConfig,
+  buildSpellingHook,
+  type LefthookOptions,
+  mergeLefthook,
+} from './lefthook.js';
 import { mergeEditorconfig } from './merge/editorconfig.js';
 import { mergeJson } from './merge/json.js';
 import { createLinesMerge } from './merge/lines.js';
 import type { Merge } from './merge/types.js';
-import { mergeYaml } from './merge/yaml.js';
-import type { PnpmListSettings } from './pnpm-workspace.js';
+import type { PnpmSettings } from './pnpm-workspace.js';
 
 /**
  * Names of the tools, as typed after `spellbookx init`.
@@ -120,6 +124,12 @@ export interface ToolFile {
    * as they are when they exist, unless `--force` is passed.
    */
   merge?: Merge;
+  /**
+   * Only merges into an existing file, and never creates one. Without an
+   * existing file, nothing is written and nothing is reported: the file
+   * belongs to another tool, which is not set up.
+   */
+  mergeOnly?: boolean;
 }
 
 /**
@@ -131,6 +141,10 @@ export interface Tool {
    */
   name: ToolName;
   /**
+   * What the tool does, in a few words, for the interactive installer.
+   */
+  description: string;
+  /**
    * The development dependencies to install.
    */
   dependencies: readonly string[];
@@ -139,10 +153,11 @@ export interface Tool {
    */
   files: readonly ToolFile[];
   /**
-   * Items that list settings of `pnpm-workspace.yaml` must contain when the
-   * project uses pnpm. They are written before the packages are installed.
+   * Items of list settings, and entries of mapping settings, that
+   * `pnpm-workspace.yaml` must contain when the project uses pnpm. They are
+   * written before the packages are installed.
    */
-  pnpmSettings?: PnpmListSettings;
+  pnpmSettings?: PnpmSettings;
   /**
    * A binary of the installed packages to run, with its arguments, after the
    * files are written. It does not run with `--skip-install`.
@@ -193,6 +208,80 @@ export default defineConfig([famiglio.configs.recommended]);
 `;
 
 /**
+ * Path of the CSpell configuration that `init` creates.
+ */
+const CSPELL_CONFIG_PATH = '.config/cspell.yaml';
+
+/**
+ * Content of the CSpell configuration file: the shared configuration, plus a
+ * project dictionary that collects the words of this project.
+ */
+const CSPELL_CONFIG = `$schema: https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json
+version: '0.2'
+
+import:
+  - '@famiglio/cspell-config'
+
+dictionaryDefinitions:
+  - name: project-words
+    path: './cspell/project-words.txt'
+    addWords: true
+
+dictionaries:
+  - project-words
+
+ignorePaths:
+  - './cspell/**'
+`;
+
+/**
+ * Other CSpell configuration files that CSpell finds. If one of them exists,
+ * CSpell is already configured.
+ */
+const CSPELL_ALTERNATIVES: readonly string[] = [
+  ...withScriptExtensions('cspell.config'),
+  'cspell.config.json',
+  'cspell.config.yaml',
+  'cspell.config.yml',
+  'cspell.json',
+  'cspell.yaml',
+  'cspell.yml',
+  '.cspell.json',
+  'cSpell.json',
+  '.cSpell.json',
+  ...withScriptExtensions('.config/cspell.config'),
+  '.config/cspell.config.json',
+  '.config/cspell.config.yaml',
+  '.config/cspell.config.yml',
+  '.config/cspell.json',
+  '.config/cspell.yml',
+  '.config/.cspell.json',
+  '.config/cSpell.json',
+  '.config/.cSpell.json',
+];
+
+/**
+ * Other names of the Lefthook configuration file, which can be merged as
+ * YAML.
+ */
+const LEFTHOOK_MERGE_INTO: readonly string[] = [
+  'lefthook.yaml',
+  '.lefthook.yml',
+  '.lefthook.yaml',
+  '.config/lefthook.yml',
+  '.config/lefthook.yaml',
+];
+
+/**
+ * Lefthook files in other formats, which cannot be merged as YAML.
+ */
+const LEFTHOOK_ALTERNATIVES: readonly string[] = [
+  'lefthook',
+  '.lefthook',
+  '.config/lefthook',
+].flatMap((base) => ['json', 'jsonc', 'toml'].map((ext) => `${base}.${ext}`));
+
+/**
  * Builds the Lefthook configuration for the tools of the project: the tools
  * named after `init` and the ones that `package.json` already depends on.
  * @param options - The package manager, the named tools and `package.json`.
@@ -227,6 +316,7 @@ function generateLefthook(options: GenerateOptions): string {
  * The czg setup, shared by the `cz` and `czg` names.
  */
 const czTool: Omit<Tool, 'name'> = {
+  description: 'Interactive commit prompt',
   dependencies: ['@famiglio/cz-config', 'czg'],
   files: [
     {
@@ -243,6 +333,7 @@ const czTool: Omit<Tool, 'name'> = {
 export const TOOLS: Readonly<Record<ToolName, Tool>> = {
   commitlint: {
     name: 'commitlint',
+    description: 'Commit message rules',
     dependencies: [
       '@famiglio/commitlint-config',
       '@commitlint/cli',
@@ -262,23 +353,45 @@ export const TOOLS: Readonly<Record<ToolName, Tool>> = {
   },
   cspell: {
     name: 'cspell',
+    description: 'Spell checking',
     dependencies: ['@famiglio/cspell-config', 'cspell'],
     files: [
+      // Written first: once the configuration exists, it would count as an
+      // existing CSpell setup and the dictionary would be skipped.
       {
-        path: 'cspell.config.mjs',
-        source: { content: reExport('@famiglio/cspell-config') },
-        alternatives: [
-          ...withScriptExtensions('cspell.config'),
-          'cspell.config.json',
-          'cspell.config.yaml',
-          'cspell.config.yml',
-          'cspell.json',
-          'cspell.yaml',
-          'cspell.yml',
-          '.cspell.json',
-          'cSpell.json',
-          '.cSpell.json',
-        ],
+        path: '.config/cspell/project-words.txt',
+        source: { content: '' },
+        alternatives: [CSPELL_CONFIG_PATH, ...CSPELL_ALTERNATIVES],
+        // The words belong to the project: keep them, even with --force.
+        merge: (current) => current,
+      },
+      {
+        path: CSPELL_CONFIG_PATH,
+        source: { content: CSPELL_CONFIG },
+        alternatives: CSPELL_ALTERNATIVES,
+      },
+      {
+        path: 'package.json',
+        source: {
+          content: `${JSON.stringify({
+            scripts: {
+              'lint:spelling':
+                'cspell --no-progress --no-summary --validate-directives --show-suggestions .',
+            },
+          })}\n`,
+        },
+        alternatives: [],
+        merge: mergeJson,
+      },
+      // Checks the staged files before each commit, when the project already
+      // uses Lefthook. `init lefthook` adds the same job by itself.
+      {
+        path: 'lefthook.yml',
+        source: { generate: ({ manager }) => buildSpellingHook(manager) },
+        mergeInto: LEFTHOOK_MERGE_INTO,
+        alternatives: LEFTHOOK_ALTERNATIVES,
+        merge: mergeLefthook,
+        mergeOnly: true,
       },
     ],
   },
@@ -286,6 +399,7 @@ export const TOOLS: Readonly<Record<ToolName, Tool>> = {
   czg: { name: 'czg', ...czTool },
   editorconfig: {
     name: 'editorconfig',
+    description: 'Editor settings',
     dependencies: ['@famiglio/editorconfig'],
     files: [
       {
@@ -298,6 +412,7 @@ export const TOOLS: Readonly<Record<ToolName, Tool>> = {
   },
   eslint: {
     name: 'eslint',
+    description: 'Linting',
     dependencies: ['@famiglio/eslint-plugin', 'eslint', 'typescript'],
     files: [
       {
@@ -309,23 +424,18 @@ export const TOOLS: Readonly<Record<ToolName, Tool>> = {
   },
   lefthook: {
     name: 'lefthook',
+    description: 'Git hooks',
     dependencies: ['lefthook'],
+    // pnpm runs no install scripts unless they are allowed, and the one of
+    // lefthook installs its binary: without it, the install fails.
+    pnpmSettings: { allowBuilds: { lefthook: true } },
     files: [
       {
         path: 'lefthook.yml',
         source: { generate: generateLefthook },
-        mergeInto: [
-          'lefthook.yaml',
-          '.lefthook.yml',
-          '.lefthook.yaml',
-          '.config/lefthook.yml',
-          '.config/lefthook.yaml',
-        ],
-        // Lefthook files in other formats, which cannot be merged as YAML.
-        alternatives: ['lefthook', '.lefthook', '.config/lefthook'].flatMap(
-          (base) => ['json', 'jsonc', 'toml'].map((ext) => `${base}.${ext}`),
-        ),
-        merge: mergeYaml,
+        mergeInto: LEFTHOOK_MERGE_INTO,
+        alternatives: LEFTHOOK_ALTERNATIVES,
+        merge: mergeLefthook,
       },
       {
         path: 'package.json',
@@ -340,6 +450,7 @@ export const TOOLS: Readonly<Record<ToolName, Tool>> = {
   },
   prettier: {
     name: 'prettier',
+    description: 'Formatting',
     dependencies: ['@famiglio/prettier-config', 'prettier'],
     // pnpm does not hoist the plugins, so Prettier would not find them.
     pnpmSettings: {
@@ -370,6 +481,7 @@ export const TOOLS: Readonly<Record<ToolName, Tool>> = {
   },
   vscode: {
     name: 'vscode',
+    description: 'VS Code settings and extensions',
     dependencies: ['@famiglio/vscode-config'],
     files: [
       {

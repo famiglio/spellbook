@@ -15,7 +15,12 @@ import {
   getInstallCommand,
   getPackageManager,
 } from '../package-manager.js';
-import { findPnpmWorkspace, mergePnpmSettings } from '../pnpm-workspace.js';
+import {
+  combinePnpmSettings,
+  findPnpmWorkspace,
+  mergePnpmSettings,
+  PNPM_WORKSPACE_FILE,
+} from '../pnpm-workspace.js';
 import {
   type GenerateOptions,
   isToolName,
@@ -28,21 +33,26 @@ import {
 /**
  * Text printed by `spellbookx init --help`.
  */
-export const INIT_HELP_TEXT: string = `Usage: spellbookx init <tool...> [options]
+export const INIT_HELP_TEXT: string = `Usage: spellbookx init [tool...] [options]
 
 Installs the spellbook configuration of each tool and creates its
 configuration files in the current folder. Existing files are kept, except
 .editorconfig, .prettierignore, lefthook.yml, the .vscode/ files and the
-prepare script of package.json, which are merged: what is missing is added.
+scripts of package.json, which are merged: what is missing is added.
 
 Tools:
   ${TOOL_NAMES.join(', ')}
   (cz and czg are the same tool)
 
+Without tools, in a terminal, init asks which tools to set up, whether to
+install the packages and whether to overwrite existing files.
+
 Options:
   -f, --force         Overwrite configuration files that already exist, and
                       use the package values when a merged value differs
       --skip-install  Create the files without installing the packages
+  -n, --dry-run       Show what would be installed, created and merged,
+                      without changing anything
   -h, --help          Show this help and exit
 `;
 
@@ -122,6 +132,28 @@ function findInstalledPackage(
 }
 
 /**
+ * Thrown when a tool file is copied from a package that is not installed.
+ */
+class PackageNotInstalledError extends Error {
+  /**
+   * The package that is missing.
+   */
+  readonly packageName: string;
+
+  /**
+   * Creates the error.
+   * @param packageName - The package that is missing.
+   */
+  constructor(packageName: string) {
+    super(
+      `${packageName} is not installed. Install it, or run the command without --skip-install.`,
+    );
+    this.name = 'PackageNotInstalledError';
+    this.packageName = packageName;
+  }
+}
+
+/**
  * Reads the content of a tool file.
  * @param file - The tool file.
  * @param cwd - The project folder, where the packages are installed.
@@ -154,11 +186,7 @@ function readContent(
     }
   }
 
-  if (!resolved) {
-    throw new Error(
-      `${packageName} is not installed. Install it, or run the command without --skip-install.`,
-    );
-  }
+  if (!resolved) throw new PackageNotInstalledError(packageName);
 
   if ('copyFrom' in source) return readFileSync(resolved, 'utf8');
 
@@ -206,11 +234,26 @@ export function init(args: readonly string[], context: Context): number {
     return 0;
   }
 
+  const isDryRun = values['dry-run'] === true;
+  /**
+   * Picks the verb of a message: what happened, or with --dry-run, what
+   * would happen.
+   * @param done - The verb of a normal run, for example `Created`.
+   * @param planned - The verb of a dry run, for example `Would create`.
+   * @returns The verb to use.
+   */
+  const verb = (done: string, planned: string) => (isDryRun ? planned : done);
+
   const unknown = positionals.filter((name) => !isToolName(name));
   if (unknown.length > 0) {
     return fail(`unknown tool: ${unknown.join(', ')}`, true);
   }
-  if (positionals.length === 0) return fail('name at least one tool', true);
+  if (positionals.length === 0) {
+    return fail(
+      'name at least one tool, or run it in a terminal to choose them',
+      true,
+    );
+  }
 
   const packageJson = readPackageJson(cwd);
   if (!packageJson) {
@@ -227,11 +270,14 @@ export function init(args: readonly string[], context: Context): number {
   const counts = { created: 0, merged: 0, overwrote: 0, kept: 0, skipped: 0 };
   const manager = getPackageManager(cwd);
 
+  // Whether the folder holds a pnpm-workspace.yaml when the install runs,
+  // including one that a dry run would create.
+  let isWorkspaceRoot = existsSync(path.join(cwd, PNPM_WORKSPACE_FILE));
+
   // Written before the install, so that pnpm applies them while installing.
-  const pnpmSettings = Object.assign(
-    {},
-    ...tools.map(({ pnpmSettings: settings }) => settings ?? {}),
-  ) as Record<string, string[]>;
+  const pnpmSettings = combinePnpmSettings(
+    tools.map(({ pnpmSettings: settings }) => settings ?? {}),
+  );
   if (manager === 'pnpm' && Object.keys(pnpmSettings).length > 0) {
     const file = findPnpmWorkspace(cwd);
     const name = chalk.bold(path.relative(cwd, file));
@@ -243,13 +289,14 @@ export function init(args: readonly string[], context: Context): number {
         say('kept', `Kept ${name}: it is already up to date`);
         counts.kept += 1;
       } else {
-        writeFileSync(file, merged);
+        if (!isDryRun) writeFileSync(file, merged);
+        if (path.dirname(file) === path.resolve(cwd)) isWorkspaceRoot = true;
         say(
           isNew ? 'created' : 'merged',
-          `${isNew ? 'Created' : 'Merged'} ${name}`,
+          `${isNew ? verb('Created', 'Would create') : verb('Merged', 'Would merge')} ${name}`,
         );
         counts[isNew ? 'created' : 'merged'] += 1;
-        if (values['skip-install']) {
+        if (!isDryRun && values['skip-install']) {
           say(
             'install',
             `Run ${chalk.bold('pnpm install')} to apply the new pnpm settings`,
@@ -269,14 +316,17 @@ export function init(args: readonly string[], context: Context): number {
       manager,
       dependencies,
       cwd,
+      isWorkspaceRoot,
     );
 
     say(
       'install',
-      `Installing with ${chalk.bold(`${command} ${installArgs.join(' ')}`)}`,
+      `${verb('Installing', 'Would install')} with ${chalk.bold(`${command} ${installArgs.join(' ')}`)}`,
     );
-    const code = exec(command, installArgs, cwd);
-    if (code !== 0) return fail(`${command} exited with code ${code}`);
+    if (!isDryRun) {
+      const code = exec(command, installArgs, cwd);
+      if (code !== 0) return fail(`${command} exited with code ${code}`);
+    }
   }
 
   let isFailed = false;
@@ -289,6 +339,9 @@ export function init(args: readonly string[], context: Context): number {
   for (const tool of tools) {
     for (const file of tool.files) {
       const existing = findExisting(file, cwd, packageJson);
+      // The file belongs to a tool that the project does not use.
+      if (existing === undefined && file.mergeOnly) continue;
+
       const mergeTargets = [file.path, ...(file.mergeInto ?? [])];
       const isForce = values.force === true;
       const isMerge =
@@ -307,9 +360,35 @@ export function init(args: readonly string[], context: Context): number {
         continue;
       }
 
+      const kind = isMerge ? 'merged' : isOverwrite ? 'overwrote' : 'created';
+      const planned = isMerge
+        ? 'Would merge'
+        : isOverwrite
+          ? 'Would overwrite'
+          : 'Would create';
+
       try {
         const target = path.join(cwd, filePath);
-        const incoming = readContent(file, cwd, generateOptions);
+        let incoming: string;
+        try {
+          incoming = readContent(file, cwd, generateOptions);
+        } catch (error) {
+          // A dry run installs nothing, but a real run would install the
+          // package before it reads the file.
+          if (
+            !isDryRun ||
+            values['skip-install'] ||
+            !(error instanceof PackageNotInstalledError)
+          ) {
+            throw error;
+          }
+          say(
+            kind,
+            `${planned} ${name}, from ${error.packageName} once it is installed`,
+          );
+          counts[kind] += 1;
+          continue;
+        }
 
         if (isMerge && file.merge) {
           const current = readFileSync(target, 'utf8');
@@ -318,20 +397,22 @@ export function init(args: readonly string[], context: Context): number {
             say('kept', `Kept ${name}: it is already up to date`);
             counts.kept += 1;
           } else {
-            writeFileSync(target, merged);
-            say('merged', `Merged ${name}`);
+            if (!isDryRun) writeFileSync(target, merged);
+            say('merged', `${verb('Merged', 'Would merge')} ${name}`);
             counts.merged += 1;
           }
           continue;
         }
 
-        mkdirSync(path.dirname(target), { recursive: true });
-        writeFileSync(target, incoming);
+        if (!isDryRun) {
+          mkdirSync(path.dirname(target), { recursive: true });
+          writeFileSync(target, incoming);
+        }
         say(
-          isOverwrite ? 'overwrote' : 'created',
-          `${isOverwrite ? 'Overwrote' : 'Created'} ${name}`,
+          kind,
+          `${verb(isOverwrite ? 'Overwrote' : 'Created', planned)} ${name}`,
         );
-        counts[isOverwrite ? 'overwrote' : 'created'] += 1;
+        counts[kind] += 1;
       } catch (error) {
         isFailed = true;
         say(
@@ -355,6 +436,11 @@ export function init(args: readonly string[], context: Context): number {
       continue;
     }
 
+    if (isDryRun) {
+      say('install', `Would run ${commandLine}`);
+      continue;
+    }
+
     say('install', `Running ${commandLine}`);
     const code = exec(command, commandArgs, cwd);
     if (code === 0) {
@@ -369,7 +455,14 @@ export function init(args: readonly string[], context: Context): number {
     .filter(([, count]) => count > 0)
     .map(([kind, count]) => `${count} ${kind}`)
     .join(', ');
-  if (summary) say('done', `Done: ${summary}`);
+  if (isDryRun) {
+    say(
+      'done',
+      `Dry run, nothing was changed${summary ? `. Planned: ${summary}` : ''}`,
+    );
+  } else if (summary) {
+    say('done', `Done: ${summary}`);
+  }
 
   return isFailed ? 1 : 0;
 }
@@ -379,12 +472,13 @@ export function init(args: readonly string[], context: Context): number {
  * @param args - The arguments after `init`.
  * @returns The options and the tool names.
  */
-function parseInitArgs(args: readonly string[]) {
+export function parseInitArgs(args: readonly string[]) {
   return parseArgs({
     args: [...args],
     options: {
       force: { type: 'boolean', short: 'f' },
       'skip-install': { type: 'boolean' },
+      'dry-run': { type: 'boolean', short: 'n' },
       help: { type: 'boolean', short: 'h' },
     },
     allowPositionals: true,

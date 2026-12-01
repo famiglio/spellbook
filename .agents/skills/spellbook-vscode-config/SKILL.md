@@ -55,7 +55,7 @@ Then reopen the project. VS Code offers to install the recommended extensions, a
 - **Prettier:** the default formatter for every language, format on save, only when the project has a Prettier configuration.
 - **ESLint:** fixes on save, ESLint for JavaScript, TypeScript, JSON, JSONC, Markdown, CSS and shell files, and the right `eslint.config.*` for each package of a monorepo. TypeScript does not organize imports on save, so it does not undo the ESLint import order.
 - **TypeScript:** the version in `node_modules/typescript`. Auto-imports use the `.js` extension, single quotes and `import type`.
-- **CSpell:** the project `cspell.config.mjs`.
+- **CSpell:** the project `.config/cspell.yaml`.
 - **Git:** the commit message box warns past 72 characters in the subject and 100 in a line, the Commitlint limits.
 - **Markdown:** word wrap, and trailing spaces are kept.
 - **Rust, Python and TOML:** rustfmt with Clippy, Ruff with Pylance in `standard` mode, and Prettier for TOML.
@@ -64,7 +64,7 @@ Then reopen the project. VS Code offers to install the recommended extensions, a
 
 ## 4. Adapt to the Project
 
-- If the CSpell configuration is not `cspell.config.mjs`, change `cSpell.import`.
+- If the CSpell configuration is not `.config/cspell.yaml`, change `cSpell.import`.
 - If the project does not use pnpm, change `npm.packageManager`.
 - Leave settings for languages the project does not use: they do nothing without the files. Remove recommendations only if the user asks.
 

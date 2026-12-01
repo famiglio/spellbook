@@ -2,7 +2,7 @@
  * @file Tests for the `spellbookx init` command.
  */
 
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import Module from 'node:module';
 import path from 'node:path';
 
@@ -59,6 +59,22 @@ const PROJECT = { ...EMPTY_PROJECT, ...INSTALLED };
  */
 function read(root: string, file: string): string {
   return readFileSync(path.join(root, file), 'utf8');
+}
+
+/**
+ * Reads every file of a project, to check that nothing changed.
+ * @param root - The project folder.
+ * @returns The content of each file, keyed by its path.
+ */
+function snapshot(root: string): Record<string, string> {
+  return Object.fromEntries(
+    readdirSync(root, { recursive: true, withFileTypes: true })
+      .filter((entry) => entry.isFile())
+      .map((entry) => {
+        const file = path.join(entry.parentPath, entry.name);
+        return [path.relative(root, file), readFileSync(file, 'utf8')];
+      }),
+  );
 }
 
 afterEach(removeProjects);
@@ -127,7 +143,6 @@ describe('spellbookx init', () => {
 
   it.each([
     ['commitlint', 'commitlint.config.mjs', '@famiglio/commitlint-config'],
-    ['cspell', 'cspell.config.mjs', '@famiglio/cspell-config'],
     ['cz', 'cz.config.mjs', '@famiglio/cz-config'],
     ['czg', 'cz.config.mjs', '@famiglio/cz-config'],
     ['eslint', 'eslint.config.mjs', '@famiglio/eslint-plugin'],
@@ -139,6 +154,126 @@ describe('spellbookx init', () => {
     expect(init([tool], context)).toBe(0);
     expect(read(root, file)).toContain(`from '${packageName}'`);
     expect(context.out()).toContain(`Created ${file}`);
+  });
+
+  it('creates the CSpell configuration in .config/ with a project dictionary', () => {
+    const root = createProject(PROJECT);
+    const context = createContext(root);
+
+    expect(init(['cspell'], context)).toBe(0);
+    const config = read(root, '.config/cspell.yaml');
+    expect(config).toContain("- '@famiglio/cspell-config'");
+    expect(config).toContain("path: './cspell/project-words.txt'");
+    expect(config).toContain('addWords: true');
+    expect(read(root, '.config/cspell/project-words.txt')).toBe('');
+    expect(context.out()).toContain('Created .config/cspell.yaml');
+    expect(context.out()).toContain('Created .config/cspell/project-words.txt');
+  });
+
+  it('adds the lint:spelling script to package.json', () => {
+    const root = createProject({
+      ...PROJECT,
+      'package.json': {
+        ...EMPTY_PROJECT['package.json'],
+        scripts: { test: 'vitest' },
+      },
+    });
+    const context = createContext(root);
+
+    expect(init(['cspell'], context)).toBe(0);
+    expect(JSON.parse(read(root, 'package.json'))).toMatchObject({
+      scripts: {
+        test: 'vitest',
+        'lint:spelling':
+          'cspell --no-progress --no-summary --validate-directives --show-suggestions .',
+      },
+    });
+  });
+
+  it('adds the spelling job to an existing Lefthook configuration', () => {
+    const root = createProject({
+      ...PROJECT,
+      '.config/lefthook.yml':
+        "# mine\npre-commit:\n  jobs:\n    - name: 'lint'\n      run: 'eslint'\n",
+    });
+    const context = createContext(root);
+
+    expect(init(['cspell', '--skip-install'], context)).toBe(0);
+    const config = read(root, '.config/lefthook.yml');
+    expect(config).toMatch(/^# mine\n/);
+    expect(config.indexOf("- name: 'lint'")).toBeLessThan(
+      config.indexOf("- name: 'lint:spelling'"),
+    );
+    expect(config).toContain('--validate-directives --show-suggestions');
+    // Only the job: the other settings of the project stay as they are.
+    expect(config).not.toContain('piped');
+    expect(config).not.toContain('post-merge');
+    expect(context.out()).toContain('Merged .config/lefthook.yml');
+  });
+
+  it('renames the spelling job of an earlier version instead of adding one', () => {
+    const root = createProject({
+      ...PROJECT,
+      'lefthook.yml':
+        "pre-commit:\n  jobs:\n    - name: 'cspell'\n      run: 'mine'\n",
+    });
+    const context = createContext(root);
+
+    expect(init(['cspell', '--skip-install'], context)).toBe(0);
+    expect(read(root, 'lefthook.yml')).toBe(
+      "pre-commit:\n  jobs:\n    - name: 'lint:spelling'\n      run: 'mine'\n      fail_text: 'Fix the misspelling or add the word to the CSpell dictionary.'\n",
+    );
+  });
+
+  it('creates no Lefthook configuration when the project has none', () => {
+    const root = createProject(PROJECT);
+    const context = createContext(root);
+
+    expect(init(['cspell', '--skip-install'], context)).toBe(0);
+    expect(existsSync(path.join(root, 'lefthook.yml'))).toBe(false);
+    expect(context.out()).not.toContain('lefthook');
+  });
+
+  it.each([
+    ['lefthook', 'cspell'],
+    ['cspell', 'lefthook'],
+  ])('adds the spelling job once with init %s %s', (first, second) => {
+    const root = createProject(PROJECT);
+    const context = createContext(root);
+
+    expect(init([first, second, '--skip-install'], context)).toBe(0);
+    const config = read(root, 'lefthook.yml');
+    expect(config.match(/- name: 'lint:spelling'/g)).toHaveLength(1);
+  });
+
+  it.each(['cspell.config.mjs', 'cspell.json', '.config/cspell.json'])(
+    'creates no CSpell file when %s already exists',
+    (file) => {
+      const root = createProject({ ...PROJECT, [file]: '{}' });
+      const context = createContext(root);
+
+      expect(init(['cspell'], context)).toBe(0);
+      expect(existsSync(path.join(root, '.config/cspell.yaml'))).toBe(false);
+      expect(
+        existsSync(path.join(root, '.config/cspell/project-words.txt')),
+      ).toBe(false);
+      expect(context.out()).toContain(`${file} already exists`);
+    },
+  );
+
+  it('keeps the project words when the CSpell configuration is overwritten', () => {
+    const root = createProject({
+      ...PROJECT,
+      '.config/cspell.yaml': 'mine\n',
+      '.config/cspell/project-words.txt': 'famiglio\n',
+    });
+    const context = createContext(root);
+
+    expect(init(['cspell', '--force'], context)).toBe(0);
+    expect(read(root, '.config/cspell.yaml')).toContain(
+      '@famiglio/cspell-config',
+    );
+    expect(read(root, '.config/cspell/project-words.txt')).toBe('famiglio\n');
   });
 
   it('copies the .editorconfig file from the installed package', () => {
@@ -256,6 +391,26 @@ describe('spellbookx init', () => {
     expect(context.calls[0]?.args).toContain('-w');
   });
 
+  it('allows the lefthook install script with pnpm, before it installs', () => {
+    const root = createProject({
+      ...PROJECT,
+      'pnpm-workspace.yaml': "packages:\n  - 'packages/*'\n",
+    });
+    let settings = '';
+    const context = {
+      ...createContext(root),
+      exec: () => {
+        settings = read(root, 'pnpm-workspace.yaml');
+        return 0;
+      },
+    };
+
+    expect(init(['lefthook', 'prettier'], context)).toBe(0);
+    expect(settings).toBe(
+      "packages:\n  - 'packages/*'\n\nallowBuilds:\n  lefthook: true\n\npublicHoistPattern:\n  - '*prettier-plugin-*'\n  - '@prettier/plugin-*'\n",
+    );
+  });
+
   it('writes the pnpm settings before it installs', () => {
     const root = createProject(PROJECT);
     let hasSettings = false;
@@ -332,8 +487,8 @@ describe('spellbookx init', () => {
     expect(config).toContain(
       "run: 'pnpm exec eslint --no-warn-ignored --fix {staged_files}'",
     );
-    expect(config).toContain("- name: 'cspell'");
-    expect(config).not.toContain("- name: 'prettier'");
+    expect(config).toContain("- name: 'lint:spelling'");
+    expect(config).not.toContain("- name: 'fmt'");
     expect(config).not.toContain('pre-push:');
     expect(context.out()).toContain('Run pnpm exec lefthook install');
   });
@@ -378,7 +533,10 @@ describe('spellbookx init', () => {
     const config = read(root, '.config/lefthook.yml');
     expect(config).toMatch(/^# mine\n/);
     expect(config).toContain("run: 'mine'");
-    expect(config).toContain("- name: 'cspell'");
+    // The job of an earlier version is renamed, not added a second time.
+    expect(config).toContain("- name: 'lint'");
+    expect(config).not.toContain("- name: 'eslint'");
+    expect(config).toContain("- name: 'lint:spelling'");
     expect(config).toContain('post-merge:');
     expect(existsSync(path.join(root, 'lefthook.yml'))).toBe(false);
     expect(context.out()).toContain('Merged .config/lefthook.yml');
@@ -410,8 +568,22 @@ describe('spellbookx init', () => {
     expect(init(['lefthook'], context)).toBe(0);
     expect(
       base.calls.map(({ command, args }) => [command, ...args].join(' ')),
-    ).toEqual(['pnpm add -D lefthook', 'pnpm exec lefthook install']);
+      // allowBuilds creates pnpm-workspace.yaml, which makes the folder a
+      // workspace root: pnpm then needs -w.
+    ).toEqual(['pnpm add -D -w lefthook', 'pnpm exec lefthook install']);
     expect(hasConfig).toBe(true);
+  });
+
+  it('replaces the example lefthook.yml that the lefthook package writes', () => {
+    const root = createProject({
+      ...PROJECT,
+      'lefthook.yml': '# EXAMPLE USAGE:\n#\n# pre-push:\n#   jobs: []\n',
+    });
+    const context = createContext(root);
+
+    expect(init(['lefthook', 'eslint', '--skip-install'], context)).toBe(0);
+    expect(read(root, 'lefthook.yml')).toContain("- name: 'lint'");
+    expect(context.err()).toBe('');
   });
 
   it('fails when the Git hooks cannot be installed', () => {
@@ -531,5 +703,90 @@ describe('spellbookx init', () => {
     expect(context.err()).toContain('@famiglio/editorconfig is not installed');
     expect(context.err()).not.toContain('Require stack');
     expect(existsSync(path.join(root, 'eslint.config.mjs'))).toBe(true);
+  });
+
+  describe('--dry-run', () => {
+    it('changes nothing and runs nothing', () => {
+      const root = createProject({
+        ...PROJECT,
+        'pnpm-workspace.yaml': "packages:\n  - 'packages/*'\n",
+      });
+      const before = snapshot(root);
+      const context = createContext(root);
+
+      expect(
+        init(['eslint', 'prettier', 'lefthook', '--dry-run'], context),
+      ).toBe(0);
+      expect(snapshot(root)).toEqual(before);
+      expect(context.calls).toEqual([]);
+    });
+
+    it('reports what it would do', () => {
+      const root = createProject(PROJECT);
+      const context = createContext(root);
+
+      expect(init(['eslint', 'lefthook', '-n'], context)).toBe(0);
+      const out = context.out();
+      expect(out).toContain('Would create pnpm-workspace.yaml');
+      // A real run creates pnpm-workspace.yaml first, so pnpm needs -w.
+      expect(out).toContain(
+        'Would install with pnpm add -D -w @famiglio/eslint-plugin eslint',
+      );
+      expect(out).toContain('Would create eslint.config.mjs');
+      expect(out).toContain('Would create lefthook.yml');
+      expect(out).toContain('Would merge package.json');
+      expect(out).toContain('Would run pnpm exec lefthook install');
+      expect(out).toContain('Dry run, nothing was changed. Planned: ');
+      expect(out).not.toContain('Done:');
+    });
+
+    it('tells which merged files would change', () => {
+      const root = createProject({
+        ...PROJECT,
+        '.editorconfig': '[*]\nindent_size = 4\n',
+        '.vscode/settings.json': '{ "a": 1 }\n',
+      });
+      const context = createContext(root);
+
+      expect(init(['editorconfig', 'vscode', '--dry-run'], context)).toBe(0);
+      expect(context.out()).toContain('Would merge .editorconfig');
+      expect(context.out()).toContain(
+        'Kept .vscode/settings.json: it is already up to date',
+      );
+      expect(read(root, '.editorconfig')).toBe('[*]\nindent_size = 4\n');
+    });
+
+    it('reports the overwrites of --force', () => {
+      const root = createProject({ ...PROJECT, 'eslint.config.mjs': 'mine' });
+      const context = createContext(root);
+
+      expect(init(['eslint', '--force', '--dry-run'], context)).toBe(0);
+      expect(context.out()).toContain('Would overwrite eslint.config.mjs');
+      expect(read(root, 'eslint.config.mjs')).toBe('mine');
+    });
+
+    it('plans the files of packages that the install would add', () => {
+      const root = createProject(EMPTY_PROJECT);
+      const context = createContext(root);
+
+      expect(init(['editorconfig', '--dry-run'], context)).toBe(0);
+      expect(context.out()).toContain(
+        'Would create .editorconfig, from @famiglio/editorconfig once it is installed',
+      );
+      expect(context.err()).toBe('');
+    });
+
+    it('reports the errors that a run with --skip-install would have', () => {
+      const root = createProject(EMPTY_PROJECT);
+      const context = createContext(root);
+
+      expect(
+        init(['editorconfig', '--skip-install', '--dry-run'], context),
+      ).toBe(1);
+      expect(context.err()).toContain(
+        '@famiglio/editorconfig is not installed',
+      );
+      expect(existsSync(path.join(root, '.editorconfig'))).toBe(false);
+    });
   });
 });

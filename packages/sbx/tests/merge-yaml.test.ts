@@ -52,6 +52,12 @@ describe('mergeYaml', () => {
 `);
   });
 
+  it('replaces a file that holds only comments', () => {
+    expect(merge('# example\n# pre-push:\n#   jobs: []\n', 'a: 1\n')).toBe(
+      'a: 1\n',
+    );
+  });
+
   it('replaces different values with force', () => {
     expect(
       mergeYaml(

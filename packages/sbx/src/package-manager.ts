@@ -40,19 +40,27 @@ export function getPackageManager(cwd: string): WorkspacePackageManager {
  * @param dependencies - The packages to install.
  * @param cwd - The project folder. In the root of a pnpm workspace, `-w` is
  * added so that pnpm installs the packages there.
+ * @param isWorkspaceRoot - Whether `cwd` is the root of a pnpm workspace.
+ * By default, whether it holds a `pnpm-workspace.yaml`; a dry run passes
+ * `true` for the file that it would create.
  * @returns The command to run.
  */
 export function getInstallCommand(
   manager: WorkspacePackageManager,
   dependencies: readonly string[],
   cwd: string,
+  isWorkspaceRoot: boolean = existsSync(path.join(cwd, 'pnpm-workspace.yaml')),
 ): Command {
   switch (manager) {
     case 'pnpm': {
-      const workspaceRoot = existsSync(path.join(cwd, 'pnpm-workspace.yaml'));
       return {
         command: 'pnpm',
-        args: ['add', '-D', ...(workspaceRoot ? ['-w'] : []), ...dependencies],
+        args: [
+          'add',
+          '-D',
+          ...(isWorkspaceRoot ? ['-w'] : []),
+          ...dependencies,
+        ],
       };
     }
     case 'yarn': {

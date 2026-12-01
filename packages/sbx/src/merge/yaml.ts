@@ -189,6 +189,9 @@ export const mergeYaml: Merge = (existing, incoming, { force }) => {
   if (existing.trim() === '') return incoming;
 
   const document = parseYaml(existing, 'the existing file');
+  // A file of comments only holds no data, like the example lefthook.yml that
+  // the lefthook package writes when it is installed: use the incoming file.
+  if (document.contents === null) return incoming;
   if (!isMap(document.contents)) {
     throw new Error('the existing file does not hold a YAML mapping');
   }

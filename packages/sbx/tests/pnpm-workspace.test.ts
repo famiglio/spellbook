@@ -6,7 +6,11 @@ import path from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { findPnpmWorkspace, mergePnpmSettings } from '../src/index.js';
+import {
+  combinePnpmSettings,
+  findPnpmWorkspace,
+  mergePnpmSettings,
+} from '../src/index.js';
 import { createProject, removeProjects } from './helpers.js';
 
 const SETTINGS = {
@@ -46,6 +50,38 @@ describe('mergePnpmSettings', () => {
     expect(mergePnpmSettings(existing, SETTINGS)).toBe(existing);
   });
 
+  it('adds a missing mapping setting', () => {
+    expect(
+      mergePnpmSettings("packages:\n  - 'packages/*'\n", {
+        allowBuilds: { lefthook: true },
+      }),
+    ).toBe("packages:\n  - 'packages/*'\n\nallowBuilds:\n  lefthook: true\n");
+  });
+
+  it('adds only the missing entries to an existing mapping', () => {
+    expect(
+      mergePnpmSettings('allowBuilds:\n  esbuild: true # keep\n', {
+        allowBuilds: { lefthook: true },
+      }),
+    ).toBe('allowBuilds:\n  esbuild: true # keep\n  lefthook: true\n');
+  });
+
+  it('keeps an entry that the project denies', () => {
+    const existing = 'allowBuilds:\n  lefthook: false\n';
+
+    expect(
+      mergePnpmSettings(existing, { allowBuilds: { lefthook: true } }),
+    ).toBe(existing);
+  });
+
+  it('throws when a mapping setting is not a mapping', () => {
+    expect(() =>
+      mergePnpmSettings('allowBuilds: [a]\n', {
+        allowBuilds: { lefthook: true },
+      }),
+    ).toThrow('allowBuilds in pnpm-workspace.yaml is not a mapping');
+  });
+
   it('throws on invalid YAML', () => {
     expect(() => mergePnpmSettings('a: [', SETTINGS)).toThrow(
       'is not valid YAML',
@@ -80,5 +116,20 @@ describe('findPnpmWorkspace', () => {
     expect(findPnpmWorkspace(root)).toBe(
       path.join(root, 'pnpm-workspace.yaml'),
     );
+  });
+});
+
+describe('combinePnpmSettings', () => {
+  it('joins the lists and the mappings of several tools', () => {
+    expect(
+      combinePnpmSettings([
+        { publicHoistPattern: ['a'], allowBuilds: { lefthook: true } },
+        { publicHoistPattern: ['a', 'b'], allowBuilds: { esbuild: true } },
+        {},
+      ]),
+    ).toEqual({
+      publicHoistPattern: ['a', 'b'],
+      allowBuilds: { lefthook: true, esbuild: true },
+    });
   });
 });

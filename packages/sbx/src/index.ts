@@ -5,10 +5,23 @@
  */
 
 export { init, INIT_HELP_TEXT } from './commands/init.js';
+export {
+  initInteractive,
+  INTERACTIVE_TOOLS,
+  type Prompter,
+  type PromptOption,
+  shouldPromptInit,
+  toolsThatNeedInstall,
+} from './commands/init-interactive.js';
 export type { Context, Exec } from './context.js';
 export { processContext, spawnExec } from './context.js';
 export type { LefthookOptions } from './lefthook.js';
-export { buildLefthookConfig } from './lefthook.js';
+export {
+  buildLefthookConfig,
+  buildSpellingHook,
+  mergeLefthook,
+  renameLegacyJobs,
+} from './lefthook.js';
 export { mergeEditorconfig } from './merge/editorconfig.js';
 export { mergeJson } from './merge/json.js';
 export { createLinesMerge } from './merge/lines.js';
@@ -24,8 +37,9 @@ export {
   getRunCommand,
   LOCK_FILES,
 } from './package-manager.js';
-export type { PnpmListSettings } from './pnpm-workspace.js';
+export type { PnpmListSettings, PnpmSettings } from './pnpm-workspace.js';
 export {
+  combinePnpmSettings,
   findPnpmWorkspace,
   mergePnpmSettings,
   PNPM_WORKSPACE_FILE,
@@ -36,6 +50,7 @@ export {
   getVersion,
   HELP_TEXT,
   run,
+  runInteractive,
 } from './run.js';
 export type {
   GenerateOptions,

@@ -44,6 +44,11 @@ export interface Context {
    * Colors the output. Its color level decides whether colors are written.
    */
   chalk: ChalkInstance;
+  /**
+   * Whether someone can answer questions: the input and the output are a
+   * terminal. Without it, commands never ask anything.
+   */
+  isInteractive?: boolean;
 }
 
 /**
@@ -78,5 +83,6 @@ export function processContext(): Context {
     stderr: (text) => process.stderr.write(text),
     exec: spawnExec,
     chalk,
+    isInteractive: Boolean(process.stdin.isTTY && process.stdout.isTTY),
   };
 }

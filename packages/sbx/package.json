@@ -57,9 +57,13 @@
     "build": "tsc -p tsconfig.build.json",
     "lint:types": "tsc -p tsconfig.json && tsc -p tests",
     "prepack": "node -e \"require('node:fs').copyFileSync('../../LICENSE', 'LICENSE')\"",
-    "test": "vitest run"
+    "preview:pack": "pnpm pack --dry-run",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest"
   },
   "dependencies": {
+    "@clack/prompts": "catalog:",
     "@famiglio/shared-spells": "workspace:*",
     "chalk": "catalog:",
     "jsonc-parser": "catalog:",
@@ -69,6 +73,7 @@
     "@famiglio/typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "@typescript/native": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
     "vitest": "catalog:"
   },
   "engines": {

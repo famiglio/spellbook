@@ -36,7 +36,7 @@ describe('@famiglio/sbx', () => {
   });
 
   it('lists the init command in the help', () => {
-    expect(HELP_TEXT).toContain('init <tool...>');
+    expect(HELP_TEXT).toContain('init [tool...]');
   });
 
   it.each(['--version', '-v'])('prints the version with %s', (flag) => {

@@ -6,7 +6,13 @@ import { describe, expect, it } from 'vitest';
 
 import { parse } from 'yaml';
 
-import { buildLefthookConfig, type LefthookOptions } from '../src/lefthook.js';
+import {
+  buildLefthookConfig,
+  buildSpellingHook,
+  type LefthookOptions,
+  mergeLefthook,
+  renameLegacyJobs,
+} from '../src/lefthook.js';
 
 /**
  * Builds and parses a configuration.
@@ -42,11 +48,11 @@ describe('buildLefthookConfig', () => {
     });
 
     expect(jobNames(config, 'pre-commit')).toEqual([
-      'eslint',
-      'prettier',
-      'cspell',
+      'lint',
+      'fmt',
+      'lint:spelling',
     ]);
-    expect(jobNames(config, 'commit-msg')).toEqual(['commitlint']);
+    expect(jobNames(config, 'commit-msg')).toEqual(['lint:commit']);
   });
 
   it('leaves out the hooks of missing tools', () => {
@@ -83,7 +89,101 @@ describe('buildLefthookConfig', () => {
     );
   });
 
+  it('validates CSpell directives and shows suggestions', () => {
+    const config = build({ tools: new Set(['cspell']) });
+
+    expect(config['pre-commit']?.jobs?.[0]?.run).toBe(
+      'pnpm exec cspell --no-progress --no-summary --no-must-find-files --validate-directives --show-suggestions {staged_files}',
+    );
+  });
+
   it('checks that Lefthook is installed', () => {
     expect(build()['assert_lefthook_installed']).toBe(true);
+  });
+});
+
+describe('renameLegacyJobs', () => {
+  it('renames the jobs of earlier versions and keeps the rest', () => {
+    const existing = `# mine
+pre-commit:
+  jobs:
+    - name: 'eslint' # keep
+      run: 'mine'
+    - name: 'custom'
+      run: 'custom'
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: commitlint --edit {1}
+`;
+
+    expect(renameLegacyJobs(existing)).toBe(`# mine
+pre-commit:
+  jobs:
+    - name: 'lint' # keep
+      run: 'mine'
+    - name: 'custom'
+      run: 'custom'
+commit-msg:
+  jobs:
+    - name: lint:commit
+      run: commitlint --edit {1}
+`);
+  });
+
+  it('keeps an old job when its hook already has the new name', () => {
+    const existing = `pre-commit:
+  jobs:
+    - name: 'lint'
+      run: 'a'
+    - name: 'eslint'
+      run: 'b'
+`;
+
+    expect(renameLegacyJobs(existing)).toBe(existing);
+  });
+
+  it('returns text that is not valid YAML unchanged', () => {
+    expect(renameLegacyJobs('a: [')).toBe('a: [');
+  });
+});
+
+describe('mergeLefthook', () => {
+  it('updates the jobs of earlier versions instead of adding new ones', () => {
+    const existing = buildLefthookConfig({
+      manager: 'pnpm',
+      tools: new Set(['eslint', 'cspell', 'commitlint']),
+    })
+      .replace("name: 'lint'", "name: 'eslint'")
+      .replace("name: 'lint:spelling'", "name: 'cspell'")
+      .replace("name: 'lint:commit'", "name: 'commitlint'");
+    const incoming = buildLefthookConfig({
+      manager: 'pnpm',
+      tools: new Set(['eslint', 'cspell', 'commitlint']),
+    });
+
+    const merged = parse(
+      mergeLefthook(existing, incoming, { force: false }),
+    ) as ReturnType<typeof build>;
+    expect(jobNames(merged, 'pre-commit')).toEqual(['lint', 'lint:spelling']);
+    expect(jobNames(merged, 'commit-msg')).toEqual(['lint:commit']);
+  });
+});
+
+describe('buildSpellingHook', () => {
+  it('holds only the spelling job of the pre-commit hook', () => {
+    const config = parse(buildSpellingHook('pnpm')) as ReturnType<typeof build>;
+
+    expect(Object.keys(config)).toEqual(['pre-commit']);
+    expect(config['pre-commit']).toEqual({
+      jobs: [
+        {
+          name: 'lint:spelling',
+          run: 'pnpm exec cspell --no-progress --no-summary --no-must-find-files --validate-directives --show-suggestions {staged_files}',
+          fail_text:
+            'Fix the misspelling or add the word to the CSpell dictionary.',
+        },
+      ],
+    });
   });
 });

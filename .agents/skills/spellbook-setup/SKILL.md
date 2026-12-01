@@ -24,7 +24,7 @@ Before you run anything, check:
 | Tool           | Installs                                                                             | Creates                                                                        |
 | -------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
 | `commitlint`   | `@famiglio/commitlint-config`, `@commitlint/cli`, `@commitlint/config-conventional` | `commitlint.config.mjs`                                                        |
-| `cspell`       | `@famiglio/cspell-config`, `cspell`                                                 | `cspell.config.mjs`                                                            |
+| `cspell`       | `@famiglio/cspell-config`, `cspell`                                                 | `.config/cspell.yaml`, `.config/cspell/project-words.txt`, the `lint:spelling` script, the spelling job of an existing Lefthook configuration |
 | `cz` or `czg`  | `@famiglio/cz-config`, `czg`                                                        | `cz.config.mjs`                                                                |
 | `editorconfig` | `@famiglio/editorconfig`                                                            | `.editorconfig`, copied from the package                                       |
 | `eslint`       | `@famiglio/eslint-plugin`, `eslint`, `typescript`                                   | `eslint.config.mjs`                                                            |
@@ -36,7 +36,7 @@ Before you run anything, check:
 
 ## 3. Run `sbx init`
 
-Name all the tools in one command, so that the packages are installed with one install:
+Name all the tools in one command, so that the packages are installed with one install. Always name them: without tools, in a terminal, `sbx init` starts an interactive installer that waits for answers.
 
 ```sh
 pnpm dlx @famiglio/sbx init eslint prettier cspell commitlint cz editorconfig vscode lefthook
@@ -49,6 +49,7 @@ Add `lefthook` last, or in the same command as the other tools: its jobs are bui
 | Option           | Effect                                                                                                                   |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | `--skip-install` | Writes the files without installing. `editorconfig`, `prettier` and `vscode` then need their packages already installed. |
+| `-n`, `--dry-run` | Reports what would be installed, created and merged, and changes nothing. Run it first to show the user the plan. |
 | `-f`, `--force`  | Overwrites existing files, and makes the package values win in merges.                                                   |
 | `-h`, `--help`   | Shows the help of `init`.                                                                                                |
 
@@ -72,26 +73,26 @@ Each file gets one line, then a summary:
 
 `sbx init` is safe to run again. It never deletes the user's configuration:
 
-- These files are **merged** when they exist: `.editorconfig`, `.vscode/settings.json`, `.vscode/extensions.json`, `.prettierignore`, `lefthook.yml` (or `lefthook.yaml`, `.lefthook.yml`, `.config/lefthook.yml`) and the `prepare` script of `package.json`. Missing entries are added; the user's values, comments and formatting are kept.
+- These files are **merged** when they exist: `.editorconfig`, `.vscode/settings.json`, `.vscode/extensions.json`, `.prettierignore`, `lefthook.yml` (or `lefthook.yaml`, `.lefthook.yml`, `.config/lefthook.yml`) and the `prepare` and `lint:spelling` scripts of `package.json`. Missing entries are added; the user's values, comments and formatting are kept.
 - Other configuration files are **kept**. If the tool is configured in another file (for example `.prettierrc.json`, `eslint.config.ts`, `lefthook.toml`) or in a `package.json` field (`prettier`, `commitlint`), nothing is written for it, even with `--force`.
 
 If a file is skipped and the user wants the spellbook configuration anyway, tell them which file was found and let them decide whether to remove it.
 
 ## 6. Package Managers
 
-- **pnpm:** `prettier` adds `*prettier-plugin-*` and `@prettier/plugin-*` to `publicHoistPattern` in the nearest `pnpm-workspace.yaml` (or a new one in the current folder), before the install. Without it, Prettier cannot find its plugins. In the root of a pnpm workspace, packages are installed with `-w`.
+- **pnpm:** before the install, `prettier` adds `*prettier-plugin-*` and `@prettier/plugin-*` to `publicHoistPattern`, and `lefthook` adds `lefthook: true` to `allowBuilds`, in the nearest `pnpm-workspace.yaml` (or a new one in the current folder). Without them, Prettier cannot find its plugins, and pnpm does not run the install script of Lefthook, so the install fails. In the root of a pnpm workspace, packages are installed with `-w`.
 - **Lefthook:** the hooks use the commands of the detected package manager (`pnpm exec`, `npx --no`, `yarn`, `bunx`). After the install, `lefthook install` runs. With `--skip-install`, run it yourself.
 
 The generated hooks:
 
-- `pre-commit` fixes and checks the staged files with ESLint, then Prettier, then CSpell.
-- `commit-msg` checks the message with Commitlint.
+- `pre-commit` fixes and checks the staged files with ESLint (`lint`), then Prettier (`fmt`), then CSpell (`lint:spelling`). `sbx init cspell` also adds the `lint:spelling` job to a Lefthook configuration that already exists.
+- `commit-msg` checks the message with Commitlint (`lint:commit`).
 - `post-merge` and `post-checkout` reinstall the dependencies when the lock file changes.
 - There is no `pre-push` hook: run the full lint and the tests in CI.
 
 ## 7. Scripts
 
-`sbx init` adds only the `prepare` script. Suggest these scripts to the user, and add them only if they agree:
+`sbx init` adds only the `prepare` script (`lefthook`) and the `lint:spelling` script (`cspell`). Suggest these scripts to the user, and add them only if they agree:
 
 ```json
 {
@@ -100,8 +101,7 @@ The generated hooks:
     "fmt": "prettier --ignore-unknown --write .",
     "fmt:check": "prettier --ignore-unknown --check .",
     "lint": "eslint --no-warn-ignored .",
-    "lint:fix": "eslint --no-warn-ignored --fix .",
-    "lint:spelling": "cspell --no-progress --no-summary ."
+    "lint:fix": "eslint --no-warn-ignored --fix ."
   }
 }
 ```

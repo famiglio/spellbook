@@ -1,6 +1,6 @@
 ---
 name: spellbook-cspell-config
-description: Configure CSpell with @famiglio/cspell-config and fix spelling problems. Covers the languages and dictionaries, adding project words, ignoring paths, checking files, and the VS Code Code Spell Checker settings. Use when the user works on cspell.config.* or spelling errors in a project that uses the spellbook configs.
+description: Configure CSpell with @famiglio/cspell-config and fix spelling problems. Covers the languages and dictionaries, adding project words, ignoring paths, checking files, and the VS Code Code Spell Checker settings. Use when the user works on .config/cspell.yaml, cspell.config.* or spelling errors in a project that uses the spellbook configs.
 ---
 
 # spellbook CSpell
@@ -19,43 +19,38 @@ Peer dependency: `cspell` 10.
 
 ## 2. Configuration
 
-Create `cspell.config.mjs` in the project root:
+Create `.config/cspell.yaml` and an empty `.config/cspell/project-words.txt` (`sbx init cspell` creates both):
 
-```js
-export { default } from '@famiglio/cspell-config';
+```yaml
+# .config/cspell.yaml
+$schema: https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json
+version: '0.2'
+
+import:
+  - '@famiglio/cspell-config'
+
+dictionaryDefinitions:
+  - name: project-words
+    path: './cspell/project-words.txt'
+    addWords: true
+
+dictionaries:
+  - project-words
+
+ignorePaths:
+  - './cspell/**'
 ```
 
-To add project words or ignore paths, spread the configuration and keep its lists:
+Add project words to `.config/cspell/project-words.txt`, one per line. To ignore more paths, add them to `ignorePaths`.
 
-```js
-import recommended from '@famiglio/cspell-config/configs/recommended';
-
-export default {
-  ...recommended,
-  words: [...recommended.words, 'myword'],
-  ignorePaths: [...(recommended.ignorePaths ?? []), 'fixtures/**'],
-};
-```
-
-For many words, use a word list file instead:
-
-```js
-import recommended from '@famiglio/cspell-config/configs/recommended';
-
-export default {
-  ...recommended,
-  dictionaryDefinitions: [
-    { name: 'project-words', path: './project-words.txt', addWords: true },
-  ],
-  dictionaries: [...(recommended.dictionaries ?? []), 'project-words'],
-};
-```
+To check another language, import a bilingual configuration instead: `@famiglio/cspell-config/configs/recommended-it`, `-es`, `-fr` or `-de` (English and that language), or `configs/polyglot` (all five). The default export, `recommended`, checks English only.
 
 ## 3. What Is Included
 
-- **Languages:** `en`, `es`, `it`, `fr` and `de`, with compound words allowed.
+- **Languages:** English, plus the languages of the imported configuration, with compound words allowed. The Spanish, Italian, French and German dictionaries are dependencies of the package. Case is ignored in every language.
 - **Dictionaries:**
-  - General: `en-gb`, `en_US`, `es-es`, `it-it`, `fr-fr`, `de-de`, `companies`, `softwareTerms`, `misc`.
+  - Languages: `en-gb` and `en_US`, plus `es-es`, `it-it`, `fr-fr` or `de-de` for the languages of the configuration.
+  - General: `companies`, `softwareTerms`, `misc`.
   - Programming: `typescript`, `node`, `php`, `go`, `python`, `powershell`, `html`, `css`, `csharp`, `latex`, `bash`, `rust`.
   - Other: `fonts`, `fileTypes`, `npm`.
 - **Custom words:** a curated list of tool names and technical terms that the dictionaries miss.
@@ -86,11 +81,11 @@ Recommend `streetsidesoftware.code-spell-checker` in `.vscode/extensions.json`, 
 {
   // CSpell
   "cSpell.enabled": true,
-  "cSpell.import": ["${workspaceFolder}/cspell.config.mjs"]
+  "cSpell.import": ["${workspaceFolder}/.config/cspell.yaml"]
 }
 ```
 
-`cSpell.import` loads the same `cspell.config.mjs` that the `cspell` command uses, so the editor and the command line report the same words. Change the path if the configuration has another name.
+`cSpell.import` loads the same `.config/cspell.yaml` that the `cspell` command uses, so the editor and the command line report the same words. Change the path if the configuration has another name.
 
 ## Troubleshooting
 

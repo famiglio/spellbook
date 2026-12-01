@@ -6,6 +6,11 @@ import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 
 import { init } from './commands/init.js';
+import {
+  initInteractive,
+  type Prompter,
+  shouldPromptInit,
+} from './commands/init-interactive.js';
 import { type Context, processContext } from './context.js';
 import { formatHelp, formatMessage } from './output.js';
 
@@ -28,7 +33,8 @@ Usage: ${COMMAND_NAME} <command> [options]
        ${COMMAND_ALIAS} <command> [options]
 
 Commands:
-  init <tool...>  Set up the spellbook configuration of one or more tools
+  init [tool...]  Set up the spellbook configuration of one or more tools,
+                  or choose them interactively when none is named
 
 Options:
   -h, --help     Show this help and exit
@@ -99,4 +105,26 @@ export function run(
 
   context.stdout(formatHelp(context.chalk, HELP_TEXT));
   return 0;
+}
+
+/**
+ * Runs the command like {@link run}, and starts the interactive installer
+ * for `init` without tools when someone can answer the questions. This is
+ * what the `spellbookx` executable runs.
+ * @param args - The arguments, without the Node.js and script paths.
+ * @param context - The environment of the command.
+ * @param prompter - The questions of the installer; `@clack/prompts` by
+ * default.
+ * @returns The exit code: `0` on success, `1` on an error or when the user
+ * cancels.
+ */
+export async function runInteractive(
+  args: readonly string[],
+  context: Context = processContext(),
+  prompter?: Prompter,
+): Promise<number> {
+  const [name, ...rest] = args;
+  return name === 'init' && shouldPromptInit(rest, context)
+    ? initInteractive(rest, context, prompter)
+    : run(args, context);
 }

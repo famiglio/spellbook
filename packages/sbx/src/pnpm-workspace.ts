@@ -1,6 +1,7 @@
 /**
  * @file Settings that some tools need in `pnpm-workspace.yaml`, such as the
- * `publicHoistPattern` that lets Prettier find its plugins.
+ * `publicHoistPattern` that lets Prettier find its plugins, or the
+ * `allowBuilds` that lets Lefthook install its binary.
  */
 
 import { existsSync } from 'node:fs';
@@ -18,6 +19,44 @@ export const PNPM_WORKSPACE_FILE = 'pnpm-workspace.yaml';
  * items that a tool needs.
  */
 export type PnpmListSettings = Readonly<Record<string, readonly string[]>>;
+
+/**
+ * pnpm settings that hold a list, such as `publicHoistPattern`, or a mapping,
+ * such as `allowBuilds`, with the items or entries that a tool needs.
+ */
+export type PnpmSettings = Readonly<
+  Record<string, readonly string[] | Readonly<Record<string, boolean>>>
+>;
+
+/**
+ * Combines the pnpm settings of several tools: lists get the items of every
+ * tool, and mappings get the entries of every tool.
+ * @param settings - The settings of each tool.
+ * @returns The combined settings.
+ */
+export function combinePnpmSettings(
+  settings: readonly PnpmSettings[],
+): PnpmSettings {
+  const combined: Record<string, string[] | Record<string, boolean>> = {};
+
+  for (const entry of settings) {
+    for (const [key, value] of Object.entries(entry)) {
+      const current = combined[key];
+      if (Array.isArray(value)) {
+        combined[key] = [
+          ...new Set([...(Array.isArray(current) ? current : []), ...value]),
+        ];
+      } else {
+        combined[key] = {
+          ...(current && !Array.isArray(current) && current),
+          ...(value as Readonly<Record<string, boolean>>),
+        };
+      }
+    }
+  }
+
+  return combined;
+}
 
 /**
  * Finds the `pnpm-workspace.yaml` that applies to a folder: the first one in
@@ -40,19 +79,22 @@ export function findPnpmWorkspace(cwd: string): string {
 }
 
 /**
- * Adds the missing items of list settings to a `pnpm-workspace.yaml`. The
- * comments and formatting of the file are kept, and a missing setting is
- * added at the end, after a blank line.
+ * Adds the missing items of list settings, and the missing entries of
+ * mapping settings, to a `pnpm-workspace.yaml`. The comments and formatting
+ * of the file are kept, and a missing setting is added at the end, after a
+ * blank line. An entry that the file already has keeps its value, so a
+ * project that denies a build with `false` keeps denying it.
  * @param text - The content of the file, or `''` for a new file.
- * @param settings - The settings and the items that they must contain.
+ * @param settings - The settings and the items or entries that they must
+ * contain.
  * @returns The updated content. It is equal to `text` when nothing had to
  * change.
  * @throws {Error} When the file is not valid YAML, does not hold a mapping,
- * or holds a setting that is not a list.
+ * or holds a setting of another kind than the incoming one.
  */
 export function mergePnpmSettings(
   text: string,
-  settings: PnpmListSettings,
+  settings: PnpmSettings,
 ): string {
   const document: Document =
     text.trim() === '' ? new Document({}) : parseDocument(text);
@@ -69,20 +111,37 @@ export function mergePnpmSettings(
 
   let isChanged = false;
 
-  for (const [key, items] of Object.entries(settings)) {
+  for (const [key, value] of Object.entries(settings)) {
     const current: unknown = contents.get(key, true);
 
     if (current === undefined) {
       const name = new Scalar(key);
       name.spaceBefore = contents.items.length > 0;
-      contents.add(document.createPair(name, [...items]));
+      contents.add(
+        document.createPair(name, Array.isArray(value) ? [...value] : value),
+      );
       isChanged = true;
+      continue;
+    }
+
+    if (!Array.isArray(value)) {
+      if (!isMap(current)) {
+        throw new Error(`${key} in ${PNPM_WORKSPACE_FILE} is not a mapping`);
+      }
+      for (const [entry, allowed] of Object.entries(
+        value as Readonly<Record<string, boolean>>,
+      )) {
+        if (current.has(entry)) continue;
+        current.set(entry, allowed);
+        isChanged = true;
+      }
       continue;
     }
 
     if (!isSeq(current)) {
       throw new Error(`${key} in ${PNPM_WORKSPACE_FILE} is not a list`);
     }
+    const items = value as readonly string[];
 
     const present = new Set(current.toJSON() as unknown[]);
     for (const item of items) {
