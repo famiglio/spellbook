@@ -1,6 +1,6 @@
 {
   "name": "@famiglio/drpx",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": false,
   "description": "Automated release and publish CLI for single packages and monorepos",
   "keywords": [

@@ -1,6 +1,6 @@
 {
   "name": "@famiglio/vscode-config",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": false,
   "description": "Shareable VS Code settings and extension recommendations for the spellbook configs",
   "keywords": [
