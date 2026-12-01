@@ -38,7 +38,7 @@ Thank you for helping improve spellbook. This guide explains how to propose a ch
 6. Commit with a [Conventional Commit](./contribute/commit-style.md) message. The interactive prompt writes one for you:
 
    ```bash
-   pnpm exec czg
+   pnpm commit
    ```
 
 7. Push your branch and open a pull request against `main`. Describe what changed and why, and link the issue that it closes.

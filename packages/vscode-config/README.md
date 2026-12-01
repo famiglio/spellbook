@@ -61,7 +61,7 @@ The copied files are yours: change them as your project needs. Copy them again t
 - **Prettier:** the default formatter for every language, format on save, and only when the project has a Prettier configuration. Shell, TOML, XML and `.editorconfig` files are formatted too, with the Prettier plugins.
 - **ESLint:** automatic fixes on save, ESLint for JavaScript, TypeScript, JSON, JSONC, Markdown, CSS and shell files, and the right `eslint.config.*` for each package of a monorepo (`eslint.workingDirectories`). TypeScript does not organize imports on save, so that it does not undo the ESLint import order.
 - **TypeScript:** the TypeScript version installed in the project (`node_modules/typescript`) instead of the one bundled with VS Code. Auto-imports use the `.js` extension (needed by `NodeNext` modules), single quotes and `import type` for types, and imports are updated when you move a file.
-- **CSpell:** spell checking with the project `cspell.config.mjs`.
+- **CSpell:** spell checking with the project `.config/cspell.yaml`.
 - **pnpm:** the package manager for the npm scripts view.
 - **Git:** the commit message box warns when the subject is longer than 72 characters or a line is longer than 100, the Commitlint limits.
 - **Markdown:** word wrap, and trailing spaces are kept, because two trailing spaces make a line break.
@@ -72,7 +72,7 @@ The copied files are yours: change them as your project needs. Copy them again t
 - **Explorer:** related files are nested under `package.json`, `README.md`, `tsconfig.json`, `Cargo.toml` and `pyproject.toml`, and Python bytecode caches are hidden.
 - **Search and file watching:** `node_modules`, `.turbo`, `dist`, `.next`, `.vercel`, Rust `target` folders, Python virtual environments and caches, lock files and build info files are left out, which keeps VS Code fast in a monorepo.
 
-The settings expect a `cspell.config.mjs` in the project root. Change `cSpell.import` if your CSpell configuration has another name.
+The settings expect the CSpell configuration in `.config/cspell.yaml`, where `sbx init cspell` creates it. Change `cSpell.import` if your CSpell configuration has another name.
 
 ## License
 

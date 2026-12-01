@@ -7,18 +7,17 @@
     "commit": "czg",
     "fmt": "prettier --ignore-unknown --write .",
     "fmt:check": "prettier --ignore-unknown --check .",
-    "lint": "turbo run lint",
-    "lint:fix": "turbo run lint:fix",
-    "lint:spelling": "cspell --no-progress --no-summary .",
+    "lint": "turbo run lint && turbo run lint:types",
+    "lint:fix": "turbo run lint:fix && turbo run lint:types",
+    "lint:spelling": "cspell --no-progress --no-summary --validate-directives --show-suggestions .",
     "lint:types": "turbo run lint:types",
     "lint:workspace": "eslint --no-warn-ignored .",
     "lint:workspace:fix": "eslint --no-warn-ignored --fix .",
     "prepare": "lefthook install",
-    "release:publish": "pnpm build && drpx",
-    "release:version": "changeset version",
+    "preview:pack": "turbo run preview:pack",
+    "release:publish": "turbo run build && drpx",
     "test": "turbo run test",
-    "test:coverage": "vitest run --coverage",
-    "test:watch": "vitest"
+    "test:coverage": "turbo run test:coverage"
   },
   "devDependencies": {
     "@changesets/changelog-github": "catalog:",
@@ -33,7 +32,6 @@
     "@famiglio/prettier-config": "workspace:*",
     "@prettier/plugin-xml": "catalog:",
     "@typescript/native": "catalog:",
-    "@vitest/coverage-v8": "catalog:",
     "cspell": "catalog:",
     "czg": "catalog:",
     "eslint": "catalog:",
@@ -44,9 +42,7 @@
     "prettier-plugin-sh": "catalog:",
     "prettier-plugin-toml": "catalog:",
     "turbo": "catalog:",
-    "typescript": "catalog:",
-    "vite": "catalog:",
-    "vitest": "catalog:"
+    "typescript": "catalog:"
   },
   "packageManager": "pnpm@12.23.0",
   "engines": {

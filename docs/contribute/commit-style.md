@@ -7,7 +7,7 @@ This guide explains how to write commit messages for spellbook. Every commit mes
 The easiest way to write a valid commit message is the interactive [czg](https://cz-git.qbb.sh/cli/) prompt. `czg` is a dev dependency of the repository, so you do not have to install it. Stage your changes, then run:
 
 ```bash
-pnpm exec czg
+pnpm commit
 ```
 
 czg reads its configuration from [`cz.config.mjs`](../../cz.config.mjs) in the repository root.
@@ -23,7 +23,7 @@ The prompt asks for these values, in this order:
 
 The prompt then shows the full message and asks you to confirm it.
 
-To commit `docs: fix typos` without answering the questions, run `pnpm exec czg :fd`.
+To commit `docs: fix typos` without answering the questions, run `pnpm commit :fd`.
 
 You can also write the message yourself with `git commit`. The `commit-msg` hook checks it in the same way.
 

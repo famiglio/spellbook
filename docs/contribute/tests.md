@@ -16,10 +16,10 @@ pnpm test
 pnpm test --force
 ```
 
-Run the tests in watch mode while you work. Vitest runs the tests again when a file changes:
+Run the tests of the package you work on in watch mode. Vitest runs the tests again when a file changes, and its keys work, such as `a` to run every test again or `q` to quit:
 
 ```bash
-pnpm test:watch
+pnpm --filter @famiglio/shared-spells test:watch
 ```
 
 Run the tests of one package only:
@@ -34,10 +34,16 @@ Run one test file only. Pass a file name filter after the script name:
 pnpm --filter @famiglio/shared-spells test ignores
 ```
 
-Write a coverage report of every package to `coverage/` (open `coverage/index.html` in a browser):
+Write a coverage report of every package to its own `coverage/` folder (open `packages/<name>/coverage/index.html` in a browser). Turborepo caches the reports, like the tests:
 
 ```bash
 pnpm test:coverage
+```
+
+Or of one package only:
+
+```bash
+pnpm --filter @famiglio/shared-spells test:coverage
 ```
 
 No Git hook runs the tests. CI runs them on every pull request and every push to `main` (see below), so run `pnpm test` before you push.
@@ -48,8 +54,8 @@ The [Code Quality, Tests, and Build](../../.github/workflows/code-quality-and-te
 
 ## Configuration
 
-- Each tested package has a `vitest.config.ts`. It names the project after the package, runs the files in `tests/` that end with `.test.ts`, and restores mocks and environment variables after each test (`restoreMocks`, `unstubEnvs`).
-- The root [`vitest.config.ts`](../../vitest.config.ts) combines the package configurations as Vitest projects. `pnpm test:watch` and `pnpm test:coverage` use it.
+- Each tested package has a `vitest.config.ts`. It names the project after the package, runs the files in `tests/` that end with `.test.ts`, and restores mocks and environment variables after each test (`restoreMocks`, `unstubEnvs`). Its `coverage` settings measure `src/` with the V8 provider and write the report to the `coverage/` folder of the package.
+- There is no root Vitest configuration: each package runs its own tests, and Turborepo runs `test` and `test:coverage` in every package.
 - Vitest runs the TypeScript sources directly, so the tests do not need a build of the package under test.
 
 ## What the Tests Cover
@@ -100,4 +106,4 @@ To add tests to a package that has none:
 
 1. Add `vitest` (`catalog:`) to the `devDependencies` of the package.
 2. Add a `test` script: `vitest run`.
-3. Copy the `vitest.config.ts` of another package and change the project name.
+3. Copy the `vitest.config.ts` of another package and change the project name. Add the `test`, `test:coverage` and `test:watch` scripts, and `vitest` and `@vitest/coverage-v8` to the development dependencies.

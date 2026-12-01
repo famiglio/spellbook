@@ -3,6 +3,7 @@
   "editor.tabSize": 2,
   "editor.insertSpaces": true,
   "editor.detectIndentation": false,
+  "editor.renderWhitespace": "boundary",
   "editor.rulers": [80, 88, 100],
   "files.eol": "\n",
   "files.encoding": "utf8",
@@ -59,7 +60,7 @@
 
   // CSpell
   "cSpell.enabled": true,
-  "cSpell.import": ["${workspaceFolder}/cspell.config.mjs"],
+  "cSpell.import": ["${workspaceFolder}/.config/cspell.yaml"],
 
   // Package manager
   "npm.packageManager": "pnpm",

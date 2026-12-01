@@ -38,12 +38,12 @@ pnpm build    # build every package
 pnpm lint     # ESLint, type checks, formatting and spelling
 pnpm lint:fix # fix what can be fixed automatically
 pnpm test     # run the tests of every package
-pnpm exec czg # write a commit with the interactive prompt
+pnpm commit   # write a commit with the interactive prompt
 ```
 
 Git hooks run ESLint, Prettier and CSpell on staged files and Commitlint on commit messages. CI runs the full lint and the tests on every pull request.
 
-Read the [contributing guide](./docs/CONTRIBUTING.md) before you open a pull request, and the [security policy](./docs/SECURITY.md) to report a vulnerability.
+Read the [contributing guide](./docs/CONTRIBUTING.md) before you open a pull request, and follow the [code of conduct](./docs/CODE_OF_CONDUCT.md). Report vulnerabilities privately, as described in the [security policy](./docs/SECURITY.md).
 
 ---
 

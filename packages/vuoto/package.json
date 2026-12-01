@@ -67,7 +67,10 @@
     "lint:types": "tsc -p tsconfig.json && tsc -p tests",
     "prepack": "node -e \"const { copyFileSync, mkdirSync, readdirSync } = require('node:fs'); copyFileSync('../../LICENSE', 'LICENSE'); mkdirSync('schemas', { recursive: true }); for (const file of readdirSync('../../schemas')) if (file.startsWith('vuoto.')) copyFileSync('../../schemas/' + file, 'schemas/' + file)\"",
     "postpack": "node -e \"require('node:fs').rmSync('schemas', { recursive: true, force: true })\"",
-    "test": "vitest run"
+    "preview:pack": "pnpm pack --dry-run && pnpm run postpack",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "chalk": "catalog:",
@@ -81,6 +84,7 @@
     "@famiglio/typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "@typescript/native": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
     "vitest": "catalog:"
   },
   "publishConfig": {

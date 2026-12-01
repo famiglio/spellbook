@@ -7,50 +7,46 @@
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": ["dist/**"]
     },
-    "//#fmt": {
-      "dependsOn": ["^build", "//#lint:workspace:fix"],
-      "cache": false
-    },
-    "//#fmt:check": {
-      "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$", ".prettierrc*", "prettier.config.*"],
-      "cache": true
-    },
     "lint": {
-      "dependsOn": [
-        "lint:types",
-        "//#lint:workspace",
-        "//#lint:spelling",
-        "//#fmt:check"
-      ]
+      "dependsOn": ["//#fmt:check"]
     },
     "lint:fix": {
-      "dependsOn": [
-        "lint:types",
-        "//#lint:spelling",
-        "//#lint:workspace:fix",
-        "//#fmt"
-      ]
-    },
-    "//#lint:spelling": {
-      "inputs": ["$TURBO_DEFAULT$", "cspell.config.*", ".cspell*"],
-      "cache": true
+      "dependsOn": ["//#fmt"]
     },
     "lint:types": {
       "dependsOn": ["^build"]
     },
-    "//#lint:workspace": {
-      "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$", "eslint.config.*"],
-      "cache": true
-    },
-    "//#lint:workspace:fix": {
-      "dependsOn": ["^build"],
+    "preview:pack": {
+      "dependsOn": ["build"],
       "cache": false
     },
     "test": {
       "dependsOn": ["^build"],
       "outputs": []
+    },
+    "test:coverage": {
+      "dependsOn": ["^build"],
+      "outputs": ["coverage/**"]
+    },
+    "//#lint:workspace": {
+      "dependsOn": ["^build", "//#lint:spelling"],
+      "cache": true
+    },
+    "//#lint:workspace:fix": {
+      "dependsOn": ["^build", "//#lint:spelling"],
+      "cache": false
+    },
+    "//#lint:spelling": {
+      "dependsOn": ["^build"],
+      "cache": true
+    },
+    "//#fmt:check": {
+      "dependsOn": ["^build", "//#lint:workspace"],
+      "cache": true
+    },
+    "//#fmt": {
+      "dependsOn": ["^build", "//#lint:workspace:fix"],
+      "cache": false
     }
   }
 }

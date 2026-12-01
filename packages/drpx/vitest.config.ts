@@ -2,13 +2,19 @@
  * @file Vitest configuration for `@famiglio/drpx`.
  */
 
-import { defineProject } from 'vitest/config';
+import { defineConfig } from 'vitest/config';
 
-export default defineProject({
+export default defineConfig({
   test: {
     name: '@famiglio/drpx',
     include: ['tests/**/*.test.ts'],
     restoreMocks: true,
     unstubEnvs: true,
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.ts'],
+      reporter: ['text', 'html', 'lcov'],
+      reportsDirectory: 'coverage',
+    },
   },
 });

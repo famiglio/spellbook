@@ -30,7 +30,7 @@ The bare action has the behaviour that people expect from it:
 
 1. **Full words in targets.** Write `spelling`, not `spell`; `types`, not `ts`.
 2. **Group related scripts under one action.** All checks that read the code without changing it are `lint:*`: `lint:workspace`, `lint:spelling`, `lint:types`. Do not add separate top-level names such as `spellcheck` or `typecheck`.
-3. **An aggregate script runs every script in its group.** `lint` runs every `lint:*` check and `fmt:check`; `lint:fix` runs the fixing variants. The aggregates are Turborepo tasks: add a new check to the `dependsOn` list of `lint` (and `lint:fix`) in [`turbo.json`](../../turbo.json).
+3. **An aggregate script runs every script in its group.** `lint` runs every `lint:*` check and `fmt:check`; `lint:fix` runs the fixing variants. The aggregates are chains of tasks in [`turbo.json`](../../turbo.json) that end with the `lint` and `lint:fix` tasks, followed by `lint:types` in the root scripts. Add a new check to both chains.
 4. **Do not shadow pnpm built-ins.** `pnpm publish`, `pnpm version` and `pnpm install` are built-in commands. A script name must work with the short form `pnpm <name>`.
 5. **Root scripts that run on the whole repository are root Turborepo tasks.** Register them in `turbo.json` with the `//#` prefix, for example `//#lint:spelling`, so that Turborepo can cache them and run them in the right order.
 6. **Keep the `scripts` field sorted alphabetically.** Prettier sorts it for you.
@@ -51,33 +51,36 @@ These scripts do not follow the grammar, because the names are conventions of th
 | `dev`                | Runs the `dev` script of every package (`turbo run dev`).                                       |
 | `fmt`                | Formats all files with Prettier.                                                                |
 | `fmt:check`          | Checks formatting and changes nothing.                                                          |
-| `lint`               | Runs `lint:types` in every package, and `lint:workspace`, `lint:spelling` and `fmt:check`.      |
-| `lint:fix`           | Runs `lint:workspace:fix` and `fmt`, and `lint:types` and `lint:spelling`.                      |
+| `lint`               | Runs `lint:spelling`, `lint:workspace` and `fmt:check` in order, then `lint:types`.             |
+| `lint:fix`           | Runs `lint:spelling`, `lint:workspace:fix` and `fmt` in order, then `lint:types`.               |
 | `lint:spelling`      | Checks spelling with CSpell.                                                                    |
 | `lint:types`         | Type-checks every package (`turbo run lint:types`).                                             |
 | `lint:workspace`     | Checks every file with ESLint.                                                                  |
 | `lint:workspace:fix` | Checks every file with ESLint and applies the automatic fixes.                                  |
-| `release:publish`    | Builds every package and publishes the new versions to npm (`changeset publish`).               |
+| `preview:pack`       | Lists the files that each package would publish (`turbo run preview:pack`).                     |
+| `release:publish`    | Builds every package and publishes the new versions with drpx (`turbo run build && drpx`).      |
 | `release:version`    | Bumps the versions and writes the changelogs from the pending changesets (`changeset version`). |
 | `test`               | Runs the tests of every package (`turbo run test`).                                             |
-| `test:coverage`      | Runs every test once with the root Vitest config and writes a coverage report to `coverage/`.   |
-| `test:watch`         | Runs the tests of every package in watch mode, with the root Vitest config.                     |
+| `test:coverage`      | Runs the tests of every package with coverage (`turbo run test:coverage`).                      |
 
 Pass extra flags after the script name, for example `pnpm build --force` to bypass the Turborepo cache.
 
 ## Package Scripts
 
-Every TypeScript package in `packages/*` defines the same four scripts:
+Every TypeScript package in `packages/*` defines these scripts:
 
-| Script       | What it does                                                                      |
-| ------------ | --------------------------------------------------------------------------------- |
-| `build`      | Compiles `src/` to `dist/` with type declarations (`tsc -p tsconfig.build.json`). |
-| `lint:types` | Type-checks the package without emitting files (`tsc -p tsconfig.json`).          |
-| `prepack`    | Copies the root `LICENSE` into the package before it is packed.                   |
-| `postpack`   | Removes the files that `prepack` copied from the root, other than `LICENSE`.      |
-| `test`       | Runs the package tests once (`vitest run`).                                       |
+| Script          | What it does                                                                                       |
+| --------------- | -------------------------------------------------------------------------------------------------- |
+| `build`         | Compiles `src/` to `dist/` with type declarations (`tsc -p tsconfig.build.json`).                  |
+| `lint:types`    | Type-checks the package without emitting files (`tsc -p tsconfig.json`).                           |
+| `prepack`       | Copies the root `LICENSE` into the package before it is packed.                                    |
+| `postpack`      | Removes the files that `prepack` copied from the root, other than `LICENSE`.                       |
+| `preview:pack`  | Lists the files that `pnpm pack` would publish (`pnpm pack --dry-run`).                            |
+| `test`          | Runs the package tests once (`vitest run`).                                                        |
+| `test:coverage` | Runs the package tests once and writes a coverage report to `coverage/` (`vitest run --coverage`). |
+| `test:watch`    | Runs the package tests again when a file changes (`vitest`). Use it with `pnpm --filter`.          |
 
-`@famiglio/typescript-config` has no build and defines only `prepack` and `test`. `@famiglio/vscode-config` and `@famiglio/editorconfig` define only `prepack` and `postpack`.
+`@famiglio/typescript-config` has no build and no `src/`, so it defines `prepack`, `test` and `test:watch`, but no `test:coverage`. `@famiglio/vscode-config` and `@famiglio/editorconfig` define only `prepack` and `postpack`.
 
 ## Adding a Script
 

@@ -127,11 +127,12 @@ The root [`eslint.config.ts`](../../eslint.config.ts) uses the `recommended` con
 
 ## Spelling (CSpell)
 
-`pnpm lint:spelling` checks every file with CSpell, in English, Spanish, Italian, French and German. The pre-commit hook checks the staged files.
+`pnpm lint:spelling` checks every file with CSpell, in English, Spanish, Italian, French and German. The configuration is in [`.config/cspell.yaml`](../../.config/cspell.yaml). The pre-commit hook checks the staged files. Both show the suggested corrections of each unknown word, and both report an unknown `cspell:` directive, such as a misspelled `cspell:ignore`, which CSpell would otherwise skip silently.
 
 If CSpell reports a word that is correct:
 
-- For a word that the project uses often, such as a tool or package name, add it to the word list in [`packages/cspell-config/src/words.ts`](../../packages/cspell-config/src/words.ts). Keep the list sorted and lowercase. The word is then known in every project that uses `@famiglio/cspell-config`.
+- For a word that only this repository uses, such as an internal name, add it to [`.config/cspell/project-words.txt`](../../.config/cspell/project-words.txt).
+- For a word that every project needs, such as a tool or package name, add it to the word list in [`packages/cspell-config/src/words.ts`](../../packages/cspell-config/src/words.ts). Keep the list sorted and lowercase. The word is then known in every project that uses `@famiglio/cspell-config`.
 - For a word that appears only once, add a `cspell:ignore` comment to that file:
 
   ```ts

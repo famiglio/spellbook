@@ -18,10 +18,9 @@ spellbook/
 │       └── README.md
 ├── .changeset/          # pending changesets and the Changesets config
 ├── docs/                # contributor documentation
-├── .config/             # tool configuration (Lefthook)
+├── .config/             # tool configuration (CSpell, Lefthook, drpx)
 ├── .vscode/             # shared editor settings
 ├── commitlint.config.mjs
-├── cspell.config.mjs
 ├── cz.config.mjs
 ├── eslint.config.ts
 ├── prettier.config.ts
@@ -98,7 +97,7 @@ The root configuration files load the workspace packages:
 | :---------------------- | :------------------------------------------ |
 | `eslint.config.ts`      | `@famiglio/eslint-plugin` (`recommended`)   |
 | `prettier.config.ts`    | `@famiglio/prettier-config`                 |
-| `cspell.config.mjs`     | `@famiglio/cspell-config`                   |
+| `.config/cspell.yaml`   | `@famiglio/cspell-config`                   |
 | `commitlint.config.mjs` | `@famiglio/commitlint-config`               |
 | `cz.config.mjs`         | `@famiglio/cz-config`, with emoji turned on |
 
@@ -108,18 +107,21 @@ The packages are loaded from their `dist/` folders, so they must be built before
 
 [`turbo.json`](../../turbo.json) defines the tasks. Tasks whose names start with `//#` run once in the repository root; the others run in every package that has the script.
 
-| Task                    | Depends on                                                                                                 |
-| :---------------------- | :--------------------------------------------------------------------------------------------------------- |
-| `build`                 | The `build` of the package's dependencies (`^build`).                                                      |
-| `lint:types`            | `^build`.                                                                                                  |
-| `lint`                  | `lint:types` in every package, and `//#lint:workspace`, `//#lint:spelling` and `//#fmt:check` in the root. |
-| `lint:fix`              | `lint:types`, `//#lint:spelling`, `//#lint:workspace:fix` and `//#fmt`.                                    |
-| `test`                  | `^build`: runs the Vitest tests of each package.                                                           |
-| `//#lint:workspace`     | `^build`: runs ESLint on the whole repository.                                                             |
-| `//#lint:workspace:fix` | `^build`: runs ESLint with automatic fixes. Not cached.                                                    |
-| `//#fmt`                | `^build` and `//#lint:workspace:fix`: runs Prettier after ESLint. Not cached.                              |
-| `//#fmt:check`          | `^build`: checks formatting.                                                                               |
-| `//#lint:spelling`      | Runs CSpell on the whole repository.                                                                       |
+| Task                    | Depends on                                                                     |
+| :---------------------- | :----------------------------------------------------------------------------- |
+| `build`                 | The `build` of the package's dependencies (`^build`).                          |
+| `lint:types`            | `^build`.                                                                      |
+| `lint`                  | `//#fmt:check`, the end of the check chain.                                    |
+| `lint:fix`              | `//#fmt`, the end of the fix chain.                                            |
+| `preview:pack`          | `build`: lists the files that `pnpm pack` would publish. Not cached.           |
+| `test`                  | `^build`: runs the Vitest tests of each package.                               |
+| `//#lint:spelling`      | `^build`: runs CSpell on the whole repository.                                 |
+| `//#lint:workspace`     | `^build` and `//#lint:spelling`: runs ESLint on the whole repository.          |
+| `//#lint:workspace:fix` | `^build` and `//#lint:spelling`: runs ESLint with automatic fixes. Not cached. |
+| `//#fmt:check`          | `^build` and `//#lint:workspace`: checks formatting.                           |
+| `//#fmt`                | `^build` and `//#lint:workspace:fix`: runs Prettier after ESLint. Not cached.  |
+
+The checks run as a chain: spelling, then ESLint, then Prettier. `pnpm lint` and `pnpm lint:fix` run the chain, then `lint:types` in every package.
 
 ESLint and Prettier run once for the whole repository instead of once in each package. This is faster, and the same configuration applies to every file.
 

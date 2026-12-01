@@ -36,7 +36,8 @@
   ],
   "scripts": {
     "prepack": "node -e \"const { copyFileSync } = require('node:fs'); copyFileSync('../../LICENSE', 'LICENSE'); copyFileSync('../../.vscode/extensions.json', 'extensions.json'); copyFileSync('../../.vscode/settings.json', 'settings.json')\"",
-    "postpack": "node -e \"const { rmSync } = require('node:fs'); for (const file of ['extensions.json','settings.json']) rmSync(file, { force: true })\""
+    "postpack": "node -e \"const { rmSync } = require('node:fs'); for (const file of ['extensions.json','settings.json']) rmSync(file, { force: true })\"",
+    "preview:pack": "pnpm pack --dry-run && pnpm run postpack"
   },
   "publishConfig": {
     "access": "public"

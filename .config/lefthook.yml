@@ -2,7 +2,7 @@
 # Documentation: https://lefthook.dev/configuration/
 #
 # Skip every hook for one command: LEFTHOOK=0 git commit ...
-# Skip one job: LEFTHOOK_EXCLUDE=cspell git commit ...
+# Skip one job: LEFTHOOK_EXCLUDE=lint:spelling git commit ...
 
 assert_lefthook_installed: true
 
@@ -11,20 +11,20 @@ assert_lefthook_installed: true
 pre-commit:
   piped: true
   jobs:
-    - name: 'eslint'
+    - name: 'lint'
       run: 'pnpm exec eslint --no-warn-ignored --fix {staged_files}'
       stage_fixed: true
-    - name: 'prettier'
+    - name: 'fmt'
       run: 'pnpm exec prettier --ignore-unknown --write {staged_files}'
       stage_fixed: true
-    - name: 'cspell'
-      run: 'pnpm exec cspell --no-progress --no-summary --no-must-find-files {staged_files}'
+    - name: 'lint:spelling'
+      run: 'pnpm exec cspell --no-progress --no-summary --no-must-find-files --validate-directives --show-suggestions {staged_files}'
       fail_text: 'Fix the misspelling or add the word to the CSpell dictionary.'
 
 # Check the commit message against the Conventional Commits rules.
 commit-msg:
   jobs:
-    - name: 'commitlint'
+    - name: 'lint:commit'
       run: 'pnpm exec commitlint --edit {1} --verbose'
       fail_text: 'Use Conventional Commits, for example "feat: add a page".'
 

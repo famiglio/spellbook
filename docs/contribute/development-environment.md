@@ -39,12 +39,12 @@ If the hooks are not installed, run `pnpm exec lefthook install`. To skip the ho
 ## Everyday Commands
 
 ```bash
-pnpm build      # build every package
-pnpm lint       # ESLint, type checks, formatting and spelling
-pnpm lint:fix   # apply the automatic fixes and check the rest
-pnpm test       # run the tests of every package
-pnpm test:watch # run the tests again when a file changes
-pnpm exec czg   # write a commit message with the interactive prompt
+pnpm build                             # build every package
+pnpm lint                              # ESLint, type checks, formatting and spelling
+pnpm lint:fix                          # apply the automatic fixes and check the rest
+pnpm test                              # run the tests of every package
+pnpm --filter @famiglio/sbx test:watch # run the tests of one package when a file changes
+pnpm commit                            # write a commit message with the interactive prompt
 ```
 
 Turborepo caches every task, so unchanged packages are not built or checked again. Add `--force` to bypass the cache, for example `pnpm lint --force`. To run a command in one package only, use `--filter`:

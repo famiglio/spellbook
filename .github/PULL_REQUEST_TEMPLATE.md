@@ -52,7 +52,7 @@ Closes #
 Before submitting this PR, please verify the following:
 
 - [ ] My code follows the [code conventions](https://github.com/famiglio/spellbook/blob/main/docs/contribute/code-conventions.md), and new and changed exports have JSDoc comments.
-- [ ] `pnpm build`, `pnpm lint` and `pnpm test` pass (new project words go in `packages/cspell-config/src/words.ts`).
+- [ ] `pnpm build`, `pnpm lint` and `pnpm test` pass (new words go in `.config/cspell/project-words.txt`, or in `packages/cspell-config/src/words.ts` when every project needs them).
 - [ ] I have added or updated tests in the `tests/` directory of each affected package.
 - [ ] I have added a [changeset](https://github.com/famiglio/spellbook/blob/main/docs/contribute/releases.md#add-a-changeset) (`pnpm changeset`) if users of a package will notice the change.
 - [ ] I have updated the package README and the docs where the behaviour or options of a package changed.
