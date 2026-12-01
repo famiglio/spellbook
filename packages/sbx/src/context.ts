@@ -49,6 +49,12 @@ export interface Context {
    * terminal. Without it, commands never ask anything.
    */
   isInteractive?: boolean;
+  /**
+   * The width of the terminal that the output goes to. Without it, the
+   * output is not a terminal, for example a pipe, a file or CI, and the
+   * banner is not printed.
+   */
+  columns?: number;
 }
 
 /**
@@ -84,5 +90,6 @@ export function processContext(): Context {
     exec: spawnExec,
     chalk,
     isInteractive: Boolean(process.stdin.isTTY && process.stdout.isTTY),
+    ...(process.stdout.isTTY && { columns: process.stdout.columns }),
   };
 }

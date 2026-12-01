@@ -789,4 +789,77 @@ describe('spellbookx init', () => {
       expect(existsSync(path.join(root, '.editorconfig'))).toBe(false);
     });
   });
+
+  describe('--auto', () => {
+    it('sets up every tool once in a Git repository', () => {
+      const root = createProject({ ...PROJECT, '.git/HEAD': 'ref: x\n' });
+      const context = createContext(root);
+
+      expect(init(['--auto', '--skip-install'], context)).toBe(0);
+      expect(context.out()).toContain(
+        'Setting up commitlint, cspell, czg, editorconfig, eslint, lefthook, prettier, vscode',
+      );
+      for (const file of [
+        'commitlint.config.mjs',
+        '.config/cspell.yaml',
+        'cz.config.mjs',
+        '.editorconfig',
+        'eslint.config.mjs',
+        'lefthook.yml',
+        'prettier.config.mjs',
+        '.vscode/settings.json',
+      ]) {
+        expect(existsSync(path.join(root, file)), file).toBe(true);
+      }
+    });
+
+    it('installs the packages of every tool with one command', () => {
+      const root = createProject({ ...PROJECT, '.git/HEAD': 'ref: x\n' });
+      const context = createContext(root);
+
+      expect(init(['--auto'], context)).toBe(0);
+      expect(context.calls[0]?.args).toEqual(
+        expect.arrayContaining([
+          '@famiglio/eslint-plugin',
+          '@famiglio/cspell-config',
+          'lefthook',
+          '@famiglio/vscode-config',
+        ]),
+      );
+    });
+
+    it('leaves out lefthook outside a Git repository', () => {
+      const root = createProject(PROJECT);
+      const context = createContext(root);
+
+      expect(init(['--auto', '--skip-install'], context)).toBe(0);
+      expect(context.out()).toContain(
+        'Skipped lefthook: the project is not in a Git repository',
+      );
+      expect(existsSync(path.join(root, 'lefthook.yml'))).toBe(false);
+      expect(existsSync(path.join(root, 'eslint.config.mjs'))).toBe(true);
+    });
+
+    it('works with --dry-run', () => {
+      const root = createProject(PROJECT);
+      const before = snapshot(root);
+      const context = createContext(root);
+
+      expect(init(['-a', '-n'], context)).toBe(0);
+      expect(snapshot(root)).toEqual(before);
+      expect(context.calls).toEqual([]);
+      expect(context.out()).toContain('Would create eslint.config.mjs');
+    });
+
+    it('refuses tool names together with --auto', () => {
+      const root = createProject(PROJECT);
+      const context = createContext(root);
+
+      expect(init(['eslint', '--auto'], context)).toBe(1);
+      expect(context.err()).toContain(
+        'name the tools or pass --auto, not both',
+      );
+      expect(context.calls).toEqual([]);
+    });
+  });
 });

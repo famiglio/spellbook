@@ -79,4 +79,21 @@ describe('@famiglio/sbx', () => {
       spellbookx: './dist/cli.js',
     });
   });
+
+  it('suggests init for the options of init', () => {
+    const context = createContext();
+
+    expect(run(['--auto', '--dry-run'], context)).toBe(1);
+    expect(context.err()).toContain("Unknown option '--auto'");
+    expect(context.err()).toContain(
+      'Did you mean spellbookx init --auto --dry-run?',
+    );
+  });
+
+  it('suggests nothing for options that init does not know', () => {
+    const context = createContext();
+
+    expect(run(['--nope'], context)).toBe(1);
+    expect(context.err()).not.toContain('Did you mean');
+  });
 });

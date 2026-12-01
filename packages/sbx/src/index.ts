@@ -4,6 +4,19 @@
  * code and tested.
  */
 
+export {
+  chooseAutoTools,
+  DISTINCT_TOOLS,
+  isGitRepository,
+  type SkippedTool,
+} from './auto.js';
+export {
+  BANNER_COLORS,
+  BANNER_NARROW,
+  BANNER_WIDE,
+  formatBanner,
+  TAGLINE,
+} from './banner.js';
 export { init, INIT_HELP_TEXT } from './commands/init.js';
 export {
   initInteractive,
@@ -48,7 +61,9 @@ export {
   COMMAND_ALIAS,
   COMMAND_NAME,
   getVersion,
+  hasBanner,
   HELP_TEXT,
+  printBanner,
   run,
   runInteractive,
 } from './run.js';

@@ -1,6 +1,9 @@
 packages:
   - 'packages/*'
 
+allowedDeprecatedVersions:
+  mvdan-sh: 0.10.1
+
 allowBuilds:
   lefthook: true
 
@@ -26,6 +29,7 @@ catalog:
   '@eslint/shell': ^0.1.2
   '@next/eslint-plugin-next': ^16.4.6
   '@prettier/plugin-xml': ^3.4.2
+  '@types/figlet': ^1.7.0
   '@types/node': ^26.6.11
   '@typescript/native': npm:typescript@7.1.0-beta
   '@vitest/coverage-v8': ^5.1.2
@@ -42,6 +46,7 @@ catalog:
   eslint-plugin-simple-import-sort: ^14.0.0
   eslint-plugin-unicorn: ^80.0.0
   fast-glob: ^3.3.3
+  figlet: ^1.13.0
   globals: ^17.14.0
   jiti: ^2.7.0
   jsonc-parser: ^3.3.1

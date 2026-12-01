@@ -8,6 +8,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
+import { chooseAutoTools } from '../auto.js';
 import type { Context } from '../context.js';
 import { formatHelp, formatMessage, type MessageKind } from '../output.js';
 import {
@@ -53,6 +54,9 @@ Options:
       --skip-install  Create the files without installing the packages
   -n, --dry-run       Show what would be installed, created and merged,
                       without changing anything
+  -a, --auto          Set up every tool that fits the project, without
+                      asking: all of them, except lefthook outside a Git
+                      repository
   -h, --help          Show this help and exit
 `;
 
@@ -227,11 +231,24 @@ export function init(args: readonly string[], context: Context): number {
     return fail((error as Error).message, true);
   }
 
-  const { values, positionals } = parsed;
+  const { values } = parsed;
+  let { positionals } = parsed;
 
   if (values.help) {
     stdout(help);
     return 0;
+  }
+
+  if (values.auto) {
+    if (positionals.length > 0) {
+      return fail('name the tools or pass --auto, not both', true);
+    }
+    const { tools: autoTools, skipped } = chooseAutoTools(cwd);
+    positionals = autoTools;
+    say('install', `Setting up ${chalk.bold(autoTools.join(', '))}`);
+    for (const { name, reason } of skipped) {
+      say('skipped', `Skipped ${chalk.bold(name)}: ${reason}`);
+    }
   }
 
   const isDryRun = values['dry-run'] === true;
@@ -250,7 +267,7 @@ export function init(args: readonly string[], context: Context): number {
   }
   if (positionals.length === 0) {
     return fail(
-      'name at least one tool, or run it in a terminal to choose them',
+      'name at least one tool, pass --auto, or run it in a terminal to choose them',
       true,
     );
   }
@@ -468,17 +485,39 @@ export function init(args: readonly string[], context: Context): number {
 }
 
 /**
+ * The parsed arguments of `spellbookx init`.
+ */
+export interface InitArgs {
+  /**
+   * The options that were passed.
+   */
+  values: {
+    force?: boolean;
+    'skip-install'?: boolean;
+    'dry-run'?: boolean;
+    auto?: boolean;
+    help?: boolean;
+  };
+  /**
+   * The tool names.
+   */
+  positionals: string[];
+}
+
+/**
  * Parses the arguments of `spellbookx init`.
  * @param args - The arguments after `init`.
  * @returns The options and the tool names.
+ * @throws {TypeError} When an option is unknown or misused.
  */
-export function parseInitArgs(args: readonly string[]) {
+export function parseInitArgs(args: readonly string[]): InitArgs {
   return parseArgs({
     args: [...args],
     options: {
       force: { type: 'boolean', short: 'f' },
       'skip-install': { type: 'boolean' },
       'dry-run': { type: 'boolean', short: 'n' },
+      auto: { type: 'boolean', short: 'a' },
       help: { type: 'boolean', short: 'h' },
     },
     allowPositionals: true,

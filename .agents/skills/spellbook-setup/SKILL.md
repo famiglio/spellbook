@@ -50,6 +50,7 @@ Add `lefthook` last, or in the same command as the other tools: its jobs are bui
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | `--skip-install` | Writes the files without installing. `editorconfig`, `prettier` and `vscode` then need their packages already installed. |
 | `-n`, `--dry-run` | Reports what would be installed, created and merged, and changes nothing. Run it first to show the user the plan. |
+| `-a`, `--auto` | Sets up every tool that fits the project: all of them, except `lefthook` outside a Git repository. Use it instead of naming the tools when the user wants the whole suite. |
 | `-f`, `--force`  | Overwrites existing files, and makes the package values win in merges.                                                   |
 | `-h`, `--help`   | Shows the help of `init`.                                                                                                |
 

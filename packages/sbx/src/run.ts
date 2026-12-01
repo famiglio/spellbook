@@ -5,7 +5,8 @@
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 
-import { init } from './commands/init.js';
+import { formatBanner, TAGLINE } from './banner.js';
+import { init, parseInitArgs } from './commands/init.js';
 import {
   initInteractive,
   type Prompter,
@@ -27,7 +28,7 @@ export const COMMAND_ALIAS = 'sbx';
 /**
  * Text printed by `spellbookx --help`.
  */
-export const HELP_TEXT: string = `🧙 ${COMMAND_NAME}: the spellbook command-line interface
+export const HELP_TEXT: string = `🧙 ${COMMAND_NAME}: ${TAGLINE}
 
 Usage: ${COMMAND_NAME} <command> [options]
        ${COMMAND_ALIAS} <command> [options]
@@ -73,6 +74,9 @@ export function run(
   args: readonly string[],
   context: Context = processContext(),
 ): number {
+  // Every command starts with the banner, in a terminal.
+  printBanner(context);
+
   const [name, ...rest] = args;
   const command = name === undefined ? undefined : COMMANDS[name];
   if (command) return command(rest, context);
@@ -92,8 +96,12 @@ export function run(
     const message = (error as Error).message.startsWith('Unexpected argument')
       ? `unknown command '${name}'`
       : (error as Error).message;
+    // `sbx --auto` most likely means `sbx init --auto`.
+    const hint = isInitOption(args)
+      ? `\nDid you mean ${context.chalk.bold(`${COMMAND_NAME} init ${args.join(' ')}`)}?\n`
+      : '';
     context.stderr(
-      `${formatMessage(context.chalk, 'error', `${COMMAND_NAME}: ${message}`)}\n${formatHelp(context.chalk, HELP_TEXT)}`,
+      `${formatMessage(context.chalk, 'error', `${COMMAND_NAME}: ${message}`)}${hint}\n${helpFor(context)}`,
     );
     return 1;
   }
@@ -103,8 +111,57 @@ export function run(
     return 0;
   }
 
-  context.stdout(formatHelp(context.chalk, HELP_TEXT));
+  context.stdout(helpFor(context));
   return 0;
+}
+
+/**
+ * Checks whether arguments given without a command are options of `init`,
+ * such as `--auto` or `--dry-run`.
+ * @param args - The arguments, without a command.
+ * @returns `true` when they parse as the options of `init`.
+ */
+function isInitOption(args: readonly string[]): boolean {
+  if (!args[0]?.startsWith('-')) return false;
+  try {
+    parseInitArgs(args);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Formats the help of `spellbookx`. After the banner, which already shows the
+ * tagline, the help leaves out its title.
+ * @param context - The environment of the command.
+ * @returns The formatted help.
+ */
+function helpFor(context: Context): string {
+  const text = hasBanner(context)
+    ? HELP_TEXT.slice(HELP_TEXT.indexOf('\n\n') + 2)
+    : HELP_TEXT;
+  return formatHelp(context.chalk, text);
+}
+
+/**
+ * Checks whether the commands print the banner: only when the output is a
+ * terminal. Pipes, files and CI get no banner, so that, for example,
+ * `$(sbx --version)` captures only the version.
+ * @param context - The environment of the command.
+ * @returns `true` when the output is a terminal.
+ */
+export function hasBanner(context: Context): boolean {
+  return context.columns !== undefined;
+}
+
+/**
+ * Prints the banner when the output is a terminal (see {@link hasBanner}).
+ * @param context - The environment of the command.
+ */
+export function printBanner(context: Context): void {
+  if (context.columns === undefined) return;
+  context.stdout(formatBanner(context.chalk, context.columns, getVersion()));
 }
 
 /**
@@ -124,7 +181,9 @@ export async function runInteractive(
   prompter?: Prompter,
 ): Promise<number> {
   const [name, ...rest] = args;
-  return name === 'init' && shouldPromptInit(rest, context)
-    ? initInteractive(rest, context, prompter)
-    : run(args, context);
+  if (name === 'init' && shouldPromptInit(rest, context)) {
+    printBanner(context);
+    return initInteractive(rest, context, prompter);
+  }
+  return run(args, context);
 }

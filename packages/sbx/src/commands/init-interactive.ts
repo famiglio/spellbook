@@ -6,8 +6,9 @@
 
 import * as clack from '@clack/prompts';
 
+import { DISTINCT_TOOLS } from '../auto.js';
 import type { Context } from '../context.js';
-import { TOOL_NAMES, type ToolName, TOOLS } from '../tools.js';
+import { type ToolName, TOOLS } from '../tools.js';
 import { init, parseInitArgs } from './init.js';
 
 /**
@@ -72,9 +73,7 @@ export interface Prompter {
  * The tools that the installer offers. `cz` is left out: it sets up the same
  * files as `czg`.
  */
-export const INTERACTIVE_TOOLS: readonly ToolName[] = TOOL_NAMES.filter(
-  (name) => name !== 'cz',
-);
+export const INTERACTIVE_TOOLS: readonly ToolName[] = DISTINCT_TOOLS;
 
 /**
  * Lists the tools that copy files from their installed packages, and so
@@ -104,7 +103,7 @@ export function shouldPromptInit(
   if (!context.isInteractive) return false;
   try {
     const { values, positionals } = parseInitArgs(args);
-    return positionals.length === 0 && !values.help;
+    return positionals.length === 0 && !values.help && !values.auto;
   } catch {
     // Let `init` report the invalid arguments.
     return false;

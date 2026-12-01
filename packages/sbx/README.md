@@ -1,6 +1,6 @@
 # @famiglio/sbx
 
-The spellbook command-line interface. It installs two commands that do the same thing: `spellbookx` and its short alias `sbx`.
+Summon your whole toolchain with a single spell. The spellbook command-line interface sets up linting, formatting, spelling, commit checks, Git hooks and editor settings in your project. It installs two commands that do the same thing: `spellbookx` and its short alias `sbx`.
 
 ## Install
 
@@ -36,6 +36,12 @@ Sets up the spellbook configuration of one or more tools in the current folder:
 sbx init eslint prettier cspell
 ```
 
+To set up every tool that fits the project without naming them, pass `--auto`. It chooses all the tools, except `lefthook` outside a Git repository, and works in CI too:
+
+```sh
+sbx init --auto
+```
+
 Without tools, in a terminal, `init` starts an interactive installer:
 
 ```sh
@@ -69,12 +75,13 @@ The commands use the package manager of the project, for example `pnpm exec esli
 
 The packages of every tool are installed with one command. The package manager (pnpm, Yarn, npm or Bun) is detected from the `packageManager` field of `package.json` or from the lock files, and npm is used when none is found. In the root of a pnpm workspace, `-w` is added.
 
-| Option            | Description                                                                  |
-| ----------------- | ---------------------------------------------------------------------------- |
-| `-f`, `--force`   | Overwrite configuration files that already exist.                            |
-| `--skip-install`  | Create the files without installing the packages.                            |
-| `-n`, `--dry-run` | Show what would be installed, created and merged, without changing anything. |
-| `-h`, `--help`    | Show the help and exit.                                                      |
+| Option            | Description                                                                                                                                          |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-f`, `--force`   | Overwrite configuration files that already exist.                                                                                                    |
+| `--skip-install`  | Create the files without installing the packages.                                                                                                    |
+| `-n`, `--dry-run` | Show what would be installed, created and merged, without changing anything.                                                                         |
+| `-a`, `--auto`    | Set up every tool that fits the project without asking: all of them, except `lefthook` outside a Git repository. Cannot be combined with tool names. |
+| `-h`, `--help`    | Show the help and exit.                                                                                                                              |
 
 ### Dry Run
 
@@ -114,6 +121,8 @@ Each file is reported, followed by a summary. The command exits with code `1` if
 
 ### Output
 
+In a terminal, every `spellbookx` command starts with a banner: the name in big plain ASCII letters, colored with a gradient from purple to lavender, the tagline and the version. It uses the upright `Colossal` figlet font when the terminal is at least 79 columns wide, and the narrower `Big` font otherwise. When the output is not a terminal, for example in a pipe, a file or CI, there is no banner, so `$(sbx --version)` captures only the version.
+
 Messages start with an emoji and are colored with [chalk](https://github.com/chalk/chalk): 📦 install, ✨ created, 🔀 merged, ♻️ overwritten, 👌 already up to date, ⏭️ skipped, ❌ error. Colors are turned off when the output is not a terminal, or when `NO_COLOR` is set. Set `FORCE_COLOR=1` to keep them.
 
 ## Use It From Code
@@ -126,7 +135,7 @@ import { run } from '@famiglio/sbx';
 const exitCode = run(['init', 'eslint', '--skip-install']);
 ```
 
-Pass a context as the second argument to choose the working folder (`cwd`), collect the output (`stdout`, `stderr`), replace the way programs are run (`exec`) and set the colors (`chalk`). The tool definitions are exported as `TOOLS`, the mergers as `mergeJson`, `mergeYaml`, `mergeLefthook`, `mergeEditorconfig` and `createLinesMerge`, the Lefthook builders as `buildLefthookConfig` and `buildSpellingHook`, and the pnpm settings helpers as `mergePnpmSettings` and `combinePnpmSettings`.
+Pass a context as the second argument to choose the working folder (`cwd`), collect the output (`stdout`, `stderr`), replace the way programs are run (`exec`) and set the colors (`chalk`). The tool definitions are exported as `TOOLS`, the mergers as `mergeJson`, `mergeYaml`, `mergeLefthook`, `mergeEditorconfig` and `createLinesMerge`, the Lefthook builders as `buildLefthookConfig` and `buildSpellingHook`, the banner as `formatBanner` and `printBanner`, and the pnpm settings helpers as `mergePnpmSettings` and `combinePnpmSettings`.
 
 ## Requirements
 

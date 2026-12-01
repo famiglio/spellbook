@@ -93,6 +93,7 @@ describe('shouldPromptInit', () => {
   });
 
   it('does not prompt with tools, with --help or outside a terminal', () => {
+    expect(shouldPromptInit(['--auto'], interactive)).toBe(false);
     expect(shouldPromptInit(['eslint'], interactive)).toBe(false);
     expect(shouldPromptInit(['--help'], interactive)).toBe(false);
     expect(shouldPromptInit([], createContext())).toBe(false);
@@ -225,7 +226,7 @@ describe('spellbookx init (interactive)', () => {
     expect(await runInteractive(['init'], context, fake.prompter)).toBe(1);
     expect(fake.asked).toEqual([]);
     expect(context.err()).toContain(
-      'name at least one tool, or run it in a terminal to choose them',
+      'name at least one tool, pass --auto, or run it in a terminal to choose them',
     );
   });
 });

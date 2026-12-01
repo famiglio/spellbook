@@ -54,10 +54,11 @@ export function removeProjects(): void {
 /**
  * Creates a chalk instance with a fixed color level, so that the output does
  * not depend on the terminal that runs the tests.
- * @param level - `0` writes no colors, `1` writes the 16 basic colors.
+ * @param level - `0` writes no colors, `1` writes the 16 basic colors, `3`
+ * writes true colors.
  * @returns A chalk instance with that level.
  */
-export function createChalk(level: 0 | 1): ChalkInstance {
+export function createChalk(level: 0 | 1 | 3): ChalkInstance {
   return new Chalk({ level });
 }
 

@@ -2,7 +2,7 @@
   "name": "@famiglio/sbx",
   "version": "1.1.1",
   "private": false,
-  "description": "The spellbook command-line interface: sets up the spellbook configurations in a project",
+  "description": "Summon your whole toolchain with a single spell. Sets up the spellbook configurations in a project",
   "keywords": [
     "cli",
     "spellbook",
@@ -71,9 +71,11 @@
   },
   "devDependencies": {
     "@famiglio/typescript-config": "workspace:*",
+    "@types/figlet": "catalog:",
     "@types/node": "catalog:",
     "@typescript/native": "catalog:",
     "@vitest/coverage-v8": "catalog:",
+    "figlet": "catalog:",
     "vitest": "catalog:"
   },
   "engines": {
