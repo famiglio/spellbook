@@ -45,23 +45,22 @@ These scripts do not follow the grammar, because the names are conventions of th
 
 ## Root Scripts
 
-| Script               | What it does                                                                                    |
-| -------------------- | ----------------------------------------------------------------------------------------------- |
-| `build`              | Builds every package (`turbo run build`).                                                       |
-| `dev`                | Runs the `dev` script of every package (`turbo run dev`).                                       |
-| `fmt`                | Formats all files with Prettier.                                                                |
-| `fmt:check`          | Checks formatting and changes nothing.                                                          |
-| `lint`               | Runs `lint:spelling`, `lint:workspace` and `fmt:check` in order, then `lint:types`.             |
-| `lint:fix`           | Runs `lint:spelling`, `lint:workspace:fix` and `fmt` in order, then `lint:types`.               |
-| `lint:spelling`      | Checks spelling with CSpell.                                                                    |
-| `lint:types`         | Type-checks every package (`turbo run lint:types`).                                             |
-| `lint:workspace`     | Checks every file with ESLint.                                                                  |
-| `lint:workspace:fix` | Checks every file with ESLint and applies the automatic fixes.                                  |
-| `preview:pack`       | Lists the files that each package would publish (`turbo run preview:pack`).                     |
-| `release:publish`    | Builds every package and publishes the new versions with drpx (`turbo run build && drpx`).      |
-| `release:version`    | Bumps the versions and writes the changelogs from the pending changesets (`changeset version`). |
-| `test`               | Runs the tests of every package (`turbo run test`).                                             |
-| `test:coverage`      | Runs the tests of every package with coverage (`turbo run test:coverage`).                      |
+| Script               | What it does                                                                                                                       |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `build`              | Builds every package (`turbo run build`).                                                                                          |
+| `dev`                | Runs the `dev` script of every package (`turbo run dev`).                                                                          |
+| `fmt`                | Formats all files with Prettier.                                                                                                   |
+| `fmt:check`          | Checks formatting and changes nothing.                                                                                             |
+| `lint`               | Runs `lint:spelling`, `lint:workspace` and `fmt:check` in order, then `lint:types`.                                                |
+| `lint:fix`           | Runs `lint:spelling`, `lint:workspace:fix` and `fmt` in order, then `lint:types`.                                                  |
+| `lint:spelling`      | Checks spelling with CSpell.                                                                                                       |
+| `lint:types`         | Type-checks every package (`turbo run lint:types`).                                                                                |
+| `lint:workspace`     | Checks every file with ESLint.                                                                                                     |
+| `lint:workspace:fix` | Checks every file with ESLint and applies the automatic fixes.                                                                     |
+| `preview:pack`       | Lists the files that each package would publish (`turbo run preview:pack`).                                                        |
+| `release:publish`    | Builds every package and releases them with drpx: versions, changelogs, commit, tag, push and publish (`turbo run build && drpx`). |
+| `test`               | Runs the tests of every package (`turbo run test`).                                                                                |
+| `test:coverage`      | Runs the tests of every package with coverage (`turbo run test:coverage`).                                                         |
 
 Pass extra flags after the script name, for example `pnpm build --force` to bypass the Turborepo cache.
 

@@ -40,42 +40,35 @@ To check which packages the pending changesets bump:
 pnpm changeset status
 ```
 
+If there is no pending changeset when you release, [drpx](../../packages/drpx/README.md) writes one for every package, with the bump that it reads from the Conventional Commits since the last tag (`feat` is a `minor` bump, a breaking change a `major` one) and the summary `chore(release): automated <bump> release bump`. Add your own changesets to get useful changelog entries.
+
 ## Make a Release
 
-1. Update the versions and the changelogs from the pending changesets:
+`pnpm release:publish` makes the whole release with [drpx](../../packages/drpx/README.md), configured in [`.config/drpx.yml`](../../.config/drpx.yml). It runs `turbo run build`, then `drpx`, with the Changesets engine (`engine: changeset`). Do not run `changeset version` yourself: drpx runs it.
+
+1. Check what the release would do. A dry run changes nothing:
 
    ```sh
-   GITHUB_TOKEN="$(gh auth token)" pnpm release:version
+   pnpm release:publish --dry-run
    ```
 
-   This runs `changeset version`. It bumps the `version` of each package, writes its `CHANGELOG.md`, and deletes the changesets. `@changesets/changelog-github` links each entry to its pull request and author, so it needs a GitHub token that can read the repository.
-
-2. Review the changes, then commit them with the `release` scope:
+2. Make the release:
 
    ```sh
-   git commit -am "chore(release): version packages"
+   GITHUB_TOKEN="$(gh auth token)" pnpm release:publish
    ```
 
-3. Build and publish the packages to npmjs.com, as explained in [Publish to npmjs.com](#publish-to-npmjscom):
+   drpx then:
+   1. checks that the working tree is clean and in sync with `origin`, and that you are signed in to the registry (`npm whoami`);
+   2. uses the pending changesets, or writes one as described in [Add a Changeset](#add-a-changeset), and runs `changeset version`, which bumps every package to the same version (the `fixed` group), writes the `CHANGELOG.md` files and deletes the changesets. `@changesets/changelog-github` links each entry to its pull request and author, so it needs a GitHub token that can read the repository: hence `GITHUB_TOKEN`;
+   3. checks that the new version is greater than the one on the registry;
+   4. builds the packages;
+   5. commits the changes as `chore(release): bump to vX.Y.Z`, creates the annotated tag `vX.Y.Z`, and pushes both to `origin`;
+   6. publishes each package with `pnpm publish`, which replaces `workspace:*` and `catalog:` with real versions.
 
-   ```sh
-   pnpm release:publish
-   ```
+3. The pushed `vX.Y.Z` tag starts the [Publish to GitHub Packages](../../.github/workflows/publish-github-packages.yml) workflow. It checks that the tag matches the version of the packages, builds and tests them, and publishes them to the GitHub Packages npm registry (`npm.pkg.github.com`). Packages whose version is already there are skipped, so you can run the workflow again from the **Actions** tab.
 
-4. Push the commit and the tags:
-
-   ```sh
-   git push --follow-tags
-   ```
-
-5. Tag the release with the shared version, and push the tag:
-
-   ```sh
-   git tag v1.2.3
-   git push origin v1.2.3
-   ```
-
-   The tag starts the [Publish to GitHub Packages](../../.github/workflows/publish-github-packages.yml) workflow. It checks that the tag matches the version of the packages, builds and tests them, and publishes them to the GitHub Packages npm registry (`npm.pkg.github.com`). Packages whose version is already there are skipped, so you can run the workflow again from the **Actions** tab.
+To choose the bump instead of reading it from the commits, pass `--patch`, `--minor` or `--major`, for example `pnpm release:publish --major`. Run `pnpm exec drpx --help` for the other options.
 
 ### Publish to npmjs.com
 
@@ -89,13 +82,16 @@ The packages are published to the public npm registry (`registry.npmjs.org`) fro
    npm login
    ```
 
-2. Check that you are signed in:
+   drpx needs the login in two places. It checks it with `npm whoami`, which reads only `~/.npmrc`, and it publishes with `pnpm publish`, which reads `~/.npmrc` too. `npm login` saves the token in `~/.npmrc`, so it covers both. `pnpm login` saves it in `~/.config/pnpm/auth.ini` instead, which npm does not read: with only `pnpm login`, drpx stops because you are not signed in.
+
+2. Check that both tools see the same account:
 
    ```sh
    npm whoami
+   pnpm whoami
    ```
 
-3. Make sure that the registry for the `@famiglio` scope is npmjs.com. If your user `.npmrc` sends the scope to GitHub Packages, the packages go there instead:
+3. Make sure that the registry for the `@famiglio` scope is npmjs.com. drpx chooses the registry from the project and user `.npmrc` files and passes it to `pnpm publish`, so if your user `.npmrc` sends the scope to GitHub Packages, the packages go there instead:
 
    ```sh
    npm config get @famiglio:registry
@@ -103,34 +99,30 @@ The packages are published to the public npm registry (`registry.npmjs.org`) fro
 
    An empty result, `undefined` or `https://registry.npmjs.org/` is correct.
 
-4. Make sure that the versions are committed (step 2 of [Make a Release](#make-a-release)) and that the working tree is clean.
+4. Make sure that you are on `main`, up to date with `origin`, and that the working tree is clean: drpx stops otherwise.
 
-#### Publish
+#### Two-factor authentication
 
-```sh
-pnpm release:publish
-```
-
-This runs `turbo run build`, then `changeset publish`. For each package whose version is not on npm yet, `changeset publish`:
-
-- packs the package with pnpm, which replaces `workspace:*` and `catalog:` with real versions,
-- publishes it with public access (`access` in `.changeset/config.json` and `publishConfig` in each `package.json`),
-- creates a Git tag such as `@famiglio/sbx@1.2.3`.
-
-Packages whose version is already on npm are skipped. If the publish stops halfway, fix the problem and run the command again: it publishes only the remaining packages.
-
-If your account uses two-factor authentication, npm asks for a one-time password. To give it in the command:
+If your account uses two-factor authentication, drpx asks for the one-time password in the terminal when npm needs it. To give it in the command:
 
 ```sh
 pnpm release:publish --otp 123456
 ```
 
-A one-time password expires after about 30 seconds. With many packages it can expire before the last one: run the command again with a new password.
+A one-time password expires after about 30 seconds. If npm still refuses to publish directly, drpx stages the release with `npm stage publish` and prints the `npm stage approve` command to run.
 
 To publish a prerelease without making it the `latest` version, give a dist-tag:
 
 ```sh
-pnpm release:publish --tag next
+pnpm release:publish --prerelease --tag next
+```
+
+#### If the publish stops halfway
+
+drpx commits, tags and pushes the new version before it publishes, and it does not skip the packages that are already on the registry. Do not run `pnpm release:publish` again: it would bump the version a second time. Publish the missing packages one by one instead:
+
+```sh
+pnpm --filter @famiglio/sbx publish --access public
 ```
 
 #### Check the release
