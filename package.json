@@ -29,6 +29,7 @@
     "@famiglio/commitlint-config": "workspace:*",
     "@famiglio/cspell-config": "workspace:*",
     "@famiglio/cz-config": "workspace:*",
+    "@famiglio/drpx": "workspace:*",
     "@famiglio/eslint-plugin": "workspace:*",
     "@famiglio/prettier-config": "workspace:*",
     "@prettier/plugin-xml": "catalog:",

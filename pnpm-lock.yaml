@@ -377,6 +377,9 @@ importers:
       '@famiglio/cz-config':
         specifier: workspace:*
         version: link:packages/cz-config
+      '@famiglio/drpx':
+        specifier: workspace:*
+        version: link:packages/drpx
       '@famiglio/eslint-plugin':
         specifier: workspace:*
         version: link:packages/eslint-plugin
