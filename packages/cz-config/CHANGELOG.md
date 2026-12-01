@@ -1,5 +1,16 @@
 # @famiglio/cz-config
 
+## 1.1.0
+
+### Minor Changes
+
+- chore(release): automated minor release bump
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @famiglio/shared-spells@1.1.0
+
 ## 1.0.4
 
 ### Patch Changes

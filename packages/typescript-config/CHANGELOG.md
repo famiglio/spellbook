@@ -1,5 +1,11 @@
 # @famiglio/typescript-config
 
+## 1.1.0
+
+### Minor Changes
+
+- chore(release): automated minor release bump
+
 ## 1.0.4
 
 ### Patch Changes

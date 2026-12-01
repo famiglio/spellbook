@@ -1,6 +1,6 @@
 {
   "name": "@famiglio/eslint-plugin-vuoto",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "private": false,
   "description": "ESLint plugin for detecting and fixing whitespace issues - zero-width characters, non-breaking spaces, and Unicode normalization",
   "keywords": [
