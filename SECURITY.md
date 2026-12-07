@@ -32,7 +32,7 @@ Please keep the problem private until the advisory is published.
 
 ## Scope
 
-These packages are development tools: linter, formatter, type-checker and commit configurations, and the `vuoto` whitespace checker. They run on developer machines and in CI, not in production applications. Some of them run commands on your machine; for example, the workspace discovery of `@famiglio/shared-spells` runs your package manager (`pnpm`, `yarn`, `npm`) to list the workspace packages. `vuoto --fix` rewrites the files that it checks.
+These packages are development tools: linter, formatter, type-checker and commit configurations, and the `sbx` setup CLI. They run on developer machines and in CI, not in production applications. Some of them run commands on your machine; for example, the workspace discovery of `@famiglio/shared-spells` runs your package manager (`pnpm`, `yarn`, `npm`) to list the workspace packages.
 
 Problems in scope include:
 
