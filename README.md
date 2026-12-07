@@ -19,7 +19,7 @@
 
 Each package README explains how to install and use it.
 
-Coding agents can learn to set up and use these packages with the [spellbook agent skills](./.agents/README.md):
+Coding agents can learn to set up and use these packages with the [spellbook agent skills](./skills/README.md):
 
 ```sh
 npx skills add famiglio/spellbook

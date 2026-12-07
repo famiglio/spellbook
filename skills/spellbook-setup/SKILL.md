@@ -21,16 +21,16 @@ Before you run anything, check:
 
 ## 2. Choose the Tools
 
-| Tool           | Installs                                                                             | Creates                                                                        |
-| -------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `commitlint`   | `@famiglio/commitlint-config`, `@commitlint/cli`, `@commitlint/config-conventional` | `commitlint.config.mjs`                                                        |
+| Tool           | Installs                                                                            | Creates                                                                                                                                       |
+| -------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `commitlint`   | `@famiglio/commitlint-config`, `@commitlint/cli`, `@commitlint/config-conventional` | `commitlint.config.mjs`                                                                                                                       |
 | `cspell`       | `@famiglio/cspell-config`, `cspell`                                                 | `.config/cspell.yaml`, `.config/cspell/project-words.txt`, the `lint:spelling` script, the spelling job of an existing Lefthook configuration |
-| `cz` or `czg`  | `@famiglio/cz-config`, `czg`                                                        | `cz.config.mjs`                                                                |
-| `editorconfig` | `@famiglio/editorconfig`                                                            | `.editorconfig`, copied from the package                                       |
-| `eslint`       | `@famiglio/eslint-plugin`, `eslint`, `typescript`                                   | `eslint.config.mjs`                                                            |
-| `lefthook`     | `lefthook`                                                                           | `lefthook.yml` for the tools of the project, and the `prepare` script          |
-| `prettier`     | `@famiglio/prettier-config`, `prettier`                                             | `prettier.config.mjs` and `.prettierignore`, from the package                  |
-| `vscode`       | `@famiglio/vscode-config`                                                           | `.vscode/settings.json` and `.vscode/extensions.json`, copied from the package |
+| `cz` or `czg`  | `@famiglio/cz-config`, `czg`                                                        | `cz.config.mjs`                                                                                                                               |
+| `editorconfig` | `@famiglio/editorconfig`                                                            | `.editorconfig`, copied from the package                                                                                                      |
+| `eslint`       | `@famiglio/eslint-plugin`, `eslint`, `typescript`                                   | `eslint.config.mjs`                                                                                                                           |
+| `lefthook`     | `lefthook`                                                                          | `lefthook.yml` for the tools of the project, and the `prepare` script                                                                         |
+| `prettier`     | `@famiglio/prettier-config`, `prettier`                                             | `prettier.config.mjs` and `.prettierignore`, from the package                                                                                 |
+| `vscode`       | `@famiglio/vscode-config`                                                           | `.vscode/settings.json` and `.vscode/extensions.json`, copied from the package                                                                |
 
 `sbx init` does not set up `@famiglio/typescript-config`. Use the `spellbook-typescript-config` skill for it.
 
@@ -46,13 +46,13 @@ Use the runner of the project's package manager: `pnpm dlx`, `npx`, `yarn dlx` o
 
 Add `lefthook` last, or in the same command as the other tools: its jobs are built from the tools named in the command and from the ones already in the dependencies of `package.json`.
 
-| Option           | Effect                                                                                                                   |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `--skip-install` | Writes the files without installing. `editorconfig`, `prettier` and `vscode` then need their packages already installed. |
-| `-n`, `--dry-run` | Reports what would be installed, created and merged, and changes nothing. Run it first to show the user the plan. |
-| `-a`, `--auto` | Sets up every tool that fits the project: all of them, except `lefthook` outside a Git repository. Use it instead of naming the tools when the user wants the whole suite. |
-| `-f`, `--force`  | Overwrites existing files, and makes the package values win in merges.                                                   |
-| `-h`, `--help`   | Shows the help of `init`.                                                                                                |
+| Option            | Effect                                                                                                                                                                     |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--skip-install`  | Writes the files without installing. `editorconfig`, `prettier` and `vscode` then need their packages already installed.                                                   |
+| `-n`, `--dry-run` | Reports what would be installed, created and merged, and changes nothing. Run it first to show the user the plan.                                                          |
+| `-a`, `--auto`    | Sets up every tool that fits the project: all of them, except `lefthook` outside a Git repository. Use it instead of naming the tools when the user wants the whole suite. |
+| `-f`, `--force`   | Overwrites existing files, and makes the package values win in merges.                                                                                                     |
+| `-h`, `--help`    | Shows the help of `init`.                                                                                                                                                  |
 
 Do not pass `--force` unless the user asks for it: it replaces the user's own configuration values.
 

@@ -62,14 +62,14 @@ Keep `printWidth`, `tabWidth` and `endOfLine` unless the user asks: `@famiglio/e
 
 Each configuration is the recommended configuration plus one plugin. Install that plugin as a dev dependency.
 
-| Configuration      | Install                                         | Adds                                     |
-| ------------------ | ----------------------------------------------- | ---------------------------------------- |
-| `astro`            | `prettier-plugin-astro`                         | `.astro` files                           |
-| `svelte`           | `prettier-plugin-svelte` and `svelte` 5         | `.svelte` files                          |
-| `tailwind`         | `prettier-plugin-tailwindcss`                   | Sorted Tailwind CSS classes              |
-| `sql`              | `prettier-plugin-sql`                           | `.sql` files, keyword case kept          |
-| `nginx`            | `prettier-plugin-nginx`                         | `nginx.conf` and `*.nginx` files         |
-| `multiline-arrays` | `prettier-plugin-multiline-arrays`              | Arrays written across lines stay one item per line |
+| Configuration      | Install                                 | Adds                                               |
+| ------------------ | --------------------------------------- | -------------------------------------------------- |
+| `astro`            | `prettier-plugin-astro`                 | `.astro` files                                     |
+| `svelte`           | `prettier-plugin-svelte` and `svelte` 5 | `.svelte` files                                    |
+| `tailwind`         | `prettier-plugin-tailwindcss`           | Sorted Tailwind CSS classes                        |
+| `sql`              | `prettier-plugin-sql`                   | `.sql` files, keyword case kept                    |
+| `nginx`            | `prettier-plugin-nginx`                 | `nginx.conf` and `*.nginx` files                   |
+| `multiline-arrays` | `prettier-plugin-multiline-arrays`      | Arrays written across lines stay one item per line |
 
 Use one: `export { default } from '@famiglio/prettier-config/configs/astro';`
 
@@ -107,13 +107,13 @@ export default mergeConfigs(astro, tailwind, { printWidth: 100 });
 
 Plugins of the recommended configuration: `prettier-plugin-ini` (for `.editorconfig`), `prettier-plugin-packagejson` (sorts the keys of `package.json`), `prettier-plugin-properties`, `prettier-plugin-sh`, `prettier-plugin-toml` and `@prettier/plugin-xml`.
 
-| Files                                        | Options                     |
-| -------------------------------------------- | --------------------------- |
-| `.czrc`                                      | Parsed as JSON.             |
-| `*.jsonc`                                    | No trailing commas.         |
-| `*.toml`                                     | `printWidth: 100`.          |
-| SVG, XML, plist, project files and manifests | Parsed with the XML parser. |
-| `.editorconfig`                              | Parsed with the INI parser. |
+| Files                                        | Options                            |
+| -------------------------------------------- | ---------------------------------- |
+| `.czrc`                                      | Parsed as JSON.                    |
+| `*.jsonc`                                    | No trailing commas.                |
+| `*.toml`                                     | `printWidth: 100`.                 |
+| SVG, XML, plist, project files and manifests | Parsed with the XML parser.        |
+| `.editorconfig`                              | Parsed with the INI parser.        |
 | `*.properties`                               | Parsed with the properties parser. |
 
 ## 6. `.prettierignore`
@@ -144,12 +144,12 @@ The extension uses the `prettier` and the plugins installed in the project, so f
 
 ## Troubleshooting
 
-| Problem                                             | Fix                                                                                           |
-| --------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `Cannot find package 'prettier-plugin-…'` with pnpm | Add the `publicHoistPattern` of section 1, then run `pnpm install`.                           |
-| `package.json` keys are not sorted                  | The plugins did not load. Check the `publicHoistPattern`.                                     |
-| ESLint reports Prettier problems                    | `@famiglio/eslint-plugin` runs Prettier as a rule. Run `prettier --write` or `eslint --fix`. |
+| Problem                                             | Fix                                                                                                  |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `Cannot find package 'prettier-plugin-…'` with pnpm | Add the `publicHoistPattern` of section 1, then run `pnpm install`.                                  |
+| `package.json` keys are not sorted                  | The plugins did not load. Check the `publicHoistPattern`.                                            |
+| ESLint reports Prettier problems                    | `@famiglio/eslint-plugin` runs Prettier as a rule. Run `prettier --write` or `eslint --fix`.         |
 | Tailwind CSS classes are not sorted                 | Use `mergeConfigs`, which puts `prettier-plugin-tailwindcss` last. In `.astro` files, see section 3. |
-| VS Code formats differently from the command line   | Set `esbenp.prettier-vscode` as the default formatter, and install the project dependencies.  |
+| VS Code formats differently from the command line   | Set `esbenp.prettier-vscode` as the default formatter, and install the project dependencies.         |
 
 <!-- cspell:ignore esbenp -->

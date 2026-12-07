@@ -61,13 +61,13 @@ Tests get their own project: `tests/tsconfig.json` (or `e2e/tsconfig.json` for P
 }
 ```
 
-| Test runner                          | Preset                     |
-| ------------------------------------ | -------------------------- |
-| Vitest, importing from `vitest`      | `test/vitest.json`         |
-| Vitest with `globals: true`          | `test/vitest-globals.json` |
-| Jest                                 | `test/jest.json`           |
-| Node.js test runner (`node --test`)  | `test/node-test.json`      |
-| Playwright                           | `test/playwright.json`     |
+| Test runner                         | Preset                     |
+| ----------------------------------- | -------------------------- |
+| Vitest, importing from `vitest`     | `test/vitest.json`         |
+| Vitest with `globals: true`         | `test/vitest-globals.json` |
+| Jest                                | `test/jest.json`           |
+| Node.js test runner (`node --test`) | `test/node-test.json`      |
+| Playwright                          | `test/playwright.json`     |
 
 - Never use a `test/` preset alone: it has no strict settings, because it must not undo the `check/` preset listed before it.
 - A `test/` preset that sets `types` replaces the project's list. Re-add types such as `vite/client` in the tests `tsconfig.json`.
@@ -153,10 +153,10 @@ VS Code then asks whether to use the workspace version: choose **Allow**. The `n
 
 ## Troubleshooting
 
-| Message                                                           | Fix                                                                |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `Relative import paths need explicit file extensions`             | Add `.js` to the relative import.                                  |
-| `… with --isolatedDeclarations`                                   | Add the type to the exported value, or type-check with a `check/` preset. |
-| `This syntax is not allowed when 'erasableSyntaxOnly' is enabled` | Replace the `enum` or the parameter property.                      |
-| `Property '…' comes from an index signature, so it must be accessed with ['…']` | Use brackets: `obj['key']`. |
-| `${configDir}` is not resolved                                    | Upgrade TypeScript to 5.5 or later.                                |
+| Message                                                                         | Fix                                                                       |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `Relative import paths need explicit file extensions`                           | Add `.js` to the relative import.                                         |
+| `… with --isolatedDeclarations`                                                 | Add the type to the exported value, or type-check with a `check/` preset. |
+| `This syntax is not allowed when 'erasableSyntaxOnly' is enabled`               | Replace the `enum` or the parameter property.                             |
+| `Property '…' comes from an index signature, so it must be accessed with ['…']` | Use brackets: `obj['key']`.                                               |
+| `${configDir}` is not resolved                                                  | Upgrade TypeScript to 5.5 or later.                                       |
