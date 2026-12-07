@@ -1,6 +1,6 @@
 {
   "name": "@famiglio/sbx",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": false,
   "description": "Summon your whole toolchain with a single spell. Sets up the spellbook configurations in a project",
   "keywords": [
