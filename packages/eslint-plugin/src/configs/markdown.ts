@@ -20,11 +20,13 @@ export const markdown: Linter.Config[] = defineConfig([
   // whole project, wherever it sits in the array.
   globalIgnores([...ignores.all]),
 
-  // Parse Markdown as GitHub Flavored Markdown and apply the recommended rules.
+  // Parse Markdown as GitHub Flavored Markdown, with YAML front matter, and
+  // apply the recommended rules.
   {
     files: ['**/*.md'],
     plugins: { markdown: markdownPlugin },
     language: 'markdown/gfm',
+    languageOptions: { frontmatter: 'yaml' },
     extends: ['markdown/recommended'],
   },
 
