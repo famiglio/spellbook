@@ -46,8 +46,5 @@ packages/*/LICENSE
 packages/vscode-config/extensions.json
 packages/vscode-config/settings.json
 
-# Config schemas, copied from the root schemas folder by the vuoto and drpx prepack scripts
-packages/*/schemas/
-
 # EditorConfig file, copied from the root .editorconfig by the editorconfig prepack script
 packages/editorconfig/.editorconfig

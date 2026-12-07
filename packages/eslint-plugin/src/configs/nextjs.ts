@@ -8,7 +8,6 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import prettierRecommended from 'eslint-plugin-prettier/recommended';
 import globals from 'globals';
 import eslintReact from '@eslint-react/eslint-plugin';
-import vuoto from '@famiglio/eslint-plugin-vuoto';
 import { ignores } from '@famiglio/shared-spells';
 import nextPlugin from '@next/eslint-plugin-next';
 
@@ -30,7 +29,7 @@ export const nextjs: Linter.Config[] = defineConfig([
   // whole project, wherever it sits in the array.
   globalIgnores([...ignores.all]),
 
-  // One config per language. Each one also brings the ignores, vuoto and
+  // One config per language. Each one also brings the ignores and
   // Prettier so that it works on its own; ESLint merges the repeats.
   js,
   json,
@@ -75,10 +74,6 @@ export const nextjs: Linter.Config[] = defineConfig([
       ],
     },
   },
-
-  // Report invisible and irregular Unicode whitespace, such as zero-width
-  // spaces, non-breaking spaces and byte order marks.
-  vuoto.configs.recommended,
 
   // Keep this at the end: it reports Prettier differences as lint errors and
   // turns off every earlier rule that would fight with Prettier.

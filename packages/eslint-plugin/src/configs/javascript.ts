@@ -14,7 +14,6 @@ import unicorn from 'eslint-plugin-unicorn';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 import js from '@eslint/js';
-import vuoto from '@famiglio/eslint-plugin-vuoto';
 import { ignores, imports } from '@famiglio/shared-spells';
 
 import { defineImports } from '../lib/define-imports.js';
@@ -147,10 +146,6 @@ export const configJavascript: Linter.Config[] = defineConfig([
       'unicorn/prefer-module': 'off',
     },
   },
-
-  // Report invisible and irregular Unicode whitespace, such as zero-width
-  // spaces, non-breaking spaces and byte order marks.
-  vuoto.configs.recommended,
 
   // Keep this at the end: it reports Prettier differences as lint errors and
   // turns off every earlier rule that would fight with Prettier.

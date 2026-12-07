@@ -12,6 +12,8 @@ export default defineConfig([
     'packages/typescript-config/tests/fixtures/**',
     // Copies of .vscode/ made by the vscode-config prepack script.
     'packages/vscode-config/{settings,extensions}.json',
+    // Copies of the rede standards, replaced as they are when rede updates.
+    'docs/standards/**',
   ]),
 
   famiglio.configs.recommended,

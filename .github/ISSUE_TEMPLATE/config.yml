@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: 🔒 Report a Security Problem
-    url: https://github.com/famiglio/spellbook/blob/main/docs/SECURITY.md
+    url: https://github.com/famiglio/spellbook/blob/main/SECURITY.md
     about: Do not open a public issue. Follow the security policy instead.
   - name: 📖 Contributing Guide
-    url: https://github.com/famiglio/spellbook/blob/main/docs/CONTRIBUTING.md
+    url: https://github.com/famiglio/spellbook/blob/main/CONTRIBUTING.md
     about: Read how to propose a change before you open an issue.

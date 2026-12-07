@@ -10,4 +10,4 @@ pnpm changeset
 
 All the published packages share one version (`fixed` in [`config.json`](./config.json)), so a bump of one package bumps them all.
 
-See [Releases](../docs/contribute/releases.md) for how a release is made.
+See [Changesets](../docs/standards/version-with-changesets.md) for how a release is made.
