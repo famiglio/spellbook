@@ -4,21 +4,18 @@
 
 ## Packages
 
-| Package                                                           | Description                                                                              |
-| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [`@famiglio/eslint-plugin`](./packages/eslint-plugin)             | ESLint flat configs for JavaScript, TypeScript, JSON, Markdown, CSS, shell and Next.js.  |
-| [`@famiglio/prettier-config`](./packages/prettier-config)         | Prettier rules and plugins, with configs for Astro, Svelte, Tailwind CSS, SQL and nginx. |
-| [`@famiglio/editorconfig`](./packages/editorconfig)               | EditorConfig file with the indentation and line rules of the spellbook configs.          |
-| [`@famiglio/typescript-config`](./packages/typescript-config)     | `tsconfig` presets for building, type checking and testing Node.js, React and web apps.  |
-| [`@famiglio/cspell-config`](./packages/cspell-config)             | CSpell configuration for code and docs in five languages.                                |
-| [`@famiglio/commitlint-config`](./packages/commitlint-config)     | Commitlint rules for Conventional Commits with workspace package scopes.                 |
-| [`@famiglio/cz-config`](./packages/cz-config)                     | czg prompt for writing Conventional Commits with workspace package scopes.               |
-| [`@famiglio/vscode-config`](./packages/vscode-config)             | VS Code settings and extension recommendations for the spellbook configs.                |
-| [`@famiglio/sbx`](./packages/sbx)                                 | The `spellbookx` (`sbx`) CLI: `sbx init` sets up the configs in a project.               |
-| [`@famiglio/shared-spells`](./packages/shared-spells)             | Shared ignore patterns, import groups, commit types and workspace discovery.             |
-| [`@famiglio/vuoto`](./packages/vuoto)                             | The `vuoto` CLI and API: finds and fixes invisible and unusual Unicode whitespace.       |
-| [`@famiglio/drpx`](./packages/drpx)                               | The `drpx` CLI and API: versions, tags and publishes packages to npm and JSR.            |
-| [`@famiglio/eslint-plugin-vuoto`](./packages/eslint-plugin-vuoto) | ESLint rules that report and fix invisible and unusual Unicode whitespace.               |
+| Package                                                       | Description                                                                              |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [`@famiglio/eslint-plugin`](./packages/eslint-plugin)         | ESLint flat configs for JavaScript, TypeScript, JSON, Markdown, CSS, shell and Next.js.  |
+| [`@famiglio/prettier-config`](./packages/prettier-config)     | Prettier rules and plugins, with configs for Astro, Svelte, Tailwind CSS, SQL and nginx. |
+| [`@famiglio/editorconfig`](./packages/editorconfig)           | EditorConfig file with the indentation and line rules of the spellbook configs.          |
+| [`@famiglio/typescript-config`](./packages/typescript-config) | `tsconfig` presets for building, type checking and testing Node.js, React and web apps.  |
+| [`@famiglio/cspell-config`](./packages/cspell-config)         | CSpell configuration for code and docs in five languages.                                |
+| [`@famiglio/commitlint-config`](./packages/commitlint-config) | Commitlint rules for Conventional Commits with workspace package scopes.                 |
+| [`@famiglio/cz-config`](./packages/cz-config)                 | czg prompt for writing Conventional Commits with workspace package scopes.               |
+| [`@famiglio/vscode-config`](./packages/vscode-config)         | VS Code settings and extension recommendations for the spellbook configs.                |
+| [`@famiglio/sbx`](./packages/sbx)                             | The `spellbookx` (`sbx`) CLI: `sbx init` sets up the configs in a project.               |
+| [`@famiglio/shared-spells`](./packages/shared-spells)         | Shared ignore patterns, import groups, commit types and workspace discovery.             |
 
 Each package README explains how to install and use it.
 

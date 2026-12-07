@@ -16,16 +16,13 @@
       "@famiglio/commitlint-config",
       "@famiglio/cspell-config",
       "@famiglio/cz-config",
-      "@famiglio/drpx",
       "@famiglio/editorconfig",
       "@famiglio/eslint-plugin",
-      "@famiglio/eslint-plugin-vuoto",
       "@famiglio/prettier-config",
       "@famiglio/shared-spells",
       "@famiglio/sbx",
       "@famiglio/typescript-config",
-      "@famiglio/vscode-config",
-      "@famiglio/vuoto"
+      "@famiglio/vscode-config"
     ]
   ],
   "linked": [],

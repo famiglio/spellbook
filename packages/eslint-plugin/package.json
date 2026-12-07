@@ -73,7 +73,6 @@
     "@eslint/json": "catalog:",
     "@eslint/markdown": "catalog:",
     "@eslint/shell": "catalog:",
-    "@famiglio/eslint-plugin-vuoto": "workspace:*",
     "@famiglio/shared-spells": "workspace:*",
     "@next/eslint-plugin-next": "catalog:",
     "eslint-config-prettier": "catalog:",

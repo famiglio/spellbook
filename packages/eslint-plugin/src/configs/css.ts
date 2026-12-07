@@ -6,7 +6,6 @@ import type { Linter } from 'eslint';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import prettierRecommended from 'eslint-plugin-prettier/recommended';
 import cssPlugin from '@eslint/css';
-import vuoto from '@famiglio/eslint-plugin-vuoto';
 import { ignores } from '@famiglio/shared-spells';
 
 /**
@@ -27,10 +26,6 @@ export const css: Linter.Config[] = defineConfig([
     language: 'css/css',
     extends: ['css/recommended'],
   },
-
-  // Report invisible and irregular Unicode whitespace, such as zero-width
-  // spaces, non-breaking spaces and byte order marks.
-  vuoto.configs.recommended,
 
   // Keep this at the end: it reports Prettier differences as lint errors and
   // turns off every earlier rule that would fight with Prettier.

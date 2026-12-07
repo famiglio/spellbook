@@ -15,7 +15,6 @@ body:
         - '@famiglio/commitlint-config'
         - '@famiglio/cspell-config'
         - '@famiglio/cz-config'
-        - '@famiglio/drpx'
         - '@famiglio/editorconfig'
         - '@famiglio/eslint-plugin'
         - '@famiglio/prettier-config'

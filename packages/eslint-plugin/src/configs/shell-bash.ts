@@ -6,7 +6,6 @@ import type { ESLint, Linter } from 'eslint';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import prettierRecommended from 'eslint-plugin-prettier/recommended';
 import shell from '@eslint/shell';
-import vuoto from '@famiglio/eslint-plugin-vuoto';
 import { ignores } from '@famiglio/shared-spells';
 
 /**
@@ -28,10 +27,6 @@ export const shellBash: Linter.Config[] = defineConfig([
     language: 'shell/bash',
     extends: ['shell/recommended'],
   },
-
-  // Report invisible and irregular Unicode whitespace, such as zero-width
-  // spaces, non-breaking spaces and byte order marks.
-  vuoto.configs.recommended,
 
   // Keep this at the end: it reports Prettier differences as lint errors and
   // turns off every earlier rule that would fight with Prettier.
