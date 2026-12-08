@@ -6,6 +6,7 @@
  * Curated list of accepted technical keywords, package names, and domain terminology.
  */
 export const words: string[] = [
+  'amannn',
   'auctor',
   'bumpp',
   'bunfig',
@@ -21,6 +22,7 @@ export const words: string[] = [
   'distros',
   'dotenvx',
   'dropdx',
+  'drpx',
   'eneedauth',
   'eotp',
   'esmock',
@@ -31,6 +33,7 @@ export const words: string[] = [
   'ianvs',
   'insection',
   'ipynb',
+  'jscoverage',
   'lottiefiles',
   'mjsx',
   'mtsx',
@@ -41,8 +44,10 @@ export const words: string[] = [
   'pacman',
   'pitto',
   'pittorica',
+  'pkgs',
   'releaserc',
   'resx',
+  'rhysd',
   'shadcn',
   'smol',
   'spellbook',
@@ -54,6 +59,7 @@ export const words: string[] = [
   'valtio',
   'versionrc',
   'weba',
+  'wscript',
   'zwnbsp',
   'zwsp',
 ];

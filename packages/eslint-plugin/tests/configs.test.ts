@@ -174,3 +174,21 @@ describe('@famiglio/eslint-plugin (nextjs)', () => {
     ).toEqual([]);
   });
 });
+
+describe('@famiglio/eslint-plugin (markdown)', () => {
+  const { markdown } = plugin.configs;
+
+  it('accepts the five GitHub alerts', async () => {
+    const code = ['NOTE', 'TIP', 'IMPORTANT', 'WARNING', 'CAUTION']
+      .map((type) => `> [!${type}]\n> Some text.\n`)
+      .join('\n');
+
+    expect(await ruleIdsFor(markdown, code, 'README.md')).toEqual([]);
+  });
+
+  it('reports other missing label references', async () => {
+    expect(await ruleIdsFor(markdown, 'See [missing].\n', 'README.md')).toEqual(
+      ['markdown/no-missing-label-refs'],
+    );
+  });
+});
