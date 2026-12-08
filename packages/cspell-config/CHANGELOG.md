@@ -1,5 +1,21 @@
 # @famiglio/cspell-config
 
+## 4.0.0
+
+### Minor Changes
+
+- [#7](https://github.com/famiglio/spellbook/pull/7) [`74b2656`](https://github.com/famiglio/spellbook/commit/74b26560300720cb5df44963d9139b1a79ad45f0) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Accept the words that the famiglio starters bring: `amannn`, `drpx`, `jscoverage`, `pkgs`, `rhysd` and `wscript`. Projects can remove them from their own words file.
+
+### Patch Changes
+
+- [#6](https://github.com/famiglio/spellbook/pull/6) [`d1d5bd9`](https://github.com/famiglio/spellbook/commit/d1d5bd9f211e240b85a231ea6fd04e071c540079) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Update the dependencies:
+  
+  - `@famiglio/prettier-config` now needs Prettier 3.10.2 as its peer dependency.
+  - `@famiglio/cspell-config` now needs CSpell 10.7.0 or later as its peer dependency.
+  - `@famiglio/eslint-plugin` uses `eslint-plugin-jsdoc` 65.7.3, `@next/eslint-plugin-next` 16.5.0, `@eslint-react/eslint-plugin` 5.30.8, `@eslint/json` 2.1.2 and `globals` 17.15.0.
+- Updated dependencies []:
+  - @famiglio/shared-spells@4.0.0
+
 ## 3.0.0
 
 ### Patch Changes

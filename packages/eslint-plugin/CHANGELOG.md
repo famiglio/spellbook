@@ -1,5 +1,31 @@
 # @famiglio/eslint-plugin
 
+## 4.0.0
+
+### Major Changes
+
+- [#6](https://github.com/famiglio/spellbook/pull/6) [`d1d5bd9`](https://github.com/famiglio/spellbook/commit/d1d5bd9f211e240b85a231ea6fd04e071c540079) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Require a file overview in every JavaScript and TypeScript module. The `jsdoc/require-file-overview` rule reports a module that does not start with one JSDoc block with an `@file` tag.
+  
+  To upgrade, add a header at the top of each module:
+  
+  ```js
+  /**
+   * @file What this module does.
+   */
+  ```
+  
+  The Markdown configuration also accepts GitHub alerts, such as `> [!WARNING]`, instead of reporting them as missing label references.
+
+### Patch Changes
+
+- [#6](https://github.com/famiglio/spellbook/pull/6) [`d1d5bd9`](https://github.com/famiglio/spellbook/commit/d1d5bd9f211e240b85a231ea6fd04e071c540079) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Update the dependencies:
+  
+  - `@famiglio/prettier-config` now needs Prettier 3.10.2 as its peer dependency.
+  - `@famiglio/cspell-config` now needs CSpell 10.7.0 or later as its peer dependency.
+  - `@famiglio/eslint-plugin` uses `eslint-plugin-jsdoc` 65.7.3, `@next/eslint-plugin-next` 16.5.0, `@eslint-react/eslint-plugin` 5.30.8, `@eslint/json` 2.1.2 and `globals` 17.15.0.
+- Updated dependencies []:
+  - @famiglio/shared-spells@4.0.0
+
 ## 3.0.0
 
 ### Major Changes

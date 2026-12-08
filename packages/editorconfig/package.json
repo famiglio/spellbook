@@ -1,6 +1,6 @@
 {
   "name": "@famiglio/editorconfig",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": false,
   "description": "A shareable EditorConfig file with the indentation and line rules of the spellbook configs",
   "keywords": [

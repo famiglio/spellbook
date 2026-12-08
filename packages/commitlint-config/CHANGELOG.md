@@ -1,5 +1,12 @@
 # @famiglio/commitlint-config
 
+## 4.0.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @famiglio/shared-spells@4.0.0
+
 ## 3.0.0
 
 ### Patch Changes
