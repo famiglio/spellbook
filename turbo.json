@@ -7,18 +7,8 @@
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": ["dist/**"]
     },
-    "lint": {
-      "dependsOn": ["//#fmt:check"]
-    },
-    "lint:fix": {
-      "dependsOn": ["//#fmt"]
-    },
     "lint:types": {
       "dependsOn": ["^build"]
-    },
-    "preview:pack": {
-      "dependsOn": ["build"],
-      "cache": false
     },
     "test": {
       "dependsOn": ["^build"],
@@ -27,26 +17,6 @@
     "test:coverage": {
       "dependsOn": ["^build"],
       "outputs": ["coverage/**"]
-    },
-    "//#lint:workspace": {
-      "dependsOn": ["^build", "//#lint:spelling"],
-      "cache": true
-    },
-    "//#lint:workspace:fix": {
-      "dependsOn": ["^build", "//#lint:spelling"],
-      "cache": false
-    },
-    "//#lint:spelling": {
-      "dependsOn": ["^build"],
-      "cache": true
-    },
-    "//#fmt:check": {
-      "dependsOn": ["^build", "//#lint:workspace"],
-      "cache": true
-    },
-    "//#fmt": {
-      "dependsOn": ["^build", "//#lint:workspace:fix"],
-      "cache": false
     }
   }
 }

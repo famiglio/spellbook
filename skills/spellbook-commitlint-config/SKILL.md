@@ -1,112 +1,52 @@
 ---
 name: spellbook-commitlint-config
-description: Set up and use Commitlint with @famiglio/commitlint-config to enforce Conventional Commits with workspace package scopes. Covers the rules, the commit types, how scopes are discovered in a monorepo, the commit-msg hook, checking commits in CI, and writing commit messages that pass. Use when the user works on commitlint.config.*, a commit-msg hook, or commit messages in a project that uses the spellbook configs.
+description: Set up Commitlint with @famiglio/commitlint-config to enforce Conventional Commits with the workspace packages as scopes, run it from a commit-msg hook or CI, and write commit messages that pass. Use when the user creates or changes commitlint.config.*, sets up a commit-msg hook, asks which type or scope to use, or a commit is rejected in a project that uses the spellbook configs.
+license: MIT
+metadata:
+  author: famiglio
+  package: '@famiglio/commitlint-config'
 ---
 
 # spellbook Commitlint
 
-This skill sets up commit message checks with **`@famiglio/commitlint-config`**, which enforces [Conventional Commits](https://www.conventionalcommits.org/) and accepts the names of the workspace packages as scopes.
+`@famiglio/commitlint-config` checks that commit messages follow [Conventional Commits](https://www.conventionalcommits.org/). In a monorepo, it accepts the names of the workspace packages as scopes.
 
-To set up the whole suite, use the `spellbook-setup` skill (`sbx init commitlint lefthook`). To write commits interactively, use the `spellbook-cz-config` skill: it uses the same types and scopes.
+## Steps
 
-## 1. Install
+1. **Install** the package and Commitlint as dev dependencies:
 
-```sh
-pnpm add -D @famiglio/commitlint-config @commitlint/cli @commitlint/config-conventional
-```
+   ```sh
+   pnpm add -D @famiglio/commitlint-config @commitlint/cli @commitlint/config-conventional
+   ```
 
-Peer dependency: `@commitlint/cli` 21.
+   The peer dependency is `@commitlint/cli` 21.
 
-## 2. Configuration
+2. **Write the configuration.** Copy [assets/commitlint.config.mjs](assets/commitlint.config.mjs) to the project root. To change a rule or use another file format, read [references/config-files.md](references/config-files.md).
+3. **Run it on each commit.** Add the `commit-msg` hook of [assets/lefthook.yml](assets/lefthook.yml) to the Lefthook configuration. For other hooks and for CI, read [references/hooks-and-ci.md](references/hooks-and-ci.md).
+4. **Check** a message:
 
-Create `commitlint.config.mjs` in the project root:
+   ```sh
+   echo 'feat: add a dark theme' | pnpm exec commitlint --verbose
+   ```
 
-```js
-export { default } from '@famiglio/commitlint-config';
-```
+## Write a Commit Message
 
-To change a rule, spread the configuration:
-
-```js
-import config from '@famiglio/commitlint-config';
-
-export default {
-  ...config,
-  rules: {
-    ...config.rules,
-    'body-max-line-length': [2, 'always', 120],
-  },
-};
-```
-
-The rules and the prompt can also be imported on their own: `@famiglio/commitlint-config/rules` (`rules`) and `@famiglio/commitlint-config/prompt` (`prompt`).
-
-## 3. Rules
-
-The configuration extends `@commitlint/config-conventional` and sets:
-
-| Rule                     | Value                                                                                        |
-| ------------------------ | -------------------------------------------------------------------------------------------- |
-| `type-enum`              | `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`, `build`, `revert` |
-| `scope-enum`             | `release` and the names of the workspace packages                                            |
-| `subject-empty`          | Never                                                                                        |
-| `subject-full-stop`      | Never ends with `.`                                                                          |
-| `header-max-length`      | 72                                                                                           |
-| `body-max-line-length`   | 100                                                                                          |
-| `footer-max-line-length` | 100                                                                                          |
-
-### Scopes
-
-- The scope is optional.
-- The allowed scopes are read from the workspace when the configuration loads: the package manager (pnpm, Yarn, npm or Bun) is detected from the `packageManager` field of `package.json` or from the lock files, and asked for the workspace packages. The root package is left out.
-- Without a workspace, only `release` is allowed.
-- Separate several scopes with `,`: `fix(@acme/ui,@acme/api): ...`. Only `,` is a separator, so scoped names such as `@acme/ui` stay whole.
-
-## 4. Writing Commit Messages
-
-When you write a commit message in a project that uses this configuration:
-
-1. Pick the type that matches the change (`feat` for a feature, `fix` for a bug fix, `docs`, `refactor`, `test`, `chore`, `ci`, `build`, ...).
-2. In a monorepo, use the name of the changed package as the scope, exactly as in its `package.json`, for example `fix(@acme/ui): ...`. Use `release` for version bumps. Leave the scope out for changes to the workspace root.
-3. Write the subject in the imperative, without a full stop, and keep the header at 72 characters or less.
+1. Choose the type of the change: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`, `build` or `revert`.
+2. In a monorepo, use the name of the changed package as the scope, exactly as in its `package.json`: `fix(@acme/ui): ...`. Use `release` for version bumps, and no scope for the workspace root.
+3. Write the subject in the imperative and in lowercase, with no full stop. Keep the header at 72 characters or less.
 4. Wrap the body and the footer at 100 characters.
 
 ```text
 feat(@acme/ui): add a dark theme to the button
 ```
 
-Check the message before you commit: `echo '<message>' | pnpm exec commitlint --verbose`.
+The rules and the examples are in [references/rules.md](references/rules.md). When a commit is rejected, read [references/troubleshooting.md](references/troubleshooting.md).
 
-## 5. Git Hook and CI
+## References
 
-Run Commitlint from a `commit-msg` hook. With Lefthook:
-
-```yaml
-commit-msg:
-  jobs:
-    - name: 'commitlint'
-      run: 'pnpm exec commitlint --edit {1} --verbose'
-      fail_text: 'Use Conventional Commits, for example "feat: add a page".'
-```
-
-`sbx init lefthook` writes this job when Commitlint is set up.
-
-To check commits in CI or by hand:
-
-- The last commit: `pnpm exec commitlint --from HEAD~1 --to HEAD --verbose`
-- A pull request: `pnpm exec commitlint --from origin/main --to HEAD --verbose`
-
-## 6. VS Code
-
-Recommend `joshbolduc.commitlint` in `.vscode/extensions.json`. It needs no settings: it reads `commitlint.config.*` and checks the commit message in the Source Control view before you commit.
-
-## Troubleshooting
-
-| Message                               | Fix                                                                                                        |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `scope must be one of [...]`          | Use a package name from the list, `release`, or no scope.                                                  |
-| A new package is not an allowed scope | Add it to the workspace (`pnpm-workspace.yaml` or `workspaces`), give it a `name`, and run `pnpm install`. |
-| `header must not be longer than 72 …` | Shorten the subject, or move the details to the body.                                                      |
-| `type must be one of [...]`           | Use one of the types in section 3.                                                                         |
-
-<!-- cspell:ignore joshbolduc -->
+| File                                                | Read it to                                                               |
+| --------------------------------------------------- | ------------------------------------------------------------------------ |
+| [config-files.md](references/config-files.md)       | Write the configuration as `.mjs`, with `extends`, or in `package.json`. |
+| [rules.md](references/rules.md)                     | Look up the rules, the types and how the scopes are found.               |
+| [hooks-and-ci.md](references/hooks-and-ci.md)       | Check messages in a Git hook, in CI, and in VS Code.                     |
+| [troubleshooting.md](references/troubleshooting.md) | Fix a rejected commit message.                                           |

@@ -1,37 +1,22 @@
-## 🧙 Summary of Changes
+## Why
 
-<!-- Provide a brief description of what this PR introduces or fixes. -->
+<!-- What problem does this solve? -->
 
-### 🎯 Motivation & Context
+## What changed
 
-<!-- Why is this change required? What problem does it solve? -->
-
-### 🔗 Related Issues
-
-<!-- Link the issue(s) resolved by this PR. Examples: Closes #123, Fixes #456 -->
+<!-- Summarize the change. -->
 
 Closes #
 
----
+## Type of change
 
-## 🛠️ Type of Change
+- [ ] Feature
+- [ ] Fix
+- [ ] Breaking change
+- [ ] Documentation
+- [ ] Repository tooling or CI
 
-<!-- Please check the options that apply. -->
-
-- [ ] 🐛 **Bug fix** (non-breaking change which fixes an issue)
-- [ ] ✨ **New feature** (non-breaking change which adds functionality)
-- [ ] 💥 **Breaking change** (fix or feature that would cause existing functionality to not work as expected)
-- [ ] 📝 **Documentation** (updates to docs, READMEs, or guides)
-- [ ] ♻️ **Refactor** (code improvements without functional changes)
-- [ ] ⚡ **Performance** (optimizations improving execution speed or resource usage)
-- [ ] 🧪 **Tests** (adding missing tests or fixing existing tests)
-- [ ] 🔧 **Chore / Tooling** (dependencies, CI/CD, build config)
-
----
-
-## 📦 Affected Package(s)
-
-<!-- Check all packages affected by this change. -->
+## Affected packages
 
 - [ ] `@famiglio/commitlint-config`
 - [ ] `@famiglio/cspell-config`
@@ -40,21 +25,21 @@ Closes #
 - [ ] `@famiglio/eslint-plugin`
 - [ ] `@famiglio/prettier-config`
 - [ ] `@famiglio/shared-spells`
-- [ ] `@famiglio/sbx`
 - [ ] `@famiglio/typescript-config`
 - [ ] `@famiglio/vscode-config`
-- [ ] Workspace / Monorepo root
+- [ ] Workspace root
 
----
+## Checks
 
-## ✅ Checklist
+<!-- List the checks you ran and their results. Name the checks you did not run. Never write that a check passed if it did not run. -->
 
-Before submitting this PR, please verify the following:
+## Checklist
 
-- [ ] My code follows the [standards](https://github.com/famiglio/spellbook/blob/main/docs/standards/README.md), and new and changed exports have JSDoc comments.
-- [ ] `pnpm build`, `pnpm lint` and `pnpm test` pass (new words go in `.config/cspell/project-words.txt`, or in `packages/cspell-config/src/words.ts` when every project needs them).
-- [ ] I have added or updated tests in the `tests/` directory of each affected package.
-- [ ] I have added a [changeset](https://github.com/famiglio/spellbook/blob/main/docs/standards/version-with-changesets.md) (`pnpm changeset`) if users of a package will notice the change.
-- [ ] I have updated the package README and the docs where the behaviour or options of a package changed.
-- [ ] New dependencies use a version from the pnpm catalog (`catalog:`) when other packages share them.
-- [ ] My commits follow the [commit style](https://github.com/famiglio/spellbook/blob/main/docs/standards/writing-commit-messages.md) (`pnpm commit`).
+- [ ] I followed [CONTRIBUTING.md](https://github.com/famiglio/spellbook/blob/main/CONTRIBUTING.md).
+- [ ] I reviewed my own diff.
+- [ ] The title follows Conventional Commits.
+- [ ] `pnpm lint+fmt:check` and `pnpm test` pass.
+- [ ] New features and bug fixes have tests.
+- [ ] Changes that users will notice have a changeset (`pnpm changeset`).
+- [ ] The package README describes any change to the behavior or options of a package.
+- [ ] The pull request has one focused plan, about 400 changed lines or fewer.

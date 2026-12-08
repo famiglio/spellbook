@@ -1,97 +1,48 @@
 ---
 name: spellbook-cspell-config
-description: Configure CSpell with @famiglio/cspell-config and fix spelling problems. Covers the languages and dictionaries, adding project words, ignoring paths, checking files, and the VS Code Code Spell Checker settings. Use when the user works on .config/cspell.yaml, cspell.config.* or spelling errors in a project that uses the spellbook configs.
+description: Set up CSpell with @famiglio/cspell-config and fix spelling problems - the English, Spanish, Italian, French and German configurations, the dictionaries, the project words file, ignored paths, cspell:ignore comments, and the VS Code Code Spell Checker. Use when the user creates or changes .config/cspell.yaml or cspell.config.*, adds a word, or fixes an "Unknown word" error in a project that uses the spellbook configs.
+license: MIT
+metadata:
+  author: famiglio
+  package: '@famiglio/cspell-config'
 ---
 
 # spellbook CSpell
 
-This skill configures spell checking with **`@famiglio/cspell-config`**, which checks code and documentation in English, Spanish, Italian, French and German.
+`@famiglio/cspell-config` checks the spelling of code and documentation. Its configurations check English, and optionally Spanish, Italian, French and German, with dictionaries for the common programming languages and tools.
 
-To set up the whole suite, use the `spellbook-setup` skill (`sbx init cspell`).
+## Steps
 
-## 1. Install
+1. **Install** the package and CSpell as dev dependencies:
 
-```sh
-pnpm add -D @famiglio/cspell-config cspell
-```
+   ```sh
+   pnpm add -D @famiglio/cspell-config cspell
+   ```
 
-Peer dependency: `cspell` 10.
+   The peer dependency is `cspell` 10.
 
-## 2. Configuration
+2. **Write the configuration.** Copy [assets/cspell.yaml](assets/cspell.yaml) to `.config/cspell.yaml`, and the empty [assets/cspell/project-words.txt](assets/cspell/project-words.txt) to `.config/cspell/project-words.txt`. CSpell finds `.config/cspell.yaml` on its own.
+3. **Choose the languages.** The template checks English. For another language, change the import: see [references/configurations.md](references/configurations.md). For a JavaScript configuration file instead of YAML, read [references/config-files.md](references/config-files.md).
+4. **Check** the project:
 
-Create `.config/cspell.yaml` and an empty `.config/cspell/project-words.txt` (`sbx init cspell` creates both):
+   ```sh
+   pnpm exec cspell --no-progress .
+   ```
 
-```yaml
-# .config/cspell.yaml
-$schema: https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json
-version: '0.2'
+   The summary line says how many files were checked. Fix each unknown word as [references/fix-words.md](references/fix-words.md) explains.
 
-import:
-  - '@famiglio/cspell-config'
+## Rules
 
-dictionaryDefinitions:
-  - name: project-words
-    path: './cspell/project-words.txt'
-    addWords: true
+- **Fix real misspellings.** Never add a misspelled word to a dictionary.
+- **Add project vocabulary** to `.config/cspell/project-words.txt`, one word per line: product names and identifiers used in several files.
+- **Ignore a one-off word in its file** with a `cspell:ignore` comment, not in the dictionary.
+- **Never change the spelling in test fixtures or snapshots**, and never add a word only to make the check pass.
 
-dictionaries:
-  - project-words
+## References
 
-ignorePaths:
-  - './cspell/**'
-```
-
-Add project words to `.config/cspell/project-words.txt`, one per line. To ignore more paths, add them to `ignorePaths`.
-
-To check another language, import a bilingual configuration instead: `@famiglio/cspell-config/configs/recommended-it`, `-es`, `-fr` or `-de` (English and that language), or `configs/polyglot` (all five). The default export, `recommended`, checks English only.
-
-## 3. What Is Included
-
-- **Languages:** English, plus the languages of the imported configuration, with compound words allowed. The Spanish, Italian, French and German dictionaries are dependencies of the package. Case is ignored in every language.
-- **Dictionaries:**
-  - Languages: `en-gb` and `en_US`, plus `es-es`, `it-it`, `fr-fr` or `de-de` for the languages of the configuration.
-  - General: `companies`, `softwareTerms`, `misc`.
-  - Programming: `typescript`, `node`, `php`, `go`, `python`, `powershell`, `html`, `css`, `csharp`, `latex`, `bash`, `rust`.
-  - Other: `fonts`, `fileTypes`, `npm`.
-- **Custom words:** a curated list of tool names and technical terms that the dictionaries miss.
-- **Dotfiles:** files and folders that start with `.` are checked too.
-- **Ignores:** build outputs, caches, lock files and tool folders from `@famiglio/shared-spells`, and the files that Git ignores (`useGitignore`).
-
-## 4. Fix Spelling Problems
-
-- Check files: `pnpm exec cspell --no-progress <files>`. The summary line says how many files were checked.
-- Check the whole project: `pnpm exec cspell --no-progress .`
-- Check a word before you write it: `echo '<text>' | pnpm exec cspell --no-progress --show-suggestions stdin://<target-file>`
-- Find where a word comes from: `pnpm exec cspell trace --only-found <word>`
-
-For each unknown word:
-
-1. **A real misspelling:** fix it.
-2. **Project vocabulary** (a product name, an identifier used in many files): add it to the project words (section 2).
-3. **A one-off word in one file:** add a comment in that file, for example `<!-- cspell:ignore myword -->` in Markdown or `// cspell:ignore myword` in code.
-
-Do not add words to the dictionary only to make the check pass, and do not change the spelling in test fixtures or snapshots.
-
-## 5. VS Code
-
-Recommend `streetsidesoftware.code-spell-checker` in `.vscode/extensions.json`, and add to `.vscode/settings.json`:
-
-<!-- prettier-ignore -->
-```jsonc
-{
-  // CSpell
-  "cSpell.enabled": true,
-  "cSpell.import": ["${workspaceFolder}/.config/cspell.yaml"]
-}
-```
-
-`cSpell.import` loads the same `.config/cspell.yaml` that the `cspell` command uses, so the editor and the command line report the same words. Change the path if the configuration has another name.
-
-## Troubleshooting
-
-| Problem                                        | Fix                                                                        |
-| ---------------------------------------------- | -------------------------------------------------------------------------- |
-| A file is not checked                          | It matches an ignore pattern of the configuration, or `.gitignore`.        |
-| `No files found` in a Git hook                 | Pass `--no-must-find-files`, so ignored staged files do not fail the hook. |
-| VS Code reports words that the command accepts | Set `cSpell.import` to the project configuration.                          |
-| Project words were lost after an override      | Spread `recommended.words` into `words` instead of replacing it.           |
+| File                                                | Read it to                                                                  |
+| --------------------------------------------------- | --------------------------------------------------------------------------- |
+| [config-files.md](references/config-files.md)       | Write the configuration as YAML, JSON or JavaScript, and add ignored paths. |
+| [configurations.md](references/configurations.md)   | Choose the languages, and see the dictionaries of each configuration.       |
+| [fix-words.md](references/fix-words.md)             | Decide how to fix an unknown word, and use the CSpell commands.             |
+| [troubleshooting.md](references/troubleshooting.md) | Fix files that are not checked, Git hook errors and editor differences.     |

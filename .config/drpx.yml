@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://github.com/famiglio/drpx/raw/refs/tags/v2.0.1/schemas/drpx.schema.yml
+
+conventionalCommits: true
+engine: changeset
+skipBuild: false
+skipGit: false
+skipPublish: false
+allowDirty: false

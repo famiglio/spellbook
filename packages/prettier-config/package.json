@@ -94,8 +94,6 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "lint:types": "tsc -p tsconfig.json && tsc -p tests",
-    "prepack": "node -e \"require('node:fs').copyFileSync('../../LICENSE', 'LICENSE')\"",
-    "preview:pack": "pnpm pack --dry-run",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest"

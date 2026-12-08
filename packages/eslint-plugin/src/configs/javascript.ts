@@ -134,6 +134,19 @@ export const configJavascript: Linter.Config[] = defineConfig([
         },
       ],
       'jsdoc/require-description': 'warn',
+      // Every module starts with a JSDoc block that has one @file tag.
+      'jsdoc/require-file-overview': [
+        'error',
+        {
+          tags: {
+            file: {
+              initialCommentsOnly: true,
+              mustExist: true,
+              preventDuplicates: true,
+            },
+          },
+        },
+      ],
     },
   },
 

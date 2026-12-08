@@ -1,71 +1,48 @@
 ---
 name: spellbook-vscode-config
-description: Add and update the VS Code settings and extension recommendations of @famiglio/vscode-config for the spellbook configs (ESLint, Prettier, CSpell, Commitlint, TypeScript, Turborepo, Next.js, Rust, Python). Covers copying and merging .vscode/settings.json and .vscode/extensions.json, what the settings do, and adapting them to a project. Use when the user works on .vscode/ files in a project that uses the spellbook configs.
+description: Add and update the VS Code settings and extension recommendations of @famiglio/vscode-config, which make VS Code lint, format and spell-check files as the spellbook tools do - ESLint, Prettier, CSpell, Commitlint, TypeScript, and optionally Python, Rust, TOML, shell and Turborepo. Use when the user creates or changes .vscode/settings.json or .vscode/extensions.json, or VS Code formats or reports problems differently from the command line in a project that uses the spellbook configs.
+license: MIT
+metadata:
+  author: famiglio
+  package: '@famiglio/vscode-config'
 ---
 
 # spellbook VS Code
 
-This skill adds the `.vscode/settings.json` and `.vscode/extensions.json` of **`@famiglio/vscode-config`**. They make VS Code lint, format and spell-check files as the spellbook command-line tools do.
+`@famiglio/vscode-config` holds a `settings.json` and an `extensions.json` for the `.vscode/` folder. VS Code cannot extend settings from a package, so the files are copied into the project, and they belong to it.
 
-## 1. Add the Files
+## Steps
 
-The best way is `sbx init vscode` (see the `spellbook-setup` skill). It installs the package and copies the files, or merges them into existing ones: missing settings and recommendations are added, and the user's values, comments and formatting are kept.
+1. **Install** the package as a dev dependency:
 
-By hand, on macOS and Linux:
+   ```sh
+   pnpm add -D @famiglio/vscode-config
+   ```
 
-```sh
-pnpm add -D @famiglio/vscode-config
-mkdir -p .vscode
-cp node_modules/@famiglio/vscode-config/settings.json .vscode/settings.json
-cp node_modules/@famiglio/vscode-config/extensions.json .vscode/extensions.json
-```
+2. **Add the files.** Run [scripts/add-vscode-config.mjs](scripts/add-vscode-config.mjs) from the project root:
 
-On Windows (PowerShell):
+   ```sh
+   node path/to/spellbook-vscode-config/scripts/add-vscode-config.mjs
+   ```
 
-```powershell
-New-Item -ItemType Directory -Force .vscode
-Copy-Item node_modules/@famiglio/vscode-config/settings.json .vscode/settings.json
-Copy-Item node_modules/@famiglio/vscode-config/extensions.json .vscode/extensions.json
-```
+   - It copies each file that `.vscode/` does not have.
+   - It keeps an existing file and lists the settings and recommendations that it lacks. Add the ones the project needs by hand, so its comments stay.
+   - With `--force`, it replaces the existing files. Ask the user first.
 
-Copying replaces the user's files: check that `.vscode/` is empty first, or use `sbx init vscode`. VS Code cannot extend settings from a package, so the copied files belong to the project. Run `sbx init vscode` again to get the changes of a new version.
+3. **Uncomment the extensions** the project needs at the top of `.vscode/extensions.json`: Python, Rust, TOML, shell scripts or Turborepo. See [references/extensions.md](references/extensions.md).
+4. **Adapt the settings** to the project: see [references/settings.md](references/settings.md).
+5. **Reload VS Code.** It offers to install the recommended extensions, and asks whether to use the workspace TypeScript version: choose **Allow**.
 
-Then reopen the project. VS Code offers to install the recommended extensions, and asks whether to use the workspace TypeScript version: choose **Allow**.
+## Rules
 
-## 2. Extensions
+- Never overwrite the `.vscode/` files of the user without asking.
+- Keep the settings of languages the project does not use: they do nothing without their files.
+- Remove a recommendation only when the user asks.
 
-| Extension                               | Used for                                              |
-| --------------------------------------- | ----------------------------------------------------- |
-| `charliermarsh.ruff`                    | Python linting and formatting with Ruff.              |
-| `dbaeumer.vscode-eslint`                | ESLint problems and fixes.                            |
-| `editorconfig.editorconfig`             | `.editorconfig` settings.                             |
-| `esbenp.prettier-vscode`                | Formatting with Prettier.                             |
-| `github.vscode-github-actions`          | GitHub Actions workflows.                             |
-| `joshbolduc.commitlint`                 | Commit message checks in Source Control.              |
-| `ms-python.python`                      | Python language support (with Pylance).               |
-| `redhat.vscode-yaml`                    | YAML files.                                           |
-| `rust-lang.rust-analyzer`               | Rust language support, formatting and Clippy.         |
-| `streetsidesoftware.code-spell-checker` | Spell checking with CSpell.                           |
-| `tamasfe.even-better-toml`              | TOML files such as `Cargo.toml` and `pyproject.toml`. |
-| `vercel.turbo`                          | Turborepo tasks and `turbo.json` completion.          |
+## References
 
-## 3. Settings
-
-- **Editor:** 2-space indentation, LF, UTF-8, a final newline and no trailing whitespace, as in `.editorconfig`, with rulers at 80, 88 and 100 characters.
-- **Prettier:** the default formatter for every language, format on save, only when the project has a Prettier configuration.
-- **ESLint:** fixes on save, ESLint for JavaScript, TypeScript, JSON, JSONC, Markdown, CSS and shell files, and the right `eslint.config.*` for each package of a monorepo. TypeScript does not organize imports on save, so it does not undo the ESLint import order.
-- **TypeScript:** the version in `node_modules/typescript`. Auto-imports use the `.js` extension, single quotes and `import type`.
-- **CSpell:** the project `.config/cspell.yaml`.
-- **Git:** the commit message box warns past 72 characters in the subject and 100 in a line, the Commitlint limits.
-- **Markdown:** word wrap, and trailing spaces are kept.
-- **Rust, Python and TOML:** rustfmt with Clippy, Ruff with Pylance in `standard` mode, and Prettier for TOML.
-- **Next.js:** editor tabs of App Router files show their route, for example `blog/[slug] (page)`.
-- **Explorer, search and file watching:** related files are nested, and `node_modules`, `.turbo`, `dist`, `.next`, `.vercel`, `target`, virtual environments, caches and lock files are left out.
-
-## 4. Adapt to the Project
-
-- If the CSpell configuration is not `.config/cspell.yaml`, change `cSpell.import`.
-- If the project does not use pnpm, change `npm.packageManager`.
-- Leave settings for languages the project does not use: they do nothing without the files. Remove recommendations only if the user asks.
-
-<!-- cspell:ignore charliermarsh dbaeumer esbenp joshbolduc tamasfe -->
+| File                                      | Read it to                                                              |
+| ----------------------------------------- | ----------------------------------------------------------------------- |
+| [settings.md](references/settings.md)     | Learn what each group of settings does, and adapt them to the project.  |
+| [extensions.md](references/extensions.md) | Choose the extensions, including the commented ones.                    |
+| [by-hand.md](references/by-hand.md)       | Copy the files without Node.js, and fix editor and command differences. |

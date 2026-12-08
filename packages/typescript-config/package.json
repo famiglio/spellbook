@@ -40,8 +40,6 @@
     "presets/**/*.json"
   ],
   "scripts": {
-    "prepack": "node -e \"require('node:fs').copyFileSync('../../LICENSE', 'LICENSE')\"",
-    "preview:pack": "pnpm pack --dry-run",
     "test": "vitest run",
     "test:watch": "vitest"
   },

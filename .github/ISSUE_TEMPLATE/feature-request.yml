@@ -19,7 +19,6 @@ body:
         - '@famiglio/eslint-plugin'
         - '@famiglio/prettier-config'
         - '@famiglio/shared-spells'
-        - '@famiglio/sbx'
         - '@famiglio/typescript-config'
         - '@famiglio/vscode-config'
         - Workspace / Monorepo root

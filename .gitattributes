@@ -9,3 +9,7 @@
 *.woff binary
 *.woff2 binary
 *.pdf binary
+
+# Lock files: generated, so hide their diffs and keep them out of language stats.
+pnpm-lock.yaml -diff linguist-generated=true
+uv.lock -diff linguist-generated=true

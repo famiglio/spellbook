@@ -11,10 +11,12 @@ assert_lefthook_installed: true
 pre-commit:
   piped: true
   jobs:
-    - name: 'lint'
+    - name: 'build'
+      run: 'pnpm run build'
+    - name: 'lint:fix'
       run: 'pnpm exec eslint --no-warn-ignored --fix {staged_files}'
       stage_fixed: true
-    - name: 'fmt'
+    - name: 'fmt:fix'
       run: 'pnpm exec prettier --ignore-unknown --write {staged_files}'
       stage_fixed: true
     - name: 'lint:spelling'
