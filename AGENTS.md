@@ -9,33 +9,126 @@ Read `docs/README.md` inside that installed package first, then read the relevan
 This block is written and re-added by `turbo` before repository-scoped commands when an AI agent is detected. In the Turborepo source repository, its template is defined in `crates/turborepo-cli/src/cli/agent_guidance.rs`. Removing the managed block while updates are enabled means a later qualifying invocation will add it again. Set `"agentGuidance": true` in the root `turbo.json` or `turbo.jsonc` to opt in; this does not remove an existing block. Keep the block committed with your work to avoid an uncommitted change on the next agent invocation.
 <!-- END:turborepo-agent-rules -->
 
-## Rules
+## Commands
 
-Read the whole rule before you apply it. The rules come from [rede](https://github.com/famiglio/rede) 0.3.0.
+```bash
+pnpm install     # install the dependencies and the Git hooks
+pnpm build       # build every package; needed once after cloning
+pnpm lint+fmt:check  # check the code, the types, the spelling and the formatting
+pnpm lint+fmt:fix    # fix the lint problems and format every file
+pnpm test        # run the tests
+pnpm changeset   # record a change that users of a package will notice
+```
 
-- [`rules/accessibility.md`](rules/accessibility.md): Build interfaces that meet WCAG 2.2 AA - native elements, keyboard access, visible focus, accessible names, contrast, reduced motion, and target sizes.
-- [`rules/api-errors.md`](rules/api-errors.md): Return every HTTP API error as RFC 9457 Problem Details with an accurate status code, and never expose internal details.
-- [`rules/architecture-decisions.md`](rules/architecture-decisions.md): Record hard-to-reverse architecture decisions as numbered MADR files in docs/adr/, and never rewrite an accepted one.
-- [`rules/atomic-commits.md`](rules/atomic-commits.md): Keep Git commits atomic, stage explicit paths, exclude secrets, protect shared history, and preserve hooks.
-- [`rules/commit-messages.md`](rules/commit-messages.md): Write commit messages in the Conventional Commits format, following the repository's Commitlint and czg configuration.
-- [`rules/file-names.md`](rules/file-names.md): Name new files and folders in lowercase kebab-case with lowercase extensions, keep the standard uppercase names, and rename case-only changes in two steps.
-- [`rules/github-actions-security.md`](rules/github-actions-security.md): Harden GitHub Actions workflows - least-privilege permissions, actions pinned to commit SHAs, no persisted credentials, no untrusted input in scripts, and no pull request code under pull_request_target.
-- [`rules/input-validation.md`](rules/input-validation.md): Validate untrusted data where it enters the system with strict schemas, limit its size, and block path traversal, injection, and forged webhooks.
-- [`rules/issue-workflow.md`](rules/issue-workflow.md): Plan each request as atomic GitHub issues, and close all of them before planning the next request, so any agent or person can resume interrupted work.
-- [`rules/jsdoc.md`](rules/jsdoc.md): Document TypeScript modules and public exports with short JSDoc that does not repeat the types.
-- [`rules/jsr.md`](rules/jsr.md): Keep TypeScript packages publishable on JSR - explicit types on public exports, no global augmentation, pure ESM, and portable file names.
-- [`rules/logging.md`](rules/logging.md): Write service logs as one-line JSON with a time, a level, a static message, the service, and a trace ID, and redact secrets and personal data.
-- [`rules/pull-requests.md`](rules/pull-requests.md): Keep pull requests focused and self-reviewed, report checks truthfully, and review with Conventional Comments that say what blocks the merge.
-- [`rules/quality-checks.md`](rules/quality-checks.md): Run the project's fixers after editing, and pass its read-only checks before committing or marking a pull request ready.
-- [`rules/repository-baseline.md`](rules/repository-baseline.md): Keep the repository easy to clone, set up, and understand - baseline files, pinned runtimes, a tidy root, and no committed build output.
-- [`rules/runtime-configuration.md`](rules/runtime-configuration.md): Keep settings that change between environments outside the code, read and validate them in one module at startup, and never give secrets a default.
-- [`rules/script-names.md`](rules/script-names.md): Name package.json scripts action:target:modifier, ending in check or fix, keep them sorted, and name files under scripts/ in kebab-case.
-- [`rules/secrets.md`](rules/secrets.md): Keep secrets out of Git, logs, and browser bundles, keep .env.example up to date, and rotate any secret that leaked.
-- [`rules/supply-chain.md`](rules/supply-chain.md): Protect dependencies and releases - committed lock files, frozen installs, approved build scripts, a release delay, audits, few dependencies, and provenance.
-- [`rules/typescript-errors.md`](rules/typescript-errors.md): Handle TypeScript errors explicitly - throw Error objects, narrow unknown catch values, keep the cause, and never swallow errors.
-- [`rules/typescript-modules.md`](rules/typescript-modules.md): Write TypeScript as ES modules that match the project's compiler options - .js extensions in relative imports, node: built-ins, import type, and explicit types on exports.
-- [`rules/versioning.md`](rules/versioning.md): Choose SemVer release levels, tag releases safely, and write changelogs for the people who use the package.
-- [`rules/workflow-names.md`](rules/workflow-names.md): Name each GitHub Actions workflow file after what it does, in kebab-case, starting with a verb.
+## Workflow
+
+Plan every request as GitHub issues and deliver them issue by issue, on one branch and one pull request. A session can stop at any moment, so save the state on GitHub after every issue, not at the end.
+
+| Where        | What it holds                                              |
+| ------------ | ---------------------------------------------------------- |
+| Issues       | The plan: one issue for each change, with its verification |
+| Branch       | The commits, pushed after each issue                       |
+| Pull request | The whole plan: `Closes #N` for each issue, and the checks |
+
+An issue is closed when its change is committed and pushed. A person merges the pull request later.
+
+### 1. Read the State
+
+At the start of every session, before you ask questions or edit files, run:
+
+```bash
+git status --short
+git branch --show-current
+gh pr list --state open --json number,title,headRefName,isDraft,body
+gh issue list --state open --json number,title,labels
+```
+
+Ignore issues labeled `blocked`, and issues that a tool manages, such as the Renovate dependency dashboard. Then choose the step:
+
+- **Open issues exist:** a plan is in progress. Do not plan a new request, even if the user asks for one: tell the user that it waits until the open issues are closed. Resume the plan:
+
+  ```bash
+  gh issue view N --comments
+  git switch <branch> && git pull
+  git log --oneline origin/main..HEAD
+  ```
+
+  Find the branch in the draft pull request that lists the issue, and continue with the lowest-numbered open issue at step 3. Keep uncommitted changes that belong to that issue: they come from an interrupted session. Ask the user about any others. Only the user can drop an issue, by closing it or labeling it `blocked`.
+
+- **No open issues, and a new request:** go to step 2.
+- **Every issue of the plan is closed:** go to step 4.
+
+### 2. Plan the Request
+
+Plan the whole request before you edit any file.
+
+1. Split the request into atomic changes: each one can be reviewed and verified on its own. Group changes only when they cannot work apart. Ask the user first if a requirement is unclear.
+2. Create one issue for each change, in the order you will do them:
+   - **Title:** an imperative summary, such as `Add the theme colors`.
+   - **Body:** what to change, why, and how to verify it.
+   - **Labels:** reuse the existing ones (`gh label list`). Never create, edit, or close labels or milestones.
+3. Create a branch from an up-to-date `main`, named `<type>/<slug>` with a Conventional Commits type, such as `feat/dark-theme`. If the request depends on a pull request that is not merged yet, ask the user before you start.
+
+### 3. Deliver Each Issue
+
+For each open issue of the plan, from the lowest number:
+
+1. Make only the change of that issue.
+2. Run `pnpm lint+fmt:fix`, then pass `pnpm lint+fmt:check` and `pnpm test`. Add a changeset if users of a package will notice the change.
+3. Commit only the files of that change, with a Conventional Commits message that Commitlint accepts, and push right away:
+
+   ```bash
+   git push -u origin HEAD
+   ```
+
+4. After the first push, open a draft pull request for the whole plan. Its title becomes the commit message on `main`, so write it in the Conventional Commits format. List every issue of the plan in the body:
+
+   ```bash
+   gh pr create --draft --title "feat: ✨ add a dark theme" --body-file pr.md
+   ```
+
+   ```markdown
+   Closes #12
+   Closes #13
+   ```
+
+5. Close the issue, with the commit that did it:
+
+   ```bash
+   gh issue close N --comment "Done in $(git rev-parse --short HEAD)."
+   ```
+
+If you find more work, create a new issue, and add `Closes #N` for it to the pull request. Then list the open issues of the plan, without those labeled `blocked`:
+
+```bash
+plan=$(gh pr view --json closingIssuesReferences --jq '[.closingIssuesReferences[].number]')
+gh issue list --state open --limit 1000 --json number,labels \
+  --jq "[.[] | select(.number as \$n | $plan | index(\$n)) | select(all(.labels[]; .name != \"blocked\")) | .number] | sort"
+```
+
+If the list is not empty, continue with its first issue. If it is empty, go to step 4.
+
+### 4. Finish the Plan
+
+1. Run all the checks of the project.
+2. Wait for the checks on GitHub. Mark the pull request as ready only when they pass, then watch again, because marking it ready can start more checks, such as an AI review:
+
+   ```bash
+   gh pr checks --watch
+   gh pr ready
+   gh pr checks --watch
+   ```
+
+3. Tell the user that the pull request is ready. **Never merge it**: a person squash-merges it.
+4. Only now plan the next request.
+5. After the merge, update `main` and delete the local branch:
+
+   ```bash
+   git switch main && git pull
+   git branch -D <branch>
+   ```
+
+At the end, no issue of the plan is open, the pull request is ready, its checks pass, and nothing is left uncommitted.
 
 ## Spelling
 

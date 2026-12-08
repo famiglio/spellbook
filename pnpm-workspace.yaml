@@ -27,6 +27,7 @@ catalog:
   '@eslint/json': ^2.1.1
   '@eslint/markdown': ^9.0.0
   '@eslint/shell': ^0.1.2
+  '@famiglio/drpx': ^2.0.0
   '@next/eslint-plugin-next': ^16.4.6
   '@prettier/plugin-xml': ^3.4.2
   '@types/figlet': ^1.7.0
@@ -48,7 +49,6 @@ catalog:
   fast-glob: ^3.3.3
   figlet: ^1.13.0
   globals: ^17.14.0
-  jiti: ^2.7.0
   jsonc-parser: ^3.3.1
   lefthook: ^2.2.4
   prettier: 3.10.1

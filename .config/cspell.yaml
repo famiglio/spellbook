@@ -13,4 +13,6 @@ dictionaries:
   - project-words
 
 ignorePaths:
-  - './cspell/**'
+  - '.config/cspell/**'
+  - '**/pylock.toml'
+  - '**/pylock.*.toml'

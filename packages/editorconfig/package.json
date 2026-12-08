@@ -33,11 +33,6 @@
     "LICENSE",
     ".editorconfig"
   ],
-  "scripts": {
-    "prepack": "node -e \"const { copyFileSync } = require('node:fs'); copyFileSync('../../LICENSE', 'LICENSE'); copyFileSync('../../.editorconfig', '.editorconfig')\"",
-    "postpack": "node -e \"const { rmSync } = require('node:fs'); for (const file of ['.editorconfig']) rmSync(file, { force: true })\"",
-    "preview:pack": "pnpm pack --dry-run && pnpm run postpack"
-  },
   "publishConfig": {
     "access": "public"
   }

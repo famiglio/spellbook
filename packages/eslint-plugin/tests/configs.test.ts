@@ -46,6 +46,17 @@ async function ruleIdsFor(
   ].toSorted((a, b) => a.localeCompare(b));
 }
 
+/**
+ * File overview that every JavaScript and TypeScript sample starts with, as
+ * lines followed by a blank line.
+ */
+const headerLines = ['/**', ' * @file Example module.', ' */', ''];
+
+/**
+ * {@link headerLines} as a string, to put before a one-line sample.
+ */
+const header = `${headerLines.join('\n')}\n`;
+
 describe('@famiglio/eslint-plugin (plugin)', () => {
   it('takes its name and version from package.json', () => {
     expect(plugin.meta).toEqual({
@@ -78,6 +89,7 @@ describe('@famiglio/eslint-plugin (recommended)', () => {
 
   it('accepts code that follows the rules', async () => {
     const code = [
+      ...headerLines,
       "import { readFileSync } from 'node:fs';",
       '',
       "export const text: string = readFileSync('a.txt', 'utf8');",
@@ -89,6 +101,7 @@ describe('@famiglio/eslint-plugin (recommended)', () => {
 
   it('reports unsorted imports', async () => {
     const code = [
+      ...headerLines,
       "import path from 'node:path';",
       "import { readFileSync } from 'node:fs';",
       '',
@@ -103,6 +116,7 @@ describe('@famiglio/eslint-plugin (recommended)', () => {
 
   it('reports unused variables, unless they start with `_`', async () => {
     const code = [
+      ...headerLines,
       'const unused = 1;',
       'const _ignored = 2;',
       '',
@@ -115,15 +129,25 @@ describe('@famiglio/eslint-plugin (recommended)', () => {
     ]);
   });
 
+  it('requires a file overview with an @file tag', async () => {
+    expect(
+      await ruleIdsFor(recommended, 'export {};\n', 'src/example.ts'),
+    ).toEqual(['jsdoc/require-file-overview']);
+  });
+
   it('requires kebab-case file names', async () => {
     expect(
-      await ruleIdsFor(recommended, 'export {};\n', 'src/MyModule.ts'),
+      await ruleIdsFor(recommended, `${header}export {};\n`, 'src/MyModule.ts'),
     ).toEqual(['unicorn/filename-case']);
   });
 
   it('reports code that Prettier would format differently', async () => {
     expect(
-      await ruleIdsFor(recommended, 'export const a = {b:1}\n', 'src/a.ts'),
+      await ruleIdsFor(
+        recommended,
+        `${header}export const a = {b:1}\n`,
+        'src/a.ts',
+      ),
     ).toEqual(['prettier/prettier']);
   });
 
@@ -139,10 +163,14 @@ describe('@famiglio/eslint-plugin (nextjs)', () => {
     const file = 'app/[productId].ts';
 
     expect(
-      await ruleIdsFor(plugin.configs.recommended, 'export {};\n', file),
+      await ruleIdsFor(
+        plugin.configs.recommended,
+        `${header}export {};\n`,
+        file,
+      ),
     ).toEqual(['unicorn/filename-case']);
     expect(
-      await ruleIdsFor(plugin.configs.nextjs, 'export {};\n', file),
+      await ruleIdsFor(plugin.configs.nextjs, `${header}export {};\n`, file),
     ).toEqual([]);
   });
 });

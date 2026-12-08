@@ -14,7 +14,6 @@
 | [`@famiglio/commitlint-config`](./packages/commitlint-config) | Commitlint rules for Conventional Commits with workspace package scopes.                 |
 | [`@famiglio/cz-config`](./packages/cz-config)                 | czg prompt for writing Conventional Commits with workspace package scopes.               |
 | [`@famiglio/vscode-config`](./packages/vscode-config)         | VS Code settings and extension recommendations for the spellbook configs.                |
-| [`@famiglio/sbx`](./packages/sbx)                             | The `spellbookx` (`sbx`) CLI: `sbx init` sets up the configs in a project.               |
 | [`@famiglio/shared-spells`](./packages/shared-spells)         | Shared ignore patterns, import groups, commit types and workspace discovery.             |
 
 Each package README explains how to install and use it.
@@ -30,15 +29,17 @@ npx skills add famiglio/spellbook
 This repository is a pnpm workspace built with Turborepo. It uses its own packages to lint, format and spell-check itself.
 
 ```sh
-pnpm install  # install dependencies and the Git hooks
-pnpm build    # build every package
-pnpm lint     # ESLint, type checks, formatting and spelling
-pnpm lint:fix # fix what can be fixed automatically
-pnpm test     # run the tests of every package
-pnpm commit   # write a commit with the interactive prompt
+pnpm install        # install dependencies and the Git hooks
+pnpm build          # build every package
+pnpm lint+fmt:check # check the code, the types, the spelling and the formatting
+pnpm lint+fmt:fix   # fix the lint problems and format every file
+pnpm test           # run the tests of every package
+pnpm commit         # write a commit with the interactive prompt
 ```
 
 Git hooks run ESLint, Prettier and CSpell on staged files and Commitlint on commit messages. CI runs the full lint and the tests on every pull request.
+
+Read the [documentation](./docs/README.md) for the conventions and the integrations of this repository.
 
 Read the [contributing guide](./CONTRIBUTING.md) before you open a pull request, and follow the [code of conduct](./CODE_OF_CONDUCT.md). Report vulnerabilities privately, as described in the [security policy](./SECURITY.md).
 

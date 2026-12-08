@@ -6,6 +6,8 @@
     'config:recommended',
     // Refresh the transitive dependencies in pnpm-lock.yaml once a week.
     ':maintainLockFilesWeekly',
+    // Pin the GitHub Actions to a commit SHA, with the version in a comment.
+    'helpers:pinGitHubActionDigests',
   ],
   // Times are in UTC.
   schedule: ['before 6am on monday'],

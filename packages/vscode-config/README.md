@@ -36,22 +36,29 @@ The copied files are yours: change them as your project needs. Copy them again t
 
 ## Extensions
 
-`extensions.json` recommends:
+`extensions.json` recommends the extensions that every project uses:
 
-| Extension                               | Used for                                              |
-| --------------------------------------- | ----------------------------------------------------- |
-| `charliermarsh.ruff`                    | Python linting and formatting with Ruff.              |
-| `dbaeumer.vscode-eslint`                | ESLint problems and fixes.                            |
-| `editorconfig.editorconfig`             | `.editorconfig` settings.                             |
-| `esbenp.prettier-vscode`                | Formatting with Prettier.                             |
-| `github.vscode-github-actions`          | GitHub Actions workflows.                             |
-| `joshbolduc.commitlint`                 | Commit message checks in Source Control.              |
-| `ms-python.python`                      | Python language support (with Pylance).               |
-| `redhat.vscode-yaml`                    | YAML files.                                           |
-| `rust-lang.rust-analyzer`               | Rust language support, formatting and Clippy.         |
-| `streetsidesoftware.code-spell-checker` | Spell checking with CSpell.                           |
-| `tamasfe.even-better-toml`              | TOML files such as `Cargo.toml` and `pyproject.toml`. |
-| `vercel.turbo`                          | Turborepo tasks and `turbo.json` completion.          |
+| Extension                               | Used for                                 |
+| --------------------------------------- | ---------------------------------------- |
+| `dbaeumer.vscode-eslint`                | ESLint problems and fixes.               |
+| `editorconfig.editorconfig`             | `.editorconfig` settings.                |
+| `esbenp.prettier-vscode`                | Formatting with Prettier.                |
+| `github.vscode-github-actions`          | GitHub Actions workflows.                |
+| `joshbolduc.commitlint`                 | Commit message checks in Source Control. |
+| `mrmlnc.vscode-json5`                   | JSON5 files.                             |
+| `redhat.vscode-yaml`                    | YAML files.                              |
+| `streetsidesoftware.code-spell-checker` | Spell checking with CSpell.              |
+
+It also lists, commented out, the extensions that only some projects need. Remove the `//` in front of the ones that your project uses:
+
+| Extension                  | Used for                                              |
+| -------------------------- | ----------------------------------------------------- |
+| `charliermarsh.ruff`       | Python linting and formatting with Ruff.              |
+| `ms-python.python`         | Python language support (with Pylance).               |
+| `rust-lang.rust-analyzer`  | Rust language support, formatting and Clippy.         |
+| `tamasfe.even-better-toml` | TOML files such as `Cargo.toml` and `pyproject.toml`. |
+| `timonwong.shellcheck`     | Shell script checks with ShellCheck.                  |
+| `vercel.turbo`             | Turborepo tasks and `turbo.json` completion.          |
 
 ## Settings
 

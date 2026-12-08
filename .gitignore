@@ -38,13 +38,3 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
-
-# Package licenses, copied from the root LICENSE by each package prepack script
-packages/*/LICENSE
-
-# VS Code files, copied from the root .vscode folder by the vscode-config prepack script
-packages/vscode-config/extensions.json
-packages/vscode-config/settings.json
-
-# EditorConfig file, copied from the root .editorconfig by the editorconfig prepack script
-packages/editorconfig/.editorconfig
