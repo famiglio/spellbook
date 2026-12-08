@@ -145,4 +145,17 @@ describe('@famiglio/cspell-config (words)', () => {
     expect(words.every((word) => word === word.toLowerCase())).toBe(true);
     expect(new Set(words).size).toBe(words.length);
   });
+
+  it('includes the words of the starter files', () => {
+    expect(words).toEqual(
+      expect.arrayContaining([
+        'amannn',
+        'drpx',
+        'jscoverage',
+        'pkgs',
+        'rhysd',
+        'wscript',
+      ]),
+    );
+  });
 });

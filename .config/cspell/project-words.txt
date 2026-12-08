@@ -1,9 +1,6 @@
-amannn
 dbaeumer
-drpx
 esbenp
 joshbolduc
 mrmlnc
 pylock
-rhysd
 tamasfe
