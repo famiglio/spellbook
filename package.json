@@ -1,25 +1,52 @@
 {
   "name": "spellbook",
   "private": true,
+  "homepage": "https://github.com/famiglio/spellbook#readme",
+  "bugs": {
+    "url": "https://github.com/famiglio/spellbook/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/famiglio/spellbook.git"
+  },
+  "author": {
+    "name": "Davide Di Criscito",
+    "email": "info@dcdavidev.me",
+    "url": "https://dcdavidev.me"
+  },
   "type": "module",
   "scripts": {
     ".cspell": "cspell --no-progress --no-summary --validate-directives --show-suggestions",
     ".eslint": "eslint --no-warn-ignored",
     ".prettier": "prettier --ignore-unknown",
+    "apply:repository-settings": "node scripts/apply-repository-settings.ts",
+    "audit:dependencies": "pnpm audit --audit-level=high",
+    "audit:supply-chain": "socket ci",
     "build": "turbo run build",
     "commit": "czg",
     "fmt:check": "pnpm run .prettier --check .",
     "fmt:fix": "pnpm run .prettier --write .",
     "lint:check": "pnpm run .eslint . && pnpm run lint:types && pnpm run lint:spelling",
+    "lint:commits": "commitlint --verbose",
     "lint:fix": "pnpm run .eslint --fix .",
+    "lint:skills": "node scripts/lint-skills.ts --license MIT --author famiglio",
     "lint:spelling": "pnpm run .cspell .",
     "lint:types": "turbo run lint:types",
     "lint+fmt:check": "pnpm run lint:check && pnpm run fmt:check",
     "lint+fmt:fix": "pnpm run lint:fix && pnpm run fmt:fix",
     "prepare": "lefthook install",
+    "preview:dependency-updates": "renovate --platform=local",
+    "preview:packs": "turbo run preview:pack",
     "release:publish": "drpx",
+    "review": "coderabbit review",
+    "review:committed": "coderabbit review --committed",
+    "review:uncommitted": "coderabbit review --uncommitted",
+    "review:untracked": "coderabbit review --uncommitted --include-untracked",
+    "review:workspace": "node scripts/review-workspace.ts",
     "test": "turbo run test",
-    "test:coverage": "turbo run test:coverage"
+    "test:coverage": "turbo run test:coverage",
+    "validate:coderabbit-config": "coderabbit config validate .coderabbit.yaml",
+    "validate:githooks": "lefthook validate"
   },
   "devDependencies": {
     "@changesets/changelog-github": "catalog:",
@@ -43,9 +70,10 @@
     "prettier-plugin-sh": "catalog:",
     "prettier-plugin-toml": "catalog:",
     "turbo": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "yaml": "^2.9.1"
   },
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.28.0",
   "engines": {
     "node": ">=26"
   }

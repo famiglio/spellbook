@@ -1,5 +1,5 @@
 /**
- * @file ESLint flat configuration for the spellbook monorepo.
+ * @file ESLint flat configuration for this project.
  */
 
 import { defineConfig, globalIgnores } from 'eslint/config';
@@ -10,6 +10,9 @@ export default defineConfig([
     // Sample projects that tests compile; they follow each framework's own
     // conventions, such as `App.tsx`.
     'packages/typescript-config/tests/fixtures/**',
+
+    // Famiglio's Rede Standards except *.local.md files
+    'docs/standards/**/!(*.local).md',
   ]),
 
   famiglio.configs.recommended,

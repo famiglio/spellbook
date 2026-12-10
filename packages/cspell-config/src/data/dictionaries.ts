@@ -68,17 +68,12 @@ export function dictionariesFor(languages: readonly Language[]): string[] {
 /**
  * Every dictionary, for all supported languages.
  */
-export const DICTIONARIES: string[] = dictionariesFor([
+export const DICTIONARIES: readonly string[] = dictionariesFor([
   'en',
   'es',
   'it',
   'fr',
   'de',
 ]);
-
-/**
- * Alias for {@link DICTIONARIES}.
- */
-export const dictionaries: string[] = DICTIONARIES;
 
 export default DICTIONARIES;

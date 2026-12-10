@@ -3,8 +3,177 @@
 # Docs: https://docs.coderabbit.ai/reference/configuration-v3
 # The organization defaults apply first. This file adds the settings of the
 # repository, which are merged with the organization ones.
+#
+# V3 has no path_instructions: the review instructions for each part of the
+# repository are Markdown documents in .coderabbit/instructions/.
 version: 3
+language: en-US
 inheritance: true
+
 reviews:
+  behavior:
+    profile: assertive
+
+    # Skip vendored and generated files. Every pattern is an exclusion, so the
+    # list never turns into an allowlist.
+    path_filters:
+      # External skills installed by the skills installer, and the symlinks to them.
+      - '!.agents/skills/**'
+      - '!.claude/skills/**'
+      - '!.openhands/skills/**'
+      # Lock files, written by pnpm and the skills installer.
+      - '!pnpm-lock.yaml'
+      - '!skills-lock.json'
+      # Adopted standards copied from famiglio/rede (still review *.local.md).
+      - '!docs/standards/**/!(*.local).md'
+      # Turbo and build outputs.
+      - '!.turbo/**'
+      - '!**/dist/**'
+      - '!**/coverage/**'
+      - '!**/*.tsbuildinfo'
+      - '!**/*.log'
+      - '!.DS_Store'
+
+    # The adopted standards and the ADRs are the source of truth for the
+    # conventions, so every review checks the changes against them.
+    code_guidelines:
+      enabled: true
+      filePatterns:
+        - '**/AGENTS.md'
+        - '**/CLAUDE.md'
+        - '**/GEMINI.md'
+        - files: 'docs/standards/*.md'
+          applyTo: '**'
+        - files: 'docs/adr/*.md'
+          applyTo: '**'
+        - files: '.coderabbit/instructions/packages.md'
+          applyTo: 'packages/**'
+        - files: '.coderabbit/instructions/scripts.md'
+          applyTo: 'scripts/**'
+        - files: '.coderabbit/instructions/github-workflows.md'
+          applyTo: '.github/workflows/**'
+        - files: '.coderabbit/instructions/github-workflows.md'
+          applyTo: '.github/rulesets/**'
+        - files: '.coderabbit/instructions/standards.md'
+          applyTo: 'docs/standards/**'
+        - files: '.coderabbit/instructions/standards.md'
+          applyTo: 'docs/adr/**'
+        - files: '.coderabbit/instructions/tooling.md'
+          applyTo: 'eslint.config.mjs'
+        - files: '.coderabbit/instructions/tooling.md'
+          applyTo: 'prettier.config.mjs'
+        - files: '.coderabbit/instructions/tooling.md'
+          applyTo: '.config/cspell.yaml'
+        - files: '.coderabbit/instructions/tooling.md'
+          applyTo: 'commitlint.config.mjs'
+        - files: '.coderabbit/instructions/tooling.md'
+          applyTo: 'cz.config.mjs'
+        - files: '.coderabbit/instructions/tooling.md'
+          applyTo: '.config/lefthook.yml'
+        - files: '.coderabbit/instructions/tooling.md'
+          applyTo: 'turbo.json'
+        - files: '.coderabbit/instructions/tooling.md'
+          applyTo: 'pnpm-workspace.yaml'
+        - files: '.coderabbit/instructions/root-config.md'
+          applyTo: 'package.json'
+        - files: '.coderabbit/instructions/root-config.md'
+          applyTo: '.nvmrc'
+        - files: '.coderabbit/instructions/root-config.md'
+          applyTo: '.gitignore'
+        - files: '.coderabbit/instructions/root-config.md'
+          applyTo: '.gitattributes'
+        - files: '.coderabbit/instructions/root-config.md'
+          applyTo: '.editorconfig'
+        - files: '.coderabbit/instructions/root-config.md'
+          applyTo: 'README.md'
+        - files: '.coderabbit/instructions/root-config.md'
+          applyTo: 'LICENSE'
+        - files: '.coderabbit/instructions/root-config.md'
+          applyTo: 'AGENTS.md'
+        - files: '.coderabbit/instructions/root-config.md'
+          applyTo: 'CLAUDE.md'
+        - files: '.coderabbit/instructions/root-config.md'
+          applyTo: 'GEMINI.md'
+        - files: '.coderabbit/instructions/root-config.md'
+          applyTo: 'CONTRIBUTING.md'
+        - files: '.coderabbit/instructions/root-config.md'
+          applyTo: 'CODE_OF_CONDUCT.md'
+        - files: '.coderabbit/instructions/root-config.md'
+          applyTo: 'SECURITY.md'
+
+    merge_risk_instructions: |
+      This repository is the Spellbook monorepo — the source of Famiglio
+      shared configurations, plugins, and utilities. It contains workspace
+      packages published to npm, internal skills, GitHub workflows, tooling
+      configuration, ADRs, and adopted Famiglio standards.
+
+      Higher risk:
+      - scripts/apply-repository-settings.ts or .github/rulesets/**: they
+        change repository security and branch protection settings.
+      - .github/workflows/**: they run in CI with repository permissions.
+      - An adopted standard copy in docs/standards/<id>.md is edited directly
+        instead of recording a departure in docs/standards/<id>.local.md or an
+        ADR (AG-8).
+      - The decision of an accepted ADR is rewritten instead of superseded.
+      - package.json, pnpm-workspace.yaml, .config/lefthook.yml or the
+        ESLint, Prettier, CSpell and Commitlint configs change: they affect
+        every commit and every project created from the template.
+      - packages/**/package.json or exports: they change the public API of
+        published npm packages.
+      - turbo.json pipeline or outputs: changes affect build caching and
+        task execution order.
+      - skills/**/SKILL.md or skills/**/assets/**: changes affect all
+        projects that install these skills.
+
+      Lower risk: wording changes in docs, README.md or CONTRIBUTING.md that
+      keep the same rules.
+
   auto_review:
-    drafts: false
+    enabled: true
+    drafts: true
+    incremental_review: true
+
+  output:
+    review_details: true
+    summary:
+      placement: description
+      instructions: |
+        Name the ADRs (by number), local standard departures, workflows and
+        scripts that the pull request adds or changes, and summarize any
+        changes to baseline templates or tooling configuration.
+    metadata:
+      labels:
+        mode: suggest
+        instructions:
+          - label: documentation
+            instructions: The pull request changes docs/, README.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md or SECURITY.md.
+          - label: enhancement
+            instructions: The pull request adds or improves a template, workflow, script or tooling configuration.
+          - label: bug
+            instructions: The pull request fixes a broken link, a failing check or wrong behavior.
+          - label: package
+            instructions: The pull request changes a published package in packages/.
+
+  tools:
+    # Secrets, GitHub Actions, shell, YAML and dependencies.
+    gitleaks:
+      enabled: true
+    actionlint:
+      enabled: true
+    zizmor:
+      enabled: true
+    shellcheck:
+      enabled: true
+    yamllint:
+      enabled: true
+    osvScanner:
+      enabled: true
+    # Prettier formats Markdown; markdownlint's line-length rules conflict with it.
+    markdownlint:
+      enabled: false
+    # The repository uses ESLint and Prettier, not Biome.
+    biome:
+      enabled: false
+
+fun:
+  tone_instructions: Write review comments in plain English, with short sentences and the active voice, as docs/standards/documentation.md asks (DOC-9).

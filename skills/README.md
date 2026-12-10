@@ -12,6 +12,7 @@
 | `spellbook-commitlint-config` | `@famiglio/commitlint-config` | Check Conventional Commits with workspace scopes, and write messages that pass. |
 | `spellbook-cz-config`         | `@famiglio/cz-config`         | Set up and customize the czg commit prompt.                                     |
 | `spellbook-editorconfig`      | `@famiglio/editorconfig`      | Add and update the `.editorconfig` file.                                        |
+| `spellbook-git-config`        | `@famiglio/git-config`        | Add and update the Git configuration, aliases, attributes and ignore patterns.  |
 | `spellbook-typescript-config` | `@famiglio/typescript-config` | Choose a `tsconfig` preset, and write code that its strict options accept.      |
 | `spellbook-vscode-config`     | `@famiglio/vscode-config`     | Add and update the `.vscode/` settings and extension recommendations.           |
 | `spellbook-shared-spells`     | `@famiglio/shared-spells`     | Use the shared ignores, import groups, commit types and workspace discovery.    |
@@ -55,3 +56,4 @@ Agents load a skill when the request matches its description. You can also name 
 - _"Use the Next.js ESLint configuration with `spellbook-eslint-plugin`."_
 - _"Add these words to the CSpell configuration with `spellbook-cspell-config`."_
 - _"Write a commit message for my staged changes with `spellbook-commitlint-config`."_
+- _"Set up shared Git configuration with `spellbook-git-config`."_

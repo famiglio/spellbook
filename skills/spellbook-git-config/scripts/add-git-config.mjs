@@ -1,0 +1,213 @@
+#!/usr/bin/env node
+/**
+ * @file Helper script to set up @famiglio/git-config globally or per-project.
+ * Run with: node path/to/spellbook-git-config/scripts/add-git-config.mjs [--mode global|project] [--force] [--copy]
+ */
+import { execSync } from 'node:child_process';
+import {
+  copyFileSync,
+  existsSync,
+  lstatSync,
+  readFileSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
+import { homedir } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const SKILL_ROOT = path.resolve(__dirname, '..');
+const PKG_ROOT = path.resolve(SKILL_ROOT, '..', '..', 'packages', 'git-config');
+
+// Files to link/copy
+const FILES = ['.gitconfig', '.gitattributes', '.gitignore'];
+
+/**
+ * Runs a shell command and returns trimmed stdout.
+ * @param {string} cmd - Command to run
+ * @param {string} cwd - Working directory
+ * @returns {string} Trimmed stdout
+ */
+function run(cmd, cwd) {
+  return execSync(cmd, { cwd, encoding: 'utf8', stdio: 'pipe' }).trim();
+}
+
+/**
+ * Finds the @famiglio/git-config package root.
+ * @returns {string|null} Package root path or null if not found
+ */
+function findPackageRoot() {
+  if (existsSync(PKG_ROOT)) {
+    return PKG_ROOT;
+  }
+  try {
+    const root = run('pnpm root --global', process.cwd());
+    const candidate = path.join(root, '@famiglio', 'git-config');
+    if (existsSync(candidate)) return candidate;
+  } catch {
+    // ignore
+  }
+  return null;
+}
+
+/**
+ * Sets up global Git configuration.
+ * @param {string} pkgRoot - Package root path
+ * @param {boolean} isForce - Whether to overwrite existing files
+ */
+function setupGlobal(pkgRoot, isForce) {
+  const home = homedir();
+  const localPath = path.join(home, '.gitconfig.local');
+
+  console.log('Setting up global Git configuration...');
+  console.log(`Package root: ${pkgRoot}`);
+
+  run(
+    `git config --global include.path "${pkgRoot}/.gitconfig"`,
+    process.cwd(),
+  );
+  console.log('✓ Linked .gitconfig via include.path');
+
+  run(
+    `git config --global core.attributesFile "${pkgRoot}/.gitattributes"`,
+    process.cwd(),
+  );
+  console.log('✓ Linked .gitattributes');
+
+  run(
+    `git config --global core.excludesFile "${pkgRoot}/.gitignore"`,
+    process.cwd(),
+  );
+  console.log('✓ Linked .gitignore');
+
+  const localExists = existsSync(localPath);
+  if (!localExists || isForce) {
+    writeFileSync(
+      localPath,
+      '# Local Git overrides\n# This file is loaded last and overrides everything\n\n[user]\n  name = \n  email = \n\n# [commit]\n#   gpgsign = true\n#   gpgformat = ssh\n',
+    );
+    console.log(
+      '✓ Created ~/.gitconfig.local (add your user.name, user.email, signing keys)',
+    );
+  } else {
+    console.log('✓ ~/.gitconfig.local already exists (skipped)');
+  }
+
+  console.log('\nGlobal setup complete!');
+  console.log('Run `git config --list --show-origin` to verify.');
+}
+
+/**
+ * Sets up project-local Git configuration.
+ * @param {string} pkgRoot - Package root path
+ * @param {boolean} isForce - Whether to overwrite existing files
+ * @param {boolean} isCopy - Whether to copy instead of symlink
+ */
+function setupProject(pkgRoot, isForce, isCopy) {
+  const projectRoot = process.cwd();
+
+  if (!existsSync(path.join(projectRoot, '.git'))) {
+    console.error('Error: Not a Git repository. Run from the project root.');
+    process.exit(1);
+  }
+
+  console.log('Setting up project-local Git configuration...');
+  console.log(`Package root: ${pkgRoot}`);
+  console.log(`Project root: ${projectRoot}`);
+
+  for (const file of FILES) {
+    const src = path.join(pkgRoot, file);
+    const dest = path.join(projectRoot, file);
+
+    const destExists =
+      existsSync(dest) ||
+      lstatSync(dest, { throwIfNoEntry: false })?.isSymbolicLink();
+    if (destExists && !isForce) {
+      console.log(`⚠ ${file} already exists. Use --force to overwrite.`);
+      continue;
+    }
+
+    if (isCopy) {
+      copyFileSync(src, dest);
+      console.log(`✓ Copied ${file}`);
+    } else {
+      try {
+        const relSrc = path.join(
+          'node_modules',
+          '@famiglio',
+          'git-config',
+          file,
+        );
+        symlinkSync(relSrc, dest);
+        console.log(`✓ Symlinked ${file} -> ${relSrc}`);
+      } catch (error) {
+        copyFileSync(src, dest);
+        console.log(`✓ Copied ${file} (symlink failed: ${error.message})`);
+      }
+    }
+  }
+
+  const gitConfigPath = path.join(projectRoot, '.git', 'config');
+  let gitConfig = '';
+  if (existsSync(gitConfigPath)) {
+    gitConfig = readFileSync(gitConfigPath, 'utf8');
+  }
+
+  const includeBlock = `[include]\npath=.gitconfig\n\n[core]\nattributesFile=.gitattributes\nexcludesFile=.gitignore\n`;
+  const hasIncludeBlock =
+    gitConfig.includes('[include]') && gitConfig.includes('path=.gitconfig');
+
+  if (hasIncludeBlock) {
+    console.log('✓ .git/config already has include block (skipped)');
+  } else {
+    if (gitConfig.includes('[core]')) {
+      const newConfig = gitConfig.replace(/(\[core\]\n)/, `${includeBlock}$1`);
+      writeFileSync(gitConfigPath, newConfig);
+    } else {
+      const newConfig = `${gitConfig}\n${includeBlock}`;
+      writeFileSync(gitConfigPath, newConfig);
+    }
+    console.log('✓ Updated .git/config with include and core settings');
+  }
+
+  console.log('\nProject setup complete!');
+  console.log(
+    'Review changes with `git diff .gitconfig .gitattributes .gitignore .git/config`',
+  );
+  console.log('Commit the files to share with your team.');
+}
+
+/**
+ *
+ */
+function main() {
+  const args = process.argv.slice(2);
+  const mode = args.includes('--mode')
+    ? args[args.indexOf('--mode') + 1]
+    : 'global';
+  const isForce = args.includes('--force');
+  const isCopy = args.includes('--copy');
+
+  if (!['global', 'project'].includes(mode)) {
+    console.error('Error: --mode must be "global" or "project"');
+    process.exit(1);
+  }
+
+  const pkgRoot = findPackageRoot();
+  if (!pkgRoot) {
+    console.error('Error: Could not find @famiglio/git-config package.');
+    console.error(
+      'Install it first: pnpm add -g @famiglio/git-config (global) or pnpm add -D @famiglio/git-config (project)',
+    );
+    process.exit(1);
+  }
+
+  if (mode === 'global') {
+    setupGlobal(pkgRoot, isForce);
+  } else {
+    setupProject(pkgRoot, isForce, isCopy);
+  }
+}
+
+main();

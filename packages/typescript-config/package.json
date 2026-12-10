@@ -10,7 +10,6 @@
   ],
   "license": "MIT",
   "exports": {
-    "./package.json": "./package.json",
     "./base.json": "./presets/base.json",
     "./build/express.json": "./presets/build/express.json",
     "./build/node-app.json": "./presets/build/node-app.json",
@@ -29,6 +28,7 @@
     "./check/react-library.json": "./presets/check/react-library.json",
     "./check/sveltekit.json": "./presets/check/sveltekit.json",
     "./check/vite-node.json": "./presets/check/vite-node.json",
+    "./package.json": "./package.json",
     "./test/jest.json": "./presets/test/jest.json",
     "./test/node-test.json": "./presets/test/node-test.json",
     "./test/playwright.json": "./presets/test/playwright.json",
@@ -36,11 +36,12 @@
     "./test/vitest.json": "./presets/test/vitest.json"
   },
   "files": [
-    "LICENSE",
     "presets/**/*.json"
   ],
   "scripts": {
+    "preview:pack": "npm pack --dry-run",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "test:watch": "vitest"
   },
   "devDependencies": {

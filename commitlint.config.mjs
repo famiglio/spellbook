@@ -1,5 +1,5 @@
 /**
- * @file Commitlint configuration for the spellbook monorepo.
+ * @file Commitlint configuration for this project.
  */
 
 export { default } from '@famiglio/commitlint-config';

@@ -9,7 +9,7 @@
 | `recommended-de` | `@famiglio/cspell-config/configs/recommended-de` | `recommendedDe` | English and German                           |
 | `polyglot`       | `@famiglio/cspell-config/configs/polyglot`       | `polyglot`      | English, Spanish, Italian, French and German |
 
-The package root, `@famiglio/cspell-config`, gives `recommended`. The dictionaries of the other languages are dependencies of the package: install nothing more.
+The package root, `@famiglio/cspell-config`, gives `recommended` as its default export, and both `@famiglio/cspell-config` and `@famiglio/cspell-config/configs` export a `configs` dictionary keyed by the configuration name above (such as `configs.recommended`, `configs['recommended-it']`, and `configs.polyglot`). The dictionaries of the other languages are dependencies of the package: install nothing more.
 
 ## What Every Configuration Includes
 

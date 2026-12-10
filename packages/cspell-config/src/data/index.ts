@@ -5,7 +5,6 @@
 
 export {
   DICTIONARIES,
-  dictionaries,
   dictionariesFor,
   GENERAL_DICTIONARIES,
   NATURAL_LANGUAGE_DICTIONARIES,

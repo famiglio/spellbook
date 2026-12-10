@@ -25,14 +25,15 @@
     "url": "https://dcdavidev.me"
   },
   "exports": {
-    "./package.json": "./package.json",
-    "./.editorconfig": "./.editorconfig",
-    "./editorconfig": "./.editorconfig"
+    "./editorconfig": "./.editorconfig",
+    "./package.json": "./package.json"
   },
   "files": [
-    "LICENSE",
     ".editorconfig"
   ],
+  "scripts": {
+    "preview:pack": "npm pack --dry-run"
+  },
   "publishConfig": {
     "access": "public"
   }

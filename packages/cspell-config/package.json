@@ -26,7 +26,6 @@
   },
   "type": "module",
   "exports": {
-    "./package.json": "./package.json",
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
@@ -66,24 +65,36 @@
       "types": "./dist/configs/recommended-it.d.ts",
       "import": "./dist/configs/recommended-it.js",
       "default": "./dist/configs/recommended-it.js"
+    },
+    "./data": {
+      "types": "./dist/data/index.d.ts",
+      "import": "./dist/data/index.js",
+      "default": "./dist/data/index.js"
+    },
+    "./package.json": "./package.json",
+    "./utils": {
+      "types": "./dist/utils/index.d.ts",
+      "import": "./dist/utils/index.js",
+      "default": "./dist/utils/index.js"
     }
   },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist",
-    "!**/*.tsbuildinfo",
-    "LICENSE"
+    "dist/**",
+    "!**/*.tsbuildinfo"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "lint:types": "tsc -p tsconfig.json && tsc -p tests",
+    "preview:pack": "npm pack --dry-run",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@cspell/cspell-types": "catalog:",
     "@cspell/dict-de-de": "catalog:",
     "@cspell/dict-es-es": "catalog:",
     "@cspell/dict-fr-fr": "catalog:",
@@ -91,7 +102,6 @@
     "@famiglio/shared-spells": "workspace:*"
   },
   "devDependencies": {
-    "@cspell/cspell-types": "catalog:",
     "@famiglio/typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "@typescript/native": "catalog:",

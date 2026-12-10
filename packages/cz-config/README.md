@@ -43,25 +43,20 @@ See the [czg configuration reference](https://cz-git.qbb.sh/config/) for every o
 ## What's included
 
 - **Types:** `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`, `build` and `revert`, each listed with its emoji and description. The emoji is shown in the list but left out of the message unless you set `useEmoji: true`.
-- **Scopes:** `release` and the names of the workspace packages, found by asking the package manager (pnpm, Yarn, npm or Bun). You can select several scopes, which are joined with `,`. You can also type a custom scope or leave the scope empty.
-- **Header:** at most 72 characters.
-- **Body and breaking changes:** use `|` to start a new line. Breaking changes are asked for `feat` and `fix` commits only.
-- **Issues:** an optional footer that closes issues, such as `closed: #31, #34`.
+- **Scopes:** `release` and the names of the workspace packages, found by asking the package manager (pnpm, Yarn, npm or Bun). You can select several scopes, which are joined with `,`, or leave the scope empty; custom scopes are disallowed by default (`allowCustomScopes: false`) so messages match `@famiglio/commitlint-config`.
+- **Header and subject:** at most 72 characters, non-empty (`minSubjectLength: 1`), with a lowercase first letter (`upperCaseSubject: false`).
+- **Body and breaking changes:** wraps lines at 100 characters (`breaklineNumber: 100`); use `|` to start a new line. Breaking changes mark `!` before the colon (`markBreakingChangeMode: true`) and are asked for `feat` and `fix` commits.
+- **Issues:** an optional footer with `Closes`, `Fixes`, or `Refs`, such as `Closes #31, #34`.
 - **Alias:** `pnpm exec czg :fd` commits `docs: fix typos` without asking anything.
 - **Theme:** purple prompt highlights (ANSI 256-color 135, `#af5fff`).
 - **AI:** off. Set `useAI: true` and see the czg documentation to turn on AI-generated subjects.
 
-The prompt configuration can also be imported on its own:
+The prompt configuration and theme code can also be imported on their own from either `@famiglio/cz-config` or `@famiglio/cz-config/prompt`:
 
 ```js
-import { prompt } from '@famiglio/cz-config/prompt';
+import { prompt, THEME_COLOR_CODE } from '@famiglio/cz-config/prompt';
 ```
 
 ## License
 
-This project is open-source software licensed under the [MIT License](https://github.com/famiglio/spellbook/blob/main/LICENSE).
-
-- **Author & Creator**: [Davide Di Criscito](https://github.com/dcdavidev)
-- **Copyright**: © 2026 Davide Di Criscito and contributors.
-
-For full license details and permissions, see the [LICENSE](https://github.com/famiglio/spellbook/blob/main/LICENSE) file.
+[MIT](./LICENSE)

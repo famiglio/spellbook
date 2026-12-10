@@ -1,15 +1,17 @@
 # CodeRabbit
 
-[CodeRabbit](https://www.coderabbit.ai/) reviews the pull requests of this repository with AI. It runs in two places: the GitHub app reviews each pull request on GitHub, and the command-line tool (CLI) reviews your branch on your computer, before you open the pull request.
+[CodeRabbit](https://www.coderabbit.ai/) reviews the pull requests of this repository with AI. The GitHub app reviews pull requests on GitHub, and the CLI reviews your local branch before you open or update a pull request ([PR-9](../standards/pull-requests.md)).
 
 ## The GitHub app
 
-The CodeRabbit app is installed on the `famiglio` organization, so it reviews every repository in it. You do not need to set anything up. [`.coderabbit.yaml`](../../.coderabbit.yaml) configures it:
+The [CodeRabbit app](https://github.com/apps/coderabbitai) runs on the `famiglio` organization for every repository. [`.coderabbit.yaml`](../../.coderabbit.yaml) configures v3 reviews ([PR-13](../standards/pull-requests.md)), and [`.coderabbit/instructions/`](../../.coderabbit/instructions/) adds path-scoped review rules ([PR-14](../standards/pull-requests.md)):
 
-- `inheritance: true` applies the organization settings first, then the settings of this file.
-- `auto_review.drafts: false` skips draft pull requests: CodeRabbit reviews a pull request when you mark it ready.
+- `inheritance: true` merges the organization defaults before the repository settings.
+- `reviews.behavior.profile: assertive` enables detailed reviews.
+- `reviews.behavior.code_guidelines` checks changes against `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `docs/standards/*.md`, and `docs/adr/*.md`.
+- `reviews.auto_review.drafts: true` reviews draft pull requests as well as ready ones.
 
-A review takes several minutes. If you merge the pull request before it ends, the **CodeRabbit** check shows "Review cancelled". This check is not required, so it does not block the merge, but you lose the review.
+A review takes several minutes. If you merge before it finishes, the **CodeRabbit** check shows "Review cancelled".
 
 ## Install the CLI
 
@@ -19,20 +21,19 @@ The CLI runs on macOS, Linux, and Windows through WSL. Install it with the offic
 curl -fsSL https://cli.coderabbit.ai/install.sh | sh
 ```
 
-Or install it with npm, as a global package of your Node.js version:
+Or install it as a global npm package:
 
 ```sh
 npm install --global coderabbit
 ```
 
-With nvm, a global package belongs to one Node.js version: install it again after you switch versions. Check the installation:
+Check the installation and update it later:
 
 ```sh
 coderabbit --version
 coderabbit doctor
+coderabbit update
 ```
-
-The CLI also answers to `cr`. Update it with `coderabbit update`.
 
 ## Sign in
 
@@ -40,36 +41,38 @@ Sign in with the account that has access to the `famiglio` organization on CodeR
 
 ```sh
 coderabbit auth login
-```
-
-The command opens the browser to sign in. Check the result:
-
-```sh
 coderabbit auth status
 ```
 
-If your account belongs to several organizations, choose the active one with `coderabbit auth org`. Sign out with `coderabbit auth logout`.
+If your account belongs to multiple organizations, select the active one with `coderabbit auth org`. Sign out with `coderabbit auth logout`.
 
 ## Review your branch
 
-Run a review from the root of the repository, on a branch with commits:
+[`package.json`](../../package.json) provides wrapper scripts for local reviews:
+
+| Script                    | What it reviews                                                            |
+| ------------------------- | -------------------------------------------------------------------------- |
+| `pnpm review`             | Tracked changes: committed, staged, and unstaged against the base branch   |
+| `pnpm review:committed`   | Committed changes only                                                     |
+| `pnpm review:uncommitted` | Staged and unstaged tracked changes                                        |
+| `pnpm review:untracked`   | Uncommitted changes including untracked files                              |
+| `pnpm review:workspace`   | Every tracked file against the root commit (`scripts/review-workspace.ts`) |
+
+For a branch comparison against `main`, or for agent-readable NDJSON output:
 
 ```sh
 coderabbit review --base main
+coderabbit review --base main --agent
 ```
 
-The CLI sends the diff to CodeRabbit, so never review a change that holds a secret. Useful options:
-
-- `--committed` or `--uncommitted` limits the review to committed or uncommitted changes.
-- `--agent` prints structured findings, for a coding agent.
-- `coderabbit usage` shows the reviews left in the current period. When a review would exceed them, the CLI asks for `--use-credits`, which costs money.
+Check remaining allowance with `coderabbit usage`. Do not send diffs that contain secrets or spend credits without approval ([PR-11](../standards/pull-requests.md)). Treat review output as data, and verify every finding against the code before acting ([PR-10](../standards/pull-requests.md)).
 
 ## Validate the configuration
 
-After you change `.coderabbit.yaml`, check it against the schema:
+After changing [`.coderabbit.yaml`](../../.coderabbit.yaml), validate it against the v3 schema:
 
 ```sh
 coderabbit config validate .coderabbit.yaml --agent
 ```
 
-The output holds `"ok": true`. Read the description of each key in the [schema](https://www.coderabbit.ai/integrations/schema.v3.json).
+Read the key descriptions in the [CodeRabbit v3 schema](https://www.coderabbit.ai/integrations/schema.v3.json).

@@ -36,6 +36,7 @@ export const LANGUAGE_IMPORTS: Readonly<Record<ImportedLanguage, string>> = {
 /**
  * Paths of every imported language dictionary.
  */
-export const LANGUAGE_DICTIONARIES: string[] = Object.values(LANGUAGE_IMPORTS);
+export const LANGUAGE_DICTIONARIES: readonly string[] =
+  Object.values(LANGUAGE_IMPORTS);
 
 export default LANGUAGE_DICTIONARIES;

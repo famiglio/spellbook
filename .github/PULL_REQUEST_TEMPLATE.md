@@ -1,45 +1,27 @@
-## Why
+<!-- The title is the squash commit on main: use Conventional Commits, such as "feat(@famiglio/eslint-plugin): ✨ add a rule" (CM-9). -->
 
-<!-- What problem does this solve? -->
-
-## What changed
-
-<!-- Summarize the change. -->
+Plan: #
 
 Closes #
 
-## Type of change
+## Why
 
-- [ ] Feature
-- [ ] Fix
-- [ ] Breaking change
-- [ ] Documentation
-- [ ] Repository tooling or CI
+<!-- The problem this solves, or the standard it applies. -->
 
-## Affected packages
+## Changes
 
-- [ ] `@famiglio/commitlint-config`
-- [ ] `@famiglio/cspell-config`
-- [ ] `@famiglio/cz-config`
-- [ ] `@famiglio/editorconfig`
-- [ ] `@famiglio/eslint-plugin`
-- [ ] `@famiglio/prettier-config`
-- [ ] `@famiglio/shared-spells`
-- [ ] `@famiglio/typescript-config`
-- [ ] `@famiglio/vscode-config`
-- [ ] Workspace root
+<!-- What changed, and anything a reviewer should look at first. -->
 
 ## Checks
 
-<!-- List the checks you ran and their results. Name the checks you did not run. Never write that a check passed if it did not run. -->
+<!-- The checks you ran and their results. Name the checks you did not run, and why. Never write that a check passed if it did not run (PR-4). -->
 
-## Checklist
+- [ ] `pnpm build`
+- [ ] `pnpm lint+fmt:check`
+- [ ] `pnpm test`
 
-- [ ] I followed [CONTRIBUTING.md](https://github.com/famiglio/spellbook/blob/main/CONTRIBUTING.md).
-- [ ] I reviewed my own diff.
-- [ ] The title follows Conventional Commits.
-- [ ] `pnpm lint+fmt:check` and `pnpm test` pass.
-- [ ] New features and bug fixes have tests.
-- [ ] Changes that users will notice have a changeset (`pnpm changeset`).
-- [ ] The package README describes any change to the behavior or options of a package.
-- [ ] The pull request has one focused plan, about 400 changed lines or fewer.
+## Before review
+
+- [ ] I read the whole diff against `main`, and removed debug output and temporary files (PR-2).
+- [ ] The pull request delivers one plan, or one part of it, in about 400 changed lines or fewer (PR-1).
+- [ ] I added a changeset (`pnpm changeset`) if any published package changed for users (RL-8), and updated its README and companion skill when behavior changed (DOC-17).

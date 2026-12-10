@@ -26,7 +26,7 @@ const projectRequire = createRequire(path.resolve('package.json'));
 let source;
 try {
   source = readFileSync(
-    projectRequire.resolve('@famiglio/editorconfig/.editorconfig'),
+    projectRequire.resolve('@famiglio/editorconfig/editorconfig'),
     'utf8',
   );
 } catch (error) {

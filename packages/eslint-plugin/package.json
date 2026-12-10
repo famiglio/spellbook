@@ -27,7 +27,6 @@
   },
   "type": "module",
   "exports": {
-    "./package.json": "./package.json",
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
@@ -38,28 +37,29 @@
       "import": "./dist/configs/index.js",
       "default": "./dist/configs/index.js"
     },
+    "./configs/nextjs": {
+      "types": "./dist/configs/nextjs.d.ts",
+      "import": "./dist/configs/nextjs.js",
+      "default": "./dist/configs/nextjs.js"
+    },
     "./configs/recommended": {
       "types": "./dist/configs/recommended.d.ts",
       "import": "./dist/configs/recommended.js",
       "default": "./dist/configs/recommended.js"
     },
-    "./configs/nextjs": {
-      "types": "./dist/configs/nextjs.d.ts",
-      "import": "./dist/configs/nextjs.js",
-      "default": "./dist/configs/nextjs.js"
-    }
+    "./package.json": "./package.json"
   },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist",
-    "!**/*.tsbuildinfo",
-    "LICENSE"
+    "dist/**",
+    "!**/*.tsbuildinfo"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "lint:types": "tsc -p tsconfig.json && tsc -p tests",
+    "preview:pack": "npm pack --dry-run",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest"

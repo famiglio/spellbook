@@ -51,3 +51,5 @@ export const plugin: Plugin = {
 };
 
 export default plugin;
+
+export { configs, type ESLintConfig } from './configs/index.js';

@@ -26,7 +26,7 @@ Copy-Item node_modules/@famiglio/editorconfig/.editorconfig .editorconfig
 
 ## Use the File From the Package
 
-Tools that resolve files from packages can read it as `@famiglio/editorconfig/.editorconfig` or `@famiglio/editorconfig/editorconfig`.
+Tools that resolve files from packages can read it as `@famiglio/editorconfig/editorconfig`.
 
 ## Formatting
 

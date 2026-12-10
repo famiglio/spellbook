@@ -12,4 +12,5 @@ import { prompt } from './prompt.js';
  */
 export const config: CommitizenGitOptions = prompt;
 
+export { prompt, THEME_COLOR_CODE } from './prompt.js';
 export default config;

@@ -14,7 +14,7 @@ Peer dependency: `cspell` 10.
 
 ## Usage
 
-Create `.config/cspell.yaml` and an empty `.config/cspell/project-words.txt`. `sbx init cspell` creates both:
+Create `.config/cspell.yaml` and an empty `.config/cspell/project-words.txt`:
 
 ```yaml
 # .config/cspell.yaml
@@ -55,6 +55,20 @@ import:
 ```
 
 A bilingual configuration reports words of the languages it does not check, so it finds more mistakes than `polyglot`. Use `polyglot` when your project mixes several languages.
+
+In JavaScript or TypeScript (for example `cspell.config.mjs`), you can also pick a configuration from the `configs` dictionary exported by `@famiglio/cspell-config`:
+
+```js
+import { configs } from '@famiglio/cspell-config';
+
+export default configs['recommended-it'];
+```
+
+Subpath exports are also available for programmatic use:
+
+- `@famiglio/cspell-config/configs` — exports `configs`, `CSpellConfig`, and every named configuration.
+- `@famiglio/cspell-config/data` — exports `words`, `DICTIONARIES`, `dictionariesFor`, and the language/dictionary metadata.
+- `@famiglio/cspell-config/utils` — exports `defineConfig` and `DefineConfigOptions` to build custom multi-language configs.
 
 Then check the project:
 
@@ -99,9 +113,4 @@ Then add these settings to `.vscode/settings.json`:
 
 ## License
 
-This project is open-source software licensed under the [MIT License](https://github.com/famiglio/spellbook/blob/main/LICENSE).
-
-- **Author & Creator**: [Davide Di Criscito](https://github.com/dcdavidev)
-- **Copyright**: © 2026 Davide Di Criscito and contributors.
-
-For full license details and permissions, see the [LICENSE](https://github.com/famiglio/spellbook/blob/main/LICENSE) file.
+[MIT](./LICENSE)

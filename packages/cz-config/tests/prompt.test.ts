@@ -10,12 +10,21 @@ import {
 } from '@famiglio/shared-spells/commit-types';
 import { scopesArray } from '@famiglio/shared-spells/workspace-scopes';
 
-import config from '../src/index.js';
-import { prompt } from '../src/prompt.js';
+import configDefault, {
+  config,
+  prompt as rootPrompt,
+  THEME_COLOR_CODE as rootThemeColorCode,
+} from '../src/index.js';
+import promptDefault, { prompt, THEME_COLOR_CODE } from '../src/prompt.js';
 
 describe('@famiglio/cz-config (prompt)', () => {
-  it('is the default export of the package', () => {
+  it('exports the prompt configuration from root and prompt entry points', () => {
+    expect(configDefault).toBe(prompt);
     expect(config).toBe(prompt);
+    expect(rootPrompt).toBe(prompt);
+    expect(promptDefault).toBe(prompt);
+    expect(rootThemeColorCode).toBe(THEME_COLOR_CODE);
+    expect(THEME_COLOR_CODE).toBe('38;5;135');
   });
 
   it('offers every commit type, in the order of the definitions', () => {
@@ -43,21 +52,36 @@ describe('@famiglio/cz-config (prompt)', () => {
     }
   });
 
-  it('offers the workspace scopes, several at once', () => {
+  it('offers an isolated copy of the workspace scopes, without custom scopes', () => {
     expect(prompt.scopes).toEqual(scopesArray);
+    expect(prompt.scopes).not.toBe(scopesArray);
     expect(prompt.enableMultipleScopes).toBe(true);
     expect(prompt.scopeEnumSeparator).toBe(',');
+    expect(prompt.allowCustomScopes).toBe(false);
+    expect(prompt.allowEmptyScopes).toBe(true);
   });
 
-  it('uses the Commitlint header length', () => {
+  it('enforces Commitlint header, subject, and body length limits', () => {
     expect(prompt.maxHeaderLength).toBe(72);
+    expect(prompt.minSubjectLength).toBe(1);
+    expect(prompt.upperCaseSubject).toBe(false);
+    expect(prompt.breaklineNumber).toBe(100);
   });
 
   it('leaves the emoji out of the message by default', () => {
     expect(prompt.useEmoji).toBe(false);
   });
 
-  it('asks for breaking changes only for features and fixes', () => {
+  it('marks breaking changes with ! and asks for them on features and fixes', () => {
+    expect(prompt.markBreakingChangeMode).toBe(true);
     expect(prompt.allowBreakingChanges).toEqual(['feat', 'fix']);
+  });
+
+  it('offers standard issue closing and reference prefixes', () => {
+    expect(prompt.issuePrefixes?.map(({ value }) => value)).toEqual([
+      'Closes',
+      'Fixes',
+      'Refs',
+    ]);
   });
 });

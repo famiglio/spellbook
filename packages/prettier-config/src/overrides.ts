@@ -65,10 +65,16 @@ export const xmlOverride: OverrideEntry = {
 
 /**
  * File override configuring the INI parser (`prettier-plugin-ini`) for
- * EditorConfig files (`.editorconfig`), which use the INI syntax.
+ * EditorConfig files (`.editorconfig`), ang GitAttribute files which use the INI syntax.
  */
 export const editorconfigOverride: OverrideEntry = {
-  files: ['**/.editorconfig'],
+  files: [
+    '**/.editorconfig',
+    '**/.gitconfig',
+    '**/.gitconfig-*',
+    '**/*.gitconfig-*',
+    '**/*.gitconfig*',
+  ],
   options: {
     parser: 'ini',
   },

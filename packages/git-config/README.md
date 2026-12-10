@@ -1,0 +1,177 @@
+# @famiglio/git-config
+
+A shareable Git configuration for Git hooks and Git settings, providing sensible defaults for cross-platform development.
+
+## Installation
+
+```bash
+pnpm add @famiglio/git-config
+```
+
+## Files
+
+| File                                       | Description                                                                                |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| [.gitconfig](./.gitconfig)                 | Main Git configuration with aliases, sensible defaults, and platform-specific includes     |
+| [.gitconfig-linux](./.gitconfig-linux)     | Linux-specific settings (editor, credential cache)                                         |
+| [.gitconfig-macos](./.gitconfig-macos)     | macOS-specific settings (VS Code editor, Keychain credentials)                             |
+| [.gitconfig-windows](./.gitconfig-windows) | Windows-specific settings (VS Code editor, Git Credential Manager, symlinks)               |
+| [.gitattributes](./.gitattributes)         | Line ending normalization, language-aware diffs, binary file handling                      |
+| [.gitignore](./.gitignore)                 | Comprehensive global ignore patterns for macOS, Windows, Linux, editors, and build outputs |
+
+## Usage
+
+### As a Global Git Config
+
+```bash
+# Link the main config (includes platform-specific configs automatically)
+git config --global include.path "$(pnpm root --global)/@famiglio/git-config/.gitconfig"
+
+# Link gitattributes
+git config --global core.attributesFile "$(pnpm root --global)/@famiglio/git-config/.gitattributes"
+
+# Link global gitignore
+git config --global core.excludesFile "$(pnpm root --global)/@famiglio/git-config/.gitignore"
+```
+
+### As a Project-Local Config
+
+```bash
+# Copy or symlink files into your project
+ln -s node_modules/@famiglio/git-config/.gitconfig .gitconfig
+ln -s node_modules/@famiglio/git-config/.gitattributes .gitattributes
+ln -s node_modules/@famiglio/git-config/.gitignore .gitignore
+```
+
+Then add to your project's `.git/config`:
+
+```ini
+[include]
+path=.gitconfig
+
+[core]
+attributesFile=.gitattributes
+excludesFile=.gitignore
+```
+
+## Configuration Details
+
+### Main Configuration (`.gitconfig`)
+
+**User Settings**
+
+- `useConfigOnly = true` — Forces explicit `user.name` and `user.email` configuration (prevents Git from guessing)
+
+**Initialization**
+
+- `init.defaultBranch = main` — Sets default branch name for new repositories
+
+**Core Settings**
+
+- `core.autocrlf = input` — Converts CRLF to LF on commit, keeps LF on checkout
+- `core.safecrlf = warn` — Warns on mixed line endings
+- `core.filemode = false` — Ignores executable bit changes across filesystems
+- `core.quotepath = false` — Displays non-ASCII characters without escaping
+- `core.excludesfile = ~/.gitignore_global` — Global ignore file path
+
+**Pull & Fetch**
+
+- `pull.rebase = true` — Rebases local commits on top of fetched changes
+- `fetch.prune = true` — Removes stale remote-tracking branches
+- `fetch.pruneTags = true` — Removes stale tags
+
+**Push**
+
+- `push.autoSetupRemote = true` — Sets upstream tracking on first push
+- `push.default = simple` — Pushes only current branch to its upstream
+
+**Rebase**
+
+- `rebase.autoSquash = true` — Auto-reorders fixup!/squash! commits
+- `rebase.autoStash = true` — Auto-stashes before rebase
+
+**Merge & Diff**
+
+- `merge.conflictstyle = zdiff3` — Includes common ancestor in conflict markers
+- `diff.algorithm = histogram` — Cleaner diffs
+- `diff.colorMoved = default` — Highlights moved lines
+
+**Rerere**
+
+- `rerere.enabled = true` — Records and reuses conflict resolutions
+
+**Status**
+
+- `status.showUntrackedFiles = all` — Shows individual untracked files in new directories
+
+**Aliases**
+
+| Alias     | Command                    | Description                            |
+| --------- | -------------------------- | -------------------------------------- |
+| `st`      | `status -sb`               | Compact status with branch tracking    |
+| `co`      | `checkout`                 | Shorthand checkout                     |
+| `sw`      | `switch`                   | Shorthand switch                       |
+| `br`      | `branch -vv`               | Branches with upstream and last commit |
+| `cm`      | `commit -m`                | Commit with inline message             |
+| `amend`   | `commit --amend --no-edit` | Amend without changing message         |
+| `unstage` | `reset HEAD --`            | Unstage files                          |
+| `last`    | `log -1 HEAD --stat`       | Latest commit with stats               |
+| `lg`      | `log --graph --pretty=...` | Colorized commit graph                 |
+
+**Platform-Specific Includes** (auto-loaded via `includeIf`)
+
+- Windows (C:/, D:/) → `.gitconfig-windows`
+- macOS (/Users/) → `.gitconfig-macos`
+- Linux (/home/) → `.gitconfig-linux`
+
+**Local Overrides**
+
+- `~/.gitconfig.local` — For user.name, user.email, signing keys (untracked)
+
+### Linux (`.gitconfig-linux`)
+
+- Editor: `nano`
+- Credentials: `cache --timeout=3600` (1-hour in-memory cache)
+
+### macOS (`.gitconfig-macos`)
+
+- Editor: `code --wait` (VS Code)
+- Credentials: `osxkeychain` (native Keychain)
+
+### Windows (`.gitconfig-windows`)
+
+- Editor: `code --wait` (VS Code)
+- `core.fscache = true` — Filesystem caching for large repos
+- `core.symlinks = true` — Native symbolic links support
+- Credentials: `manager` (Git Credential Manager)
+
+### Git Attributes (`.gitattributes`)
+
+- **Default**: `text=auto eol=lf` — Normalizes to LF on all platforms
+- **Windows scripts**: `*.bat`, `*.cmd` → CRLF
+- **Language-aware diffs**: Python, Markdown, CSS, HTML, Bash
+- **SVG**: Text (diffable XML)
+- **Binary files**: Images, fonts, documents, audio/video, archives
+- **Lock files**: Marked `linguist-generated=true` for GitHub stats
+
+### Global Gitignore (`.gitignore`)
+
+Comprehensive patterns covering:
+
+- macOS system files (.DS_Store, .AppleDouble, etc.)
+- Windows/WSL (Thumbs.db, Zone.Identifier, shortcuts)
+- Linux (backup files, .fuse_hidden, .Trash)
+- Editors: VS Code, JetBrains, Vim/Neovim
+- Dependencies: node_modules, pnpm, yarn, .pnp
+- Environment & secrets: .env*, keys, certificates
+- Build outputs: dist, build, .next, .turbo, .vercel, etc.
+- Testing: coverage, playwright-report, test-results
+- Logs, runtime data, temporary files
+
+## Related Standards
+
+This package implements the [repository-baseline](https://github.com/famiglio/spellbook/tree/main/docs/standards/repository-baseline.md) standard (RB-8) for `.gitattributes` and follows the [dependencies](https://github.com/famiglio/spellbook/tree/main/docs/standards/dependencies.md) standard (DP-11) for lock file handling.
+
+## License
+
+[MIT](./LICENSE)
