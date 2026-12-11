@@ -46,7 +46,7 @@ Root configuration files set up the monorepo and affect all packages.
 - **Lock files tracked**: Never ignore `pnpm-lock.yaml` (RB-6).
 - **No generated files**: Never track `node_modules/`, `dist/`, `coverage/`, `*.tsbuildinfo`, `*.log`, `.DS_Store` (RB-7).
 - **LF line endings**: `.gitattributes` stores text with LF, marks binary (RB-8).
-- **EditorConfig**: `root = true`, from `@famiglio/editorconfig` (RB-9).
+- **EditorConfig**: `root = true`, from `@famiglio/ide-config` (RB-9, see `docs/standards/repository-baseline.local.md`).
 
 ## High-Risk Changes
 

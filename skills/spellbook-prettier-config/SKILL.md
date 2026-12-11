@@ -33,7 +33,7 @@ metadata:
 
 ## Rules
 
-- Keep `printWidth`, `tabWidth` and `endOfLine` unless the user asks: `@famiglio/editorconfig`, `@famiglio/vscode-config` and `@famiglio/ide-config` use the same values. The values are listed in [references/rules-and-plugins.md](references/rules-and-plugins.md).
+- Keep `printWidth`, `tabWidth` and `endOfLine` unless the user asks: the `.editorconfig` and the VS Code settings of `@famiglio/ide-config` use the same values. The values are listed in [references/rules-and-plugins.md](references/rules-and-plugins.md).
 - Never add a plugin after `prettier-plugin-tailwindcss`: it must be the last one, and `mergeConfigs` puts it there.
 - Format Prisma schemas with `prisma format`, not with a Prettier plugin.
 - In a project that also uses `@famiglio/eslint-plugin`, ESLint runs Prettier as a rule, so `eslint --fix` formats the files that ESLint lints.

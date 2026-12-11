@@ -17,7 +17,7 @@
 | `quoteProps`      | `'as-needed'` |
 | `proseWrap`       | `'preserve'`  |
 
-`printWidth`, `tabWidth`, `useTabs` and `endOfLine` match `@famiglio/editorconfig` and `@famiglio/vscode-config`, which `@famiglio/ide-config` ships together. Change them in all three, or in none.
+`printWidth`, `tabWidth`, `useTabs` and `endOfLine` match the `.editorconfig` and the VS Code settings of `@famiglio/ide-config`. Change them in all three, or in none.
 
 ## Built-in Plugins
 
