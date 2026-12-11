@@ -1,6 +1,6 @@
 {
   "name": "@famiglio/prettier-config",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "private": false,
   "description": "A shareable Prettier configuration with plugins for package.json, shell, TOML, XML, properties and EditorConfig files, and configs for Astro, Svelte, Tailwind CSS, SQL and nginx",
   "keywords": [

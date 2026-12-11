@@ -1,6 +1,6 @@
 {
   "name": "@famiglio/shared-spells",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "private": false,
   "description": "Shared building blocks for spellbook configs, such as standard ignore glob patterns",
   "keywords": [
