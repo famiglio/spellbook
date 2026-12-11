@@ -1,6 +1,6 @@
 # Architecture
 
-Spellbook is a pnpm workspace and Turborepo monorepo of 11 shareable `@famiglio/*` developer-experience packages and their companion agent skills. The root workspace consumes its own packages via `workspace:*`, so building `packages/*` compiles the exact linter, formatter, spell-check, and commit configurations that check this repository.
+Spellbook is a pnpm workspace and Turborepo monorepo of 9 shareable `@famiglio/*` developer-experience packages and their companion agent skills. The root workspace consumes its own packages via `workspace:*`, so building `packages/*` compiles the exact linter, formatter, spell-check, and commit configurations that check this repository.
 
 ## Repository layout
 
@@ -35,13 +35,11 @@ These 6 packages compile to `dist/` using `@famiglio/typescript-config` and run 
 
 ### Static, preset, and config packages
 
-These 5 packages ship configuration assets or presets directly without a build step:
+These 3 packages ship configuration assets or presets directly without a build step:
 
-- `@famiglio/editorconfig` — shareable `.editorconfig` file
 - `@famiglio/ide-config` — shareable `.editorconfig`, and `.vscode/settings.json` and `.vscode/extensions.json` in its `vscode/` folder
 - `@famiglio/git-config` — shareable `.gitignore`, `.gitattributes`, and OS-specific `.gitconfig*` files
 - `@famiglio/typescript-config` — `tsconfig` presets for Node.js, React, Next.js, Astro, SvelteKit, and Cloudflare Workers, verified with Vitest compile tests against both TypeScript 6 and TypeScript 7
-- `@famiglio/vscode-config` — shareable `.vscode/settings.json` and `.vscode/extensions.json`
 
 ## Build, quality, and test pipeline
 

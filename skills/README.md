@@ -11,11 +11,9 @@
 | `spellbook-cspell-config`     | `@famiglio/cspell-config`     | Configure CSpell, add project words and fix spelling problems.                  |
 | `spellbook-commitlint-config` | `@famiglio/commitlint-config` | Check Conventional Commits with workspace scopes, and write messages that pass. |
 | `spellbook-cz-config`         | `@famiglio/cz-config`         | Set up and customize the czg commit prompt.                                     |
-| `spellbook-editorconfig`      | `@famiglio/editorconfig`      | Add and update the `.editorconfig` file.                                        |
 | `spellbook-ide-config`        | `@famiglio/ide-config`        | Add and update `.editorconfig` and the `.vscode/` settings and recommendations. |
 | `spellbook-git-config`        | `@famiglio/git-config`        | Add and update the Git configuration, aliases, attributes and ignore patterns.  |
 | `spellbook-typescript-config` | `@famiglio/typescript-config` | Choose a `tsconfig` preset, and write code that its strict options accept.      |
-| `spellbook-vscode-config`     | `@famiglio/vscode-config`     | Add and update the `.vscode/` settings and extension recommendations.           |
 | `spellbook-shared-spells`     | `@famiglio/shared-spells`     | Use the shared ignores, import groups, commit types and workspace discovery.    |
 
 Each skill follows the [Agent Skills specification](https://agentskills.io/specification) and has its own folder:
