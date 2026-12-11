@@ -47,6 +47,7 @@
     "preview:packs": "turbo run preview:pack",
     "preview:updates:dependencies": "pnpm run .cmd:renovate --platform=local",
     "release:publish": "drpx",
+    "release:version": "changeset version && pnpm run fmt:fix",
     "review": "pnpm run .cmd:coderabbit:review",
     "review:committed": "pnpm run .cmd:coderabbit:review --committed",
     "review:uncommitted": "pnpm run .cmd:coderabbit:review --uncommitted",
