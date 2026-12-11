@@ -39,7 +39,7 @@
     "tamasfe.even-better-toml",
     "timonwong.shellcheck",
     "mrmlnc.vscode-json5",
-    "redhat.vscode-yaml"
+    "redhat.vscode-yaml",
 
     // Python (uncomment when the project uses Python)
     // "charliermarsh.ruff",
@@ -62,6 +62,6 @@
     "DavidAnson.vscode-markdownlint",
 
     // Shell scripts are linted by ESLint + ShellCheck and formatted by Prettier (prettier-plugin-sh)
-    "foxundermoon.shell-format"
-  ]
+    "foxundermoon.shell-format",
+  ],
 }

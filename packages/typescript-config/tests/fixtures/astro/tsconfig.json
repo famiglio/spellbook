@@ -1,3 +1,3 @@
 {
-  "extends": "@famiglio/typescript-config/check/astro.json"
+  "extends": "@famiglio/typescript-config/check/astro.json",
 }

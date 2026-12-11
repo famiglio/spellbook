@@ -69,6 +69,7 @@
     "@changesets/cli": "catalog:",
     "@commitlint/cli": "catalog:",
     "@commitlint/config-conventional": "catalog:",
+    "@eslint/json": "catalog:",
     "@famiglio/commitlint-config": "workspace:*",
     "@famiglio/cspell-config": "workspace:*",
     "@famiglio/cz-config": "workspace:*",

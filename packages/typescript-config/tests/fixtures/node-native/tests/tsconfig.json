@@ -1,6 +1,6 @@
 {
   "extends": [
     "@famiglio/typescript-config/check/node-native.json",
-    "@famiglio/typescript-config/test/node-test.json"
-  ]
+    "@famiglio/typescript-config/test/node-test.json",
+  ],
 }

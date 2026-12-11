@@ -362,6 +362,9 @@ importers:
       '@commitlint/config-conventional':
         specifier: 'catalog:'
         version: 21.3.0
+      '@eslint/json':
+        specifier: 'catalog:'
+        version: 2.1.2
       '@famiglio/commitlint-config':
         specifier: workspace:*
         version: link:packages/commitlint-config

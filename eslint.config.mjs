@@ -4,6 +4,7 @@
  */
 
 import { defineConfig, globalIgnores } from 'eslint/config';
+import jsonPlugin from '@eslint/json';
 import famiglio from '@famiglio/eslint-plugin';
 
 export default defineConfig([
@@ -20,12 +21,15 @@ export default defineConfig([
   {
     // The VS Code templates of vscode-config allow comments, as in .vscode/.
     files: [
+      '**/tsconfig*.json',
       'packages/vscode-config/{settings,extensions}.json',
       'skills/spellbook-vscode-config/assets/{settings,extensions}.json',
     ],
+    plugins: { json: jsonPlugin },
     language: 'json/jsonc',
     languageOptions: {
       allowTrailingCommas: true,
     },
+    extends: ['json/recommended'],
   },
 ]);
