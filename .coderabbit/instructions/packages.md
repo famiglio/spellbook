@@ -29,6 +29,7 @@ When a PR touches a package, add the corresponding label:
 - `@famiglio/editorconfig`
 - `@famiglio/eslint-plugin`
 - `@famiglio/git-config`
+- `@famiglio/ide-config`
 - `@famiglio/prettier-config`
 - `@famiglio/shared-spells`
 - `@famiglio/typescript-config`

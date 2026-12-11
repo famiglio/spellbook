@@ -1,0 +1,46 @@
+{
+  "name": "@famiglio/ide-config",
+  "version": "5.0.0",
+  "private": false,
+  "description": "Shareable EditorConfig file, VS Code settings and extension recommendations for the spellbook configs",
+  "keywords": [
+    "editorconfig",
+    "vscode",
+    "ide",
+    "editor",
+    "settings",
+    "extensions",
+    "configuration"
+  ],
+  "homepage": "https://github.com/famiglio/spellbook#readme",
+  "bugs": {
+    "url": "https://github.com/famiglio/spellbook/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/famiglio/spellbook.git",
+    "directory": "packages/ide-config"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Davide Di Criscito",
+    "email": "info@dcdavidev.me",
+    "url": "https://dcdavidev.me"
+  },
+  "exports": {
+    "./editorconfig": "./.editorconfig",
+    "./package.json": "./package.json",
+    "./vscode/extensions.json": "./vscode/extensions.json",
+    "./vscode/settings.json": "./vscode/settings.json"
+  },
+  "files": [
+    ".editorconfig",
+    "vscode"
+  ],
+  "scripts": {
+    "preview:pack": "npm pack --dry-run"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

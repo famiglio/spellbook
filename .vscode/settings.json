@@ -181,14 +181,18 @@
     {
       "fileMatch": [
         "packages/vscode-config/settings.json",
-        "skills/spellbook-vscode-config/settings.json",
+        "skills/spellbook-vscode-config/assets/settings.json",
+        "packages/ide-config/vscode/settings.json",
+        "skills/spellbook-ide-config/assets/vscode/settings.json",
       ],
       "url": "vscode://schemas/settings/folder",
     },
     {
       "fileMatch": [
         "packages/vscode-config/extensions.json",
-        "skills/spellbook-vscode-config/extensions.json",
+        "skills/spellbook-vscode-config/assets/extensions.json",
+        "packages/ide-config/vscode/extensions.json",
+        "skills/spellbook-ide-config/assets/vscode/extensions.json",
       ],
       "url": "vscode://schemas/extensions",
     },
@@ -205,8 +209,12 @@
     // Spellbook specific file associations
     "packages/vscode-config/extensions.json": "jsonc",
     "packages/vscode-config/settings.json": "jsonc",
-    "skills/spellbook-vscode-config/extensions.json": "jsonc",
-    "skills/spellbook-vscode-config/settings.json": "jsonc",
+    "skills/spellbook-vscode-config/assets/extensions.json": "jsonc",
+    "skills/spellbook-vscode-config/assets/settings.json": "jsonc",
+    "packages/ide-config/vscode/extensions.json": "jsonc",
+    "packages/ide-config/vscode/settings.json": "jsonc",
+    "skills/spellbook-ide-config/assets/vscode/extensions.json": "jsonc",
+    "skills/spellbook-ide-config/assets/vscode/settings.json": "jsonc",
   },
 
   // Hide Python bytecode caches
