@@ -50,13 +50,13 @@ If your account belongs to multiple organizations, select the active one with `c
 
 [`package.json`](../../package.json) provides wrapper scripts for local reviews:
 
-| Script                    | What it reviews                                                            |
-| ------------------------- | -------------------------------------------------------------------------- |
-| `pnpm review`             | Tracked changes: committed, staged, and unstaged against the base branch   |
-| `pnpm review:committed`   | Committed changes only                                                     |
-| `pnpm review:uncommitted` | Staged and unstaged tracked changes                                        |
-| `pnpm review:untracked`   | Uncommitted changes including untracked files                              |
-| `pnpm review:workspace`   | Every tracked file against the root commit (`scripts/review-workspace.ts`) |
+| Script                    | What it reviews                                                                                                |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `pnpm review`             | Tracked changes: committed, staged, and unstaged against the base branch                                       |
+| `pnpm review:committed`   | Committed changes only                                                                                         |
+| `pnpm review:uncommitted` | Staged and unstaged tracked changes                                                                            |
+| `pnpm review:untracked`   | Uncommitted changes including untracked files                                                                  |
+| `pnpm review:workspace`   | All changes since the root commit (`scripts/review-workspace.ts`); files unchanged since then are not reviewed |
 
 For a branch comparison against `main`, or for agent-readable NDJSON output:
 
