@@ -25,8 +25,8 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 
 /**
-A ruleset as the GitHub API returns it, with the fields this script reads.
-*/
+ * A ruleset as the GitHub API returns it, with the fields this script reads.
+ */
 export interface Ruleset {
   id: number;
   name: string;
@@ -38,16 +38,16 @@ export interface Ruleset {
 }
 
 /**
-A bypass actor entry in a ruleset configuration file.
-*/
+ * A bypass actor entry in a ruleset configuration file.
+ */
 export interface RulesetBypassActor {
   /**
-  The numeric actor ID, or null for role-wide actors.
-  */
+   * The numeric actor ID, or null for role-wide actors.
+   */
   actor_id?: number | null;
   /**
-  The actor category allowed to bypass the ruleset.
-  */
+   * The actor category allowed to bypass the ruleset.
+   */
   actor_type:
     | 'Integration'
     | 'OrganizationAdmin'
@@ -55,33 +55,33 @@ export interface RulesetBypassActor {
     | 'Team'
     | 'DeployKey';
   /**
-  When the actor may bypass the ruleset.
-  */
+   * When the actor may bypass the ruleset.
+   */
   bypass_mode?: 'always' | 'pull_request' | 'exempt';
 }
 
 /**
-A required status check entry in a ruleset rule.
-*/
+ * A required status check entry in a ruleset rule.
+ */
 export interface RulesetStatusCheck {
   /**
-  The status check context name reported by the check runner.
-  */
+   * The status check context name reported by the check runner.
+   */
   context: string;
   /**
-  The GitHub App integration ID, or null to allow any integration.
-  */
+   * The GitHub App integration ID, or null to allow any integration.
+   */
   integration_id?: number | null;
 }
 
 /**
-A rule entry in a ruleset configuration file.
-*/
+ * A rule entry in a ruleset configuration file.
+ */
 export type RulesetRule =
   | {
       /**
-      Rule without parameters.
-      */
+       * Rule without parameters.
+       */
       type:
         | 'creation'
         | 'update'
@@ -92,110 +92,110 @@ export type RulesetRule =
     }
   | {
       /**
-      Pull request rule.
-      */
+       * Pull request rule.
+       */
       type: 'pull_request';
       /**
-      Pull request review and merge settings.
-      */
+       * Pull request review and merge settings.
+       */
       parameters: {
         /**
-        Merge methods allowed by the ruleset.
-        */
+         * Merge methods allowed by the ruleset.
+         */
         allowed_merge_methods?: Array<'merge' | 'squash' | 'rebase'>;
         /**
-        Whether stale pull request reviews are dismissed on push.
-        */
+         * Whether stale pull request reviews are dismissed on push.
+         */
         dismiss_stale_reviews_on_push: boolean;
         /**
-        Whether review from a code owner is required.
-        */
+         * Whether review from a code owner is required.
+         */
         require_code_owner_review: boolean;
         /**
-        Whether approval from someone other than the last pusher is required.
-        */
+         * Whether approval from someone other than the last pusher is required.
+         */
         require_last_push_approval: boolean;
         /**
-        Minimum number of approving reviews required before merge.
-        */
+         * Minimum number of approving reviews required before merge.
+         */
         required_approving_review_count: number;
         /**
-        Whether all review threads must be resolved before merge.
-        */
+         * Whether all review threads must be resolved before merge.
+         */
         required_review_thread_resolution: boolean;
       };
     }
   | {
       /**
-      Required status checks rule.
-      */
+       * Required status checks rule.
+       */
       type: 'required_status_checks';
       /**
-      Required status check settings.
-      */
+       * Required status check settings.
+       */
       parameters: {
         /**
-        Whether status checks are skipped when creating a branch or tag.
-        */
+         * Whether status checks are skipped when creating a branch or tag.
+         */
         do_not_enforce_on_create?: boolean;
         /**
-        Status checks required before merging.
-        */
+         * Status checks required before merging.
+         */
         required_status_checks: RulesetStatusCheck[];
         /**
-        Whether branches must be up to date with the base branch before merging.
-        */
+         * Whether branches must be up to date with the base branch before merging.
+         */
         strict_required_status_checks_policy: boolean;
       };
     };
 
 /**
-The supported GitHub repository ruleset configuration file schema.
-*/
+ * The supported GitHub repository ruleset configuration file schema.
+ */
 export interface RulesetConfig {
   /**
-  Display name of the ruleset.
-  */
+   * Display name of the ruleset.
+   */
   name: string;
   /**
-  Target ref type of the ruleset.
-  */
+   * Target ref type of the ruleset.
+   */
   target: 'branch' | 'tag' | 'push';
   /**
-  Enforcement mode of the ruleset.
-  */
+   * Enforcement mode of the ruleset.
+   */
   enforcement: 'disabled' | 'active' | 'evaluate';
   /**
-  Optional ref targeting conditions.
-  */
+   * Optional ref targeting conditions.
+   */
   conditions?: {
     /**
-    Ref name include and exclude patterns.
-    */
+     * Ref name include and exclude patterns.
+     */
     ref_name?: {
       /**
-      Ref patterns included by the ruleset.
-      */
+       * Ref patterns included by the ruleset.
+       */
       include: string[];
       /**
-      Ref patterns excluded by the ruleset.
-      */
+       * Ref patterns excluded by the ruleset.
+       */
       exclude: string[];
     };
   };
   /**
-  Optional actors allowed to bypass the ruleset.
-  */
+   * Optional actors allowed to bypass the ruleset.
+   */
   bypass_actors?: RulesetBypassActor[];
   /**
-  Rules enforced by the ruleset.
-  */
+   * Rules enforced by the ruleset.
+   */
   rules: RulesetRule[];
 }
 
 /**
-A label to create or update.
-*/
+ * A label to create or update.
+ */
 export interface Label {
   name: string;
   color: string;
@@ -203,44 +203,44 @@ export interface Label {
 }
 
 /**
-Runs the GitHub CLI with arguments and an optional standard input, and
-returns the standard output.
-*/
+ * Runs the GitHub CLI with arguments and an optional standard input, and
+ * returns the standard output.
+ */
 export type Gh = (args: string[], input?: string) => string;
 
 /**
-What `applySettings` needs; the defaults call GitHub and print to the console.
-*/
+ * What `applySettings` needs; the defaults call GitHub and print to the console.
+ */
 export interface SettingsOptions {
   /**
-  Only show the changes.
-  */
+   * Only show the changes.
+   */
   isDryRun?: boolean;
   /**
-  The runner of the GitHub CLI.
-  */
+   * The runner of the GitHub CLI.
+   */
   run?: Gh;
   /**
-  The runner of Git, for the local checkout.
-  */
+   * The runner of Git, for the local checkout.
+   */
   git?: Gh;
   /**
-  The ruleset file to apply.
-  */
+   * The ruleset file to apply.
+   */
   rulesetFile?: string;
   /**
-  Prints progress.
-  */
+   * Prints progress.
+   */
   log?: (message: string) => void;
   /**
-  Prints a warning.
-  */
+   * Prints a warning.
+   */
   warn?: (message: string) => void;
 }
 
 /**
-The ruleset file, relative to the project root.
-*/
+ * The ruleset file, relative to the project root.
+ */
 export const RULESET_FILE = path.join(
   '.github',
   'rulesets',
@@ -248,9 +248,9 @@ export const RULESET_FILE = path.join(
 );
 
 /**
-The labels that Renovate (`dependencies`) and the issue workflow (`blocked`,
-IW-2) use.
-*/
+ * The labels that Renovate (`dependencies`) and the issue workflow (`blocked`,
+ * IW-2) use.
+ */
 export const LABELS: Label[] = [
   {
     name: 'dependencies',
@@ -265,10 +265,10 @@ export const LABELS: Label[] = [
 ];
 
 /**
-Squash merges only (BP-3), titled with the pull request title, which
-Commitlint checks (CM-9). The commit body lists the commit messages: a pull
-request description can have lines longer than CM-5 allows.
-*/
+ * Squash merges only (BP-3), titled with the pull request title, which
+ * Commitlint checks (CM-9). The commit body lists the commit messages: a pull
+ * request description can have lines longer than CM-5 allows.
+ */
 export const MERGE_OPTIONS = {
   allow_squash_merge: true,
   allow_merge_commit: false,
@@ -280,9 +280,9 @@ export const MERGE_OPTIONS = {
 };
 
 /**
-Secret scanning, and push protection, which blocks a push that holds a
-secret (SC-1, SC-11). Free on a public repository.
-*/
+ * Secret scanning, and push protection, which blocks a push that holds a
+ * secret (SC-1, SC-11). Free on a public repository.
+ */
 export const SECURITY_AND_ANALYSIS = {
   security_and_analysis: {
     secret_scanning: { status: 'enabled' },
@@ -291,9 +291,9 @@ export const SECURITY_AND_ANALYSIS = {
 };
 
 /**
-The CodeQL default setup, which scans every language that GitHub finds in
-the repository (CI-15). Free on a public repository.
-*/
+ * The CodeQL default setup, which scans every language that GitHub finds in
+ * the repository (CI-15). Free on a public repository.
+ */
 export const CODE_SCANNING_DEFAULT_SETUP = {
   state: 'configured',
   query_suite: 'default',
@@ -351,10 +351,21 @@ const PARAMETERLESS_RULE_TYPES = [
 ] as const;
 
 /**
-Checks whether a value is a plain JSON object.
-@param value The value to check.
-@returns Whether `value` is a plain object.
-*/
+ * Reads a property from an index-signature record safely under `noPropertyAccessFromIndexSignature`.
+ *
+ * @param obj - Source object.
+ * @param key - Property key to read.
+ * @returns The property value, or undefined if absent.
+ */
+function getProp(obj: Record<string, unknown>, key: string): unknown {
+  return obj[key];
+}
+
+/**
+ * Checks whether a value is a plain JSON object.
+ * @param value The value to check.
+ * @returns Whether `value` is a plain object.
+ */
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
     return false;
@@ -364,22 +375,22 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
 }
 
 /**
-Checks whether a value is an array.
-@param value The value to check.
-@returns Whether `value` is an array.
-*/
+ * Checks whether a value is an array.
+ * @param value The value to check.
+ * @returns Whether `value` is an array.
+ */
 function isUnknownArray(value: unknown): value is readonly unknown[] {
   return Array.isArray(value);
 }
 
 /**
-Validates that a value is a plain object containing only allowed keys.
-@param value The value to validate.
-@param location Label describing the object's path in the ruleset.
-@param allowedKeys Keys permitted at this level.
-@param rulesetFile Path to the ruleset file, for error messages.
-@returns The validated object.
-*/
+ * Validates that a value is a plain object containing only allowed keys.
+ * @param value The value to validate.
+ * @param location Label describing the object's path in the ruleset.
+ * @param allowedKeys Keys permitted at this level.
+ * @param rulesetFile Path to the ruleset file, for error messages.
+ * @returns The validated object.
+ */
 function expectPlainObject(
   value: unknown,
   location: string,
@@ -402,12 +413,12 @@ function expectPlainObject(
 }
 
 /**
-Validates that a value is a non-empty trimmed string.
-@param value The value to validate.
-@param field Field path for error messages.
-@param rulesetFile Path to the ruleset file.
-@returns The validated string.
-*/
+ * Validates that a value is a non-empty trimmed string.
+ * @param value The value to validate.
+ * @param field Field path for error messages.
+ * @param rulesetFile Path to the ruleset file.
+ * @returns The validated string.
+ */
 function expectNonEmptyString(
   value: unknown,
   field: string,
@@ -422,11 +433,11 @@ function expectNonEmptyString(
 }
 
 /**
-Asserts that a value is a boolean.
-@param value The value to validate.
-@param field Field path for error messages.
-@param rulesetFile Path to the ruleset file.
-*/
+ * Asserts that a value is a boolean.
+ * @param value The value to validate.
+ * @param field Field path for error messages.
+ * @param rulesetFile Path to the ruleset file.
+ */
 function assertBoolean(
   value: unknown,
   field: string,
@@ -440,31 +451,31 @@ function assertBoolean(
 }
 
 /**
-Reads a validated boolean field.
-@param obj Parent object holding the field.
-@param key Property name to read.
-@param field Full field path for error messages.
-@param rulesetFile Path to the ruleset file.
-@returns True when the field value is `true`, otherwise `false`.
-*/
+ * Reads a validated boolean field.
+ * @param obj Parent object holding the field.
+ * @param key Property name to read.
+ * @param field Full field path for error messages.
+ * @param rulesetFile Path to the ruleset file.
+ * @returns True when the field value is `true`, otherwise `false`.
+ */
 function isTrueFlag(
   obj: Record<string, unknown>,
   key: string,
   field: string,
   rulesetFile: string,
 ): boolean {
-  const value = obj[key];
+  const value = getProp(obj, key);
   assertBoolean(value, field, rulesetFile);
   return value;
 }
 
 /**
-Validates that a value is a non-negative safe integer.
-@param value The value to validate.
-@param field Field path for error messages.
-@param rulesetFile Path to the ruleset file.
-@returns The validated integer.
-*/
+ * Validates that a value is a non-negative safe integer.
+ * @param value The value to validate.
+ * @param field Field path for error messages.
+ * @param rulesetFile Path to the ruleset file.
+ * @returns The validated integer.
+ */
 function expectNonNegativeInt(
   value: unknown,
   field: string,
@@ -479,12 +490,12 @@ function expectNonNegativeInt(
 }
 
 /**
-Validates that a value is `null` or a non-negative safe integer.
-@param value The value to validate.
-@param field Field path for error messages.
-@param rulesetFile Path to the ruleset file.
-@returns The validated integer or `null`.
-*/
+ * Validates that a value is `null` or a non-negative safe integer.
+ * @param value The value to validate.
+ * @param field Field path for error messages.
+ * @param rulesetFile Path to the ruleset file.
+ * @returns The validated integer or `null`.
+ */
 function expectNullableNonNegativeInt(
   value: unknown,
   field: string,
@@ -502,13 +513,13 @@ function expectNullableNonNegativeInt(
 }
 
 /**
-Validates that a value matches one of the allowed string literals.
-@param value The value to validate.
-@param allowed Allowed literal values.
-@param field Field path for error messages.
-@param rulesetFile Path to the ruleset file.
-@returns The matching literal value.
-*/
+ * Validates that a value matches one of the allowed string literals.
+ * @param value The value to validate.
+ * @param allowed Allowed literal values.
+ * @param field Field path for error messages.
+ * @param rulesetFile Path to the ruleset file.
+ * @returns The matching literal value.
+ */
 function expectLiteral<T extends string>(
   value: unknown,
   allowed: readonly T[],
@@ -525,12 +536,12 @@ function expectLiteral<T extends string>(
 }
 
 /**
-Validates that a value is an array of non-empty strings.
-@param value The value to validate.
-@param field Field path for error messages.
-@param rulesetFile Path to the ruleset file.
-@returns The validated string array.
-*/
+ * Validates that a value is an array of non-empty strings.
+ * @param value The value to validate.
+ * @param field Field path for error messages.
+ * @param rulesetFile Path to the ruleset file.
+ * @returns The validated string array.
+ */
 function expectStringArray(
   value: unknown,
   field: string,
@@ -547,11 +558,11 @@ function expectStringArray(
 }
 
 /**
-Validates the `conditions` section of a ruleset configuration.
-@param raw Raw `conditions` value.
-@param rulesetFile Path to the ruleset file.
-@returns The validated conditions object.
-*/
+ * Validates the `conditions` section of a ruleset configuration.
+ * @param raw Raw `conditions` value.
+ * @param rulesetFile Path to the ruleset file.
+ * @returns The validated conditions object.
+ */
 function parseConditions(
   raw: unknown,
   rulesetFile: string,
@@ -562,11 +573,12 @@ function parseConditions(
     RULESET_CONDITIONS_KEYS,
     rulesetFile,
   );
-  if (obj.ref_name === undefined) {
+  const rawRefName = getProp(obj, 'ref_name');
+  if (rawRefName === undefined) {
     return {};
   }
   const refName = expectPlainObject(
-    obj.ref_name,
+    rawRefName,
     'conditions.ref_name',
     RULESET_REF_NAME_KEYS,
     rulesetFile,
@@ -574,12 +586,12 @@ function parseConditions(
   return {
     ref_name: {
       include: expectStringArray(
-        refName.include,
+        getProp(refName, 'include'),
         'conditions.ref_name.include',
         rulesetFile,
       ),
       exclude: expectStringArray(
-        refName.exclude,
+        getProp(refName, 'exclude'),
         'conditions.ref_name.exclude',
         rulesetFile,
       ),
@@ -588,11 +600,11 @@ function parseConditions(
 }
 
 /**
-Validates the `bypass_actors` list of a ruleset configuration.
-@param raw Raw `bypass_actors` value.
-@param rulesetFile Path to the ruleset file.
-@returns The validated bypass actors.
-*/
+ * Validates the `bypass_actors` list of a ruleset configuration.
+ * @param raw Raw `bypass_actors` value.
+ * @param rulesetFile Path to the ruleset file.
+ * @returns The validated bypass actors.
+ */
 function parseBypassActors(
   raw: unknown,
   rulesetFile: string,
@@ -611,24 +623,26 @@ function parseBypassActors(
       rulesetFile,
     );
     const actorType = expectLiteral(
-      obj.actor_type,
+      getProp(obj, 'actor_type'),
       ACTOR_TYPES,
       `${location}.actor_type`,
       rulesetFile,
     );
+    const rawActorId = getProp(obj, 'actor_id');
     const actorId =
-      obj.actor_id === undefined
+      rawActorId === undefined
         ? undefined
         : expectNullableNonNegativeInt(
-            obj.actor_id,
+            rawActorId,
             `${location}.actor_id`,
             rulesetFile,
           );
+    const rawBypassMode = getProp(obj, 'bypass_mode');
     const bypassMode =
-      obj.bypass_mode === undefined
+      rawBypassMode === undefined
         ? undefined
         : expectLiteral(
-            obj.bypass_mode,
+            rawBypassMode,
             BYPASS_MODES,
             `${location}.bypass_mode`,
             rulesetFile,
@@ -642,12 +656,12 @@ function parseBypassActors(
 }
 
 /**
-Validates a `pull_request` ruleset rule.
-@param rawParams Raw `parameters` value.
-@param location Rule path for error messages.
-@param rulesetFile Path to the ruleset file.
-@returns The validated pull request rule.
-*/
+ * Validates a `pull_request` ruleset rule.
+ * @param rawParams Raw `parameters` value.
+ * @param location Rule path for error messages.
+ * @param rulesetFile Path to the ruleset file.
+ * @returns The validated pull request rule.
+ */
 function parsePullRequestRule(
   rawParams: unknown,
   location: string,
@@ -660,16 +674,14 @@ function parsePullRequestRule(
     rulesetFile,
   );
   let allowedMergeMethods: Array<'merge' | 'squash' | 'rebase'> | undefined;
-  if (params.allowed_merge_methods !== undefined) {
-    if (
-      !isUnknownArray(params.allowed_merge_methods) ||
-      params.allowed_merge_methods.length === 0
-    ) {
+  const rawMergeMethods = getProp(params, 'allowed_merge_methods');
+  if (rawMergeMethods !== undefined) {
+    if (!isUnknownArray(rawMergeMethods) || rawMergeMethods.length === 0) {
       throw new Error(
         `Ruleset file "${rulesetFile}": "${location}.parameters.allowed_merge_methods" must be a non-empty array.`,
       );
     }
-    allowedMergeMethods = params.allowed_merge_methods.map((method, idx) =>
+    allowedMergeMethods = rawMergeMethods.map((method, idx) =>
       expectLiteral(
         method,
         MERGE_METHODS,
@@ -703,7 +715,7 @@ function parsePullRequestRule(
         rulesetFile,
       ),
       required_approving_review_count: expectNonNegativeInt(
-        params.required_approving_review_count,
+        getProp(params, 'required_approving_review_count'),
         `${location}.parameters.required_approving_review_count`,
         rulesetFile,
       ),
@@ -718,12 +730,12 @@ function parsePullRequestRule(
 }
 
 /**
-Validates a `required_status_checks` ruleset rule.
-@param rawParams Raw `parameters` value.
-@param location Rule path for error messages.
-@param rulesetFile Path to the ruleset file.
-@returns The validated status checks rule.
-*/
+ * Validates a `required_status_checks` ruleset rule.
+ * @param rawParams Raw `parameters` value.
+ * @param location Rule path for error messages.
+ * @param rulesetFile Path to the ruleset file.
+ * @returns The validated status checks rule.
+ */
 function parseStatusChecksRule(
   rawParams: unknown,
   location: string,
@@ -736,7 +748,7 @@ function parseStatusChecksRule(
     rulesetFile,
   );
   const doNotEnforceOnCreate =
-    params.do_not_enforce_on_create === undefined
+    getProp(params, 'do_not_enforce_on_create') === undefined
       ? undefined
       : isTrueFlag(
           params,
@@ -744,38 +756,38 @@ function parseStatusChecksRule(
           `${location}.parameters.do_not_enforce_on_create`,
           rulesetFile,
         );
-  if (!isUnknownArray(params.required_status_checks)) {
+  const rawChecks = getProp(params, 'required_status_checks');
+  if (!isUnknownArray(rawChecks)) {
     throw new TypeError(
       `Ruleset file "${rulesetFile}": "${location}.parameters.required_status_checks" must be an array.`,
     );
   }
-  const checks: RulesetStatusCheck[] = params.required_status_checks.map(
-    (entry, idx) => {
-      const checkLocation = `${location}.parameters.required_status_checks[${idx}]`;
-      const checkObj = expectPlainObject(
-        entry,
-        checkLocation,
-        STATUS_CHECK_ITEM_KEYS,
+  const checks: RulesetStatusCheck[] = rawChecks.map((entry, idx) => {
+    const checkLocation = `${location}.parameters.required_status_checks[${idx}]`;
+    const checkObj = expectPlainObject(
+      entry,
+      checkLocation,
+      STATUS_CHECK_ITEM_KEYS,
+      rulesetFile,
+    );
+    const rawIntegrationId = getProp(checkObj, 'integration_id');
+    const integrationId =
+      rawIntegrationId === undefined
+        ? undefined
+        : expectNullableNonNegativeInt(
+            rawIntegrationId,
+            `${checkLocation}.integration_id`,
+            rulesetFile,
+          );
+    return {
+      context: expectNonEmptyString(
+        getProp(checkObj, 'context'),
+        `${checkLocation}.context`,
         rulesetFile,
-      );
-      const integrationId =
-        checkObj.integration_id === undefined
-          ? undefined
-          : expectNullableNonNegativeInt(
-              checkObj.integration_id,
-              `${checkLocation}.integration_id`,
-              rulesetFile,
-            );
-      return {
-        context: expectNonEmptyString(
-          checkObj.context,
-          `${checkLocation}.context`,
-          rulesetFile,
-        ),
-        ...(integrationId !== undefined && { integration_id: integrationId }),
-      };
-    },
-  );
+      ),
+      ...(integrationId !== undefined && { integration_id: integrationId }),
+    };
+  });
   return {
     type: 'required_status_checks',
     parameters: {
@@ -794,11 +806,11 @@ function parseStatusChecksRule(
 }
 
 /**
-Validates the `rules` array of a ruleset configuration.
-@param raw Raw `rules` value.
-@param rulesetFile Path to the ruleset file.
-@returns The validated rules array.
-*/
+ * Validates the `rules` array of a ruleset configuration.
+ * @param raw Raw `rules` value.
+ * @param rulesetFile Path to the ruleset file.
+ * @returns The validated rules array.
+ */
 function parseRules(raw: unknown, rulesetFile: string): RulesetRule[] {
   if (!isUnknownArray(raw)) {
     throw new TypeError(
@@ -813,22 +825,24 @@ function parseRules(raw: unknown, rulesetFile: string): RulesetRule[] {
       RULESET_RULE_KEYS,
       rulesetFile,
     );
+    const ruleType = getProp(obj, 'type');
+    const ruleParams = getProp(obj, 'parameters');
     const simpleType = PARAMETERLESS_RULE_TYPES.find(
-      (candidate) => candidate === obj.type,
+      (candidate) => candidate === ruleType,
     );
     if (simpleType !== undefined) {
-      if (obj.parameters !== undefined) {
+      if (ruleParams !== undefined) {
         throw new Error(
           `Ruleset file "${rulesetFile}": "${location}.parameters" is not allowed for rule type "${simpleType}".`,
         );
       }
       return { type: simpleType };
     }
-    if (obj.type === 'pull_request') {
-      return parsePullRequestRule(obj.parameters, location, rulesetFile);
+    if (ruleType === 'pull_request') {
+      return parsePullRequestRule(ruleParams, location, rulesetFile);
     }
-    if (obj.type === 'required_status_checks') {
-      return parseStatusChecksRule(obj.parameters, location, rulesetFile);
+    if (ruleType === 'required_status_checks') {
+      return parseStatusChecksRule(ruleParams, location, rulesetFile);
     }
     throw new Error(
       `Ruleset file "${rulesetFile}": unsupported rule type at "${location}.type".`,
@@ -853,26 +867,33 @@ export function parseRulesetConfig(
     RULESET_TOP_LEVEL_KEYS,
     rulesetFile,
   );
+  const rawConditions = getProp(obj, 'conditions');
   const conditions =
-    obj.conditions === undefined
+    rawConditions === undefined
       ? undefined
-      : parseConditions(obj.conditions, rulesetFile);
+      : parseConditions(rawConditions, rulesetFile);
+  const rawBypassActors = getProp(obj, 'bypass_actors');
   const bypassActors =
-    obj.bypass_actors === undefined
+    rawBypassActors === undefined
       ? undefined
-      : parseBypassActors(obj.bypass_actors, rulesetFile);
+      : parseBypassActors(rawBypassActors, rulesetFile);
   return {
-    name: expectNonEmptyString(obj.name, 'name', rulesetFile),
-    target: expectLiteral(obj.target, TARGET_VALUES, 'target', rulesetFile),
+    name: expectNonEmptyString(getProp(obj, 'name'), 'name', rulesetFile),
+    target: expectLiteral(
+      getProp(obj, 'target'),
+      TARGET_VALUES,
+      'target',
+      rulesetFile,
+    ),
     enforcement: expectLiteral(
-      obj.enforcement,
+      getProp(obj, 'enforcement'),
       ENFORCEMENT_VALUES,
       'enforcement',
       rulesetFile,
     ),
     ...(conditions !== undefined && { conditions }),
     ...(bypassActors !== undefined && { bypass_actors: bypassActors }),
-    rules: parseRules(obj.rules, rulesetFile),
+    rules: parseRules(getProp(obj, 'rules'), rulesetFile),
   };
 }
 
@@ -985,6 +1006,9 @@ export function findRuleset(
     );
   }
   const [match] = matches;
+  if (!match) {
+    return undefined;
+  }
   const include = match.conditions?.ref_name?.include ?? [];
   const exclude = match.conditions?.ref_name?.exclude ?? [];
   const targetsOnlyDefaultBranch =
