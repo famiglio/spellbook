@@ -19,9 +19,6 @@ export default mergeConfigs(spellbook, {
       ...overrides.jsonc,
       files: [
         ...overrides.jsonc.files,
-        'packages/vscode-config/settings.json',
-        'packages/vscode-config/extensions.json',
-        'skills/spellbook-vscode-config/assets/*.json',
         'packages/ide-config/vscode/*.json',
         'skills/spellbook-ide-config/assets/vscode/*.json',
       ],
