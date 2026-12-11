@@ -46,10 +46,10 @@
     // "ms-python.python",
     // "ms-python.vscode-pylance",
     // "ms-python.debugpy",
-    // "ms-python.vscode-python-envs"
+    // "ms-python.vscode-python-envs",
 
     // Rust (uncomment when the project uses Rust)
-    // "rust-lang.rust-analyzer"
+    // "rust-lang.rust-analyzer",
 
     // Go (uncomment when the project uses Go)
     // "golang.go",
