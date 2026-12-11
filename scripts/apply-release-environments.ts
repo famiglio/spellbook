@@ -52,7 +52,8 @@ function gh(args: string[], input?: string): string {
 }
 
 /**
- * Lets only the default branch deploy to an environment.
+ * Lets only the default branch deploy to an environment: removes every other
+ * branch or tag policy, such as `*`, then adds the default branch when it is missing.
  * @param repo The repository, as `owner/name`.
  * @param environment The environment name.
  * @param branch The default branch.
@@ -62,25 +63,41 @@ function limitToBranch(
   environment: string,
   branch: string,
 ): void {
-  const names = gh([
+  const policiesPath = `repos/${repo}/environments/${environment}/deployment-branch-policies`;
+  const policies = gh([
     'api',
-    `repos/${repo}/environments/${environment}/deployment-branch-policies`,
+    '--paginate',
+    policiesPath,
     '--jq',
-    '.branch_policies[].name',
+    '.branch_policies[] | [.id, .name, .type] | @tsv',
   ])
     .split('\n')
-    .filter((name) => name !== '');
-  if (!names.includes(branch)) {
+    .filter((line) => line !== '')
+    .map((line) => {
+      const [id = '', name = '', type = ''] = line.split('\t', 3);
+      return { id, name, type };
+    });
+
+  let hasBranch = false;
+  for (const policy of policies) {
+    if (policy.name === branch && policy.type === 'branch') {
+      hasBranch = true;
+      continue;
+    }
+    gh([
+      'api',
+      '--method',
+      'DELETE',
+      `${policiesPath}/${policy.id}`,
+      '--silent',
+    ]);
+    console.log(
+      `  Removed the ${policy.type} policy ${policy.name} from ${environment}`,
+    );
+  }
+  if (!hasBranch) {
     gh(
-      [
-        'api',
-        '--method',
-        'POST',
-        `repos/${repo}/environments/${environment}/deployment-branch-policies`,
-        '--silent',
-        '--input',
-        '-',
-      ],
+      ['api', '--method', 'POST', policiesPath, '--silent', '--input', '-'],
       JSON.stringify({ name: branch, type: 'branch' }),
     );
   }
