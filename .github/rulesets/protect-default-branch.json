@@ -55,6 +55,10 @@
             "integration_id": 15368
           },
           {
+            "context": "Code tests and coverage",
+            "integration_id": 15368
+          },
+          {
             "context": "Validate Configs",
             "integration_id": 15368
           },
