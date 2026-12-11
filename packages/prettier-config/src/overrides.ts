@@ -25,6 +25,7 @@ export const czrcOverride: OverrideEntry = {
 export const jsoncOverride: OverrideEntry = {
   files: ['*.jsonc', 'tsconfig*.json', '.vscode/*.json'],
   options: {
+    parser: 'jsonc',
     trailingComma: 'all',
   },
 };

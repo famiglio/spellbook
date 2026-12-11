@@ -6,7 +6,6 @@
 import spellbook, {
   mergeConfigs,
   overrides,
-  // overrides,
   // plugins,
 } from '@famiglio/prettier-config';
 
