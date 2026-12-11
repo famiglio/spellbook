@@ -27,7 +27,7 @@ Changes to tooling configuration affect every commit and every project created f
 
 ## Rules
 
-- **Shared configs first**: Extend `@famiglio/eslint-config`, `@famiglio/prettier-config`, `@famiglio/cspell-config`, `@famiglio/typescript-config` presets. Put project changes after (QC-3).
+- **Shared configs first**: Extend `@famiglio/prettier-config`, `@famiglio/cspell-config`, `@famiglio/typescript-config` presets. Put project changes after (QC-3).
 - **No TypeScript 7 for ESLint**: Use TypeScript 6 until `typescript-eslint` supports TS 7 (QC-5).
 - **Lock file with every manifest change**: `DP-2`. Run `pnpm install --frozen-lockfile` in CI.
 - **Catalog for shared versions**: Use `catalog:` in `pnpm-workspace.yaml` (DP-4, MR-2).

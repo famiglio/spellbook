@@ -3,7 +3,7 @@
 /**
  * @file Validates Agent Skill directories against the Agent Skills specification.
  *
- * Usage: `node scripts/validate-skill.ts [file|dir|glob]* [--ignore-pattern <pattern>]`
+ * Usage: `node scripts/validate-skills.ts [file|dir|glob]* [--ignore-pattern <pattern>]`
  */
 
 import {

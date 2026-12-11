@@ -23,9 +23,9 @@ export const czrcOverride: OverrideEntry = {
  * File override for JSON with Comments (`.jsonc`) files to disable trailing commas.
  */
 export const jsoncOverride: OverrideEntry = {
-  files: '*.jsonc',
+  files: ['*.jsonc', 'tsconfig*.json', '.vscode/*.json'],
   options: {
-    trailingComma: 'none',
+    trailingComma: 'all',
   },
 };
 
@@ -68,7 +68,7 @@ export const xmlOverride: OverrideEntry = {
  * EditorConfig files (`.editorconfig`), ang GitAttribute files which use the INI syntax.
  */
 export const editorconfigOverride: OverrideEntry = {
-  files: ['**/.editorconfig', '**/*.gitconfig*'],
+  files: ['**/.editorconfig'],
   options: {
     parser: 'ini',
   },

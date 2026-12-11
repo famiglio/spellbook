@@ -52,11 +52,14 @@ jobs:
       - name: Audit dependencies for high-severity advisories
         run: pnpm audit:dependencies
 
-      - name: Lint and format files
-        run: pnpm lint+fmt:check
+      - name: Lint check
+        run: eslint --no-warn-ignored .
 
-      - name: Lint TypeScript types
+      - name: Format check
+        run: pnpm fmt:check
+
+      - name: Lint TypeScript types (no emit)
         run: pnpm lint:types
 
-      - name: Check spelling with CSpell
+      - name: Check spelling
         run: pnpm lint:spelling

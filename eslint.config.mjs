@@ -24,5 +24,8 @@ export default defineConfig([
       'skills/spellbook-vscode-config/assets/{settings,extensions}.json',
     ],
     language: 'json/jsonc',
+    languageOptions: {
+      allowTrailingCommas: true,
+    },
   },
 ]);

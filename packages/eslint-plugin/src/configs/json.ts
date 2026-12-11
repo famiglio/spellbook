@@ -36,6 +36,9 @@ export const json: Linter.Config[] = defineConfig([
     files: ['**/*.jsonc', '**/tsconfig*.json', '**/.vscode/*.json'],
     plugins: { json: jsonPlugin },
     language: 'json/jsonc',
+    languageOptions: {
+      allowTrailingCommas: true,
+    },
     extends: ['json/recommended'],
   },
   // JSON5, which also allows trailing commas, single quotes and unquoted keys.

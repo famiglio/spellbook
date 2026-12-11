@@ -5,6 +5,7 @@
 
 import spellbook, {
   mergeConfigs,
+  overrides,
   // overrides,
   // plugins,
 } from '@famiglio/prettier-config';
@@ -14,5 +15,20 @@ import spellbook, {
  */
 export default mergeConfigs(spellbook, {
   // plugins: [plugins.astro],
-  // overrides: [overrides.astro],
+  overrides: [
+    {
+      ...overrides.jsonc,
+      files: [
+        ...overrides.jsonc.files,
+        'packages/vscode-config/settings.json',
+        'packages/vscode-config/extensions.json',
+        'skills/spellbook-vscode-config/assets/*.json',
+      ],
+      options: {
+        ...overrides.jsonc.options,
+        parser: 'jsonc',
+        trailingComma: 'all',
+      },
+    },
+  ],
 });

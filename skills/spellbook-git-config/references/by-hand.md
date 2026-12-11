@@ -48,10 +48,12 @@ Best for: teams, CI/CD, ensuring everyone uses the same settings.
 # 1. Install as dev dependency
 pnpm add -D @famiglio/git-config
 
-# 2. Symlink files into project root (keeps updates in sync)
+# 2. Symlink .gitconfig, copy .gitattributes and .gitignore into project root
+# (.gitconfig symlink keeps updates in sync; the copied files exist as real
+# files in a fresh clone, before dependencies are installed)
 ln -s node_modules/@famiglio/git-config/.gitconfig .gitconfig
-ln -s node_modules/@famiglio/git-config/.gitattributes .gitattributes
-ln -s node_modules/@famiglio/git-config/.gitignore .gitignore
+cp node_modules/@famiglio/git-config/.gitattributes .gitattributes
+cp node_modules/@famiglio/git-config/.gitignore .gitignore
 
 # 3. Add to project's .git/config
 cat >> .git/config << 'EOF'
@@ -63,17 +65,16 @@ attributesFile=.gitattributes
 excludesFile=.gitignore
 EOF
 
-# 4. Commit the symlinks and .git/config
+# 4. Commit the files and .git/config
 git add .gitconfig .gitattributes .gitignore .git/config
 git commit -m "chore(git): add shared git-config from @famiglio/git-config"
 ```
 
-**Alternative: Copy instead of symlink**
+**Alternative: Copy `.gitconfig` instead of symlinking**
 
 ```sh
 cp node_modules/@famiglio/git-config/.gitconfig .gitconfig
-cp node_modules/@famiglio/git-config/.gitattributes .gitattributes
-cp node_modules/@famiglio/git-config/.gitignore .gitignore
+# .gitattributes and .gitignore are copied as above either way
 # Then add to .git/config as above
 ```
 
@@ -101,11 +102,16 @@ pnpm up -g @famiglio/git-config
 # No re-linking needed; paths stay the same
 ```
 
-### Project-Local (symlinked)
+### Project-Local (symlinked `.gitconfig`)
 
 ```sh
 pnpm up @famiglio/git-config
-# Symlinks automatically point to new version
+# The .gitconfig symlink automatically points to the new version;
+# re-copy the other two files:
+cp node_modules/@famiglio/git-config/.gitattributes .gitattributes
+cp node_modules/@famiglio/git-config/.gitignore .gitignore
+git add .gitattributes .gitignore
+git commit -m "chore(git): update @famiglio/git-config"
 ```
 
 ### Project-Local (copied)

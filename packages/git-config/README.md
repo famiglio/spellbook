@@ -41,10 +41,13 @@ git config --global core.excludesFile "$(pnpm root --global)/@famiglio/git-confi
 ### As a Project-Local Config
 
 ```bash
-# Copy or symlink files into your project
+# Symlink the main config (keeps package updates in sync)
 ln -s node_modules/@famiglio/git-config/.gitconfig .gitconfig
-ln -s node_modules/@famiglio/git-config/.gitattributes .gitattributes
-ln -s node_modules/@famiglio/git-config/.gitignore .gitignore
+
+# Copy .gitattributes and .gitignore so they exist as real files in a
+# fresh clone, before dependencies are installed
+cp node_modules/@famiglio/git-config/.gitattributes .gitattributes
+cp node_modules/@famiglio/git-config/.gitignore .gitignore
 ```
 
 Then add to your project's `.git/config`:

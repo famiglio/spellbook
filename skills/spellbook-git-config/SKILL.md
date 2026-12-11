@@ -54,13 +54,15 @@ The files can be used **globally** (linked via `git config --global include.path
    pnpm add -D @famiglio/git-config
    ```
 
-2. **Copy or symlink** the files into the project:
+2. **Symlink** `.gitconfig` and **copy** `.gitattributes` and `.gitignore` into the project:
 
    ```sh
-   # Symlink approach (keeps package updates in sync)
+   # Symlink approach for .gitconfig (keeps package updates in sync)
    ln -s node_modules/@famiglio/git-config/.gitconfig .gitconfig
-   ln -s node_modules/@famiglio/git-config/.gitattributes .gitattributes
-   ln -s node_modules/@famiglio/git-config/.gitignore .gitignore
+   # Copy .gitattributes and .gitignore so they exist as real files in a
+   # fresh clone, before dependencies are installed
+   cp node_modules/@famiglio/git-config/.gitattributes .gitattributes
+   cp node_modules/@famiglio/git-config/.gitignore .gitignore
    ```
 
 3. **Add to the project's `.git/config`**:
@@ -74,7 +76,7 @@ The files can be used **globally** (linked via `git config --global include.path
    excludesFile=.gitignore
    ```
 
-4. **Commit** the symlinks or copied files to share the config with the team.
+4. **Commit** `.gitconfig`, `.gitattributes`, and `.gitignore` to share the config with the team.
 
 ### Using the Script
 
