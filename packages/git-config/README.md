@@ -45,16 +45,17 @@ git config --global core.excludesFile "$(pnpm root --global)/@famiglio/git-confi
 ln -s node_modules/@famiglio/git-config/.gitconfig .gitconfig
 
 # Copy .gitattributes and .gitignore so they exist as real files in a
-# fresh clone, before dependencies are installed
-cp node_modules/@famiglio/git-config/.gitattributes .gitattributes
-cp node_modules/@famiglio/git-config/.gitignore .gitignore
+# fresh clone, before dependencies are installed.
+# Uses -i to prompt before overwriting existing files; merge custom rules manually if present.
+cp -i node_modules/@famiglio/git-config/.gitattributes .gitattributes
+cp -i node_modules/@famiglio/git-config/.gitignore .gitignore
 ```
 
 Then add to your project's `.git/config`:
 
 ```ini
 [include]
-path=.gitconfig
+path=../.gitconfig
 
 [core]
 attributesFile=.gitattributes
@@ -79,13 +80,14 @@ excludesFile=.gitignore
 - `core.safecrlf = warn` — Warns on mixed line endings
 - `core.filemode = false` — Ignores executable bit changes across filesystems
 - `core.quotepath = false` — Displays non-ASCII characters without escaping
-- `core.excludesfile = ~/.gitignore_global` — Global ignore file path
+
+> Ignore rules are not configured via `core.excludesfile`; copy or merge `.gitignore` into your repository root using the setup commands above (or run `git config --global core.excludesfile <path>` if you want a global ignore file).
 
 **Pull & Fetch**
 
 - `pull.rebase = true` — Rebases local commits on top of fetched changes
 - `fetch.prune = true` — Removes stale remote-tracking branches
-- `fetch.pruneTags = true` — Removes stale tags
+- `fetch.pruneTags = false` _(disabled by default; commented out in `.gitconfig`)_ — Removes stale local tags when opted in (set `git config --local fetch.pruneTags true` or uncomment in `.gitconfig`)
 
 **Push**
 
