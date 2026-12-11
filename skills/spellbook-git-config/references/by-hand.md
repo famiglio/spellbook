@@ -67,7 +67,7 @@ EOF
 
 # 4. Commit the files and .git/config
 git add .gitconfig .gitattributes .gitignore .git/config
-git commit -m "chore(git): add shared git-config from @famiglio/git-config"
+git commit -m "chore: add shared git-config from @famiglio/git-config"
 ```
 
 **Alternative: Copy `.gitconfig` instead of symlinking**
@@ -102,16 +102,15 @@ pnpm up -g @famiglio/git-config
 # No re-linking needed; paths stay the same
 ```
 
-### Project-Local (symlinked `.gitconfig`)
+### Project-Local
 
 ```sh
 pnpm up @famiglio/git-config
-# The .gitconfig symlink automatically points to the new version;
-# re-copy the other two files:
+git add pnpm-lock.yaml # pnpm up can change the lock file thus it must be committed
 cp node_modules/@famiglio/git-config/.gitattributes .gitattributes
 cp node_modules/@famiglio/git-config/.gitignore .gitignore
 git add .gitattributes .gitignore
-git commit -m "chore(git): update @famiglio/git-config"
+git commit -m "chore: update @famiglio/git-config"
 ```
 
 ### Project-Local (copied)
@@ -123,7 +122,7 @@ cp node_modules/@famiglio/git-config/.gitconfig .gitconfig
 cp node_modules/@famiglio/git-config/.gitattributes .gitattributes
 cp node_modules/@famiglio/git-config/.gitignore .gitignore
 git add .gitconfig .gitattributes .gitignore
-git commit -m "chore(git): update @famiglio/git-config"
+git commit -m "chore: update @famiglio/git-config"
 ```
 
 ## Verification
