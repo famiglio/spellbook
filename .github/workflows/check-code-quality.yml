@@ -53,7 +53,7 @@ jobs:
         run: pnpm audit:dependencies
 
       - name: Lint check
-        run: pnpm run .cmd:eslint .
+        run: pnpm lint:code
 
       - name: Format check
         run: pnpm fmt:check
