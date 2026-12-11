@@ -31,7 +31,7 @@ CI or reviewers run equivalent checks remotely; installing these tools lets you 
 | ------------------------------------------------------ | -------------------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------ |
 | [CodeRabbit CLI](https://docs.coderabbit.ai/cli)       | Local AI code reviews before marking a PR ready ([PR-9](./standards/pull-requests.md)) | `pnpm review`, `pnpm review:*`               | [CodeRabbit](./integrations/coderabbit.md) |
 | [Socket CLI](https://socket.dev/features/cli)          | Supply-chain dependency scan ([DP-15](./standards/dependencies.md))                    | `pnpm audit:supply-chain`                    | —                                          |
-| [Renovate CLI](https://www.npmjs.com/package/renovate) | Validating `.github/renovate.json5` and previewing updates                             | `pnpm prevciew:updates:dependencies`            | [Renovate](./integrations/renovate.md)     |
+| [Renovate CLI](https://www.npmjs.com/package/renovate) | Validating `.github/renovate.json5` and previewing updates                             | `pnpm preview:updates:dependencies`          | [Renovate](./integrations/renovate.md)     |
 
 ## Repository scripts
 

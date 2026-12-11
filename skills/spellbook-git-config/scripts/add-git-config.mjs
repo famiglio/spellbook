@@ -35,8 +35,8 @@ function run(cmd, cwd) {
 }
 
 /**
- * Finds the @famiglio/git-config package root.
- * @returns {string|null} Package root path or null if not found
+ * Finds the \@famiglio/git-config package root.
+ * @returns {string | null} Package root path or null if not found
  */
 function findPackageRoot() {
   if (existsSync(PKG_ROOT)) {
@@ -162,13 +162,10 @@ function setupProject(pkgRoot, isForce, isCopy) {
   if (hasIncludeBlock) {
     console.log('✓ .git/config already has include block (skipped)');
   } else {
-    if (gitConfig.includes('[core]')) {
-      const newConfig = gitConfig.replace(/(\[core\]\n)/, `${includeBlock}$1`);
-      writeFileSync(gitConfigPath, newConfig);
-    } else {
-      const newConfig = `${gitConfig}\n${includeBlock}`;
-      writeFileSync(gitConfigPath, newConfig);
-    }
+    const newConfig = gitConfig.includes('[core]')
+      ? gitConfig.replace(/(\[core\]\n)/, (_, p1) => `${includeBlock}${p1}`)
+      : `${gitConfig}\n${includeBlock}`;
+    writeFileSync(gitConfigPath, newConfig);
     console.log('✓ Updated .git/config with include and core settings');
   }
 
@@ -180,20 +177,25 @@ function setupProject(pkgRoot, isForce, isCopy) {
 }
 
 /**
- *
+ * Entry point: parses CLI arguments and runs the appropriate setup.
  */
 function main() {
   const args = process.argv.slice(2);
+
+  if (
+    !['global', 'project'].includes(
+      args.includes('--mode') ? args[args.indexOf('--mode') + 1] : 'global',
+    )
+  ) {
+    console.error('Error: --mode must be "global" or "project"');
+    process.exit(1);
+  }
+
   const mode = args.includes('--mode')
     ? args[args.indexOf('--mode') + 1]
     : 'global';
   const isForce = args.includes('--force');
   const isCopy = args.includes('--copy');
-
-  if (!['global', 'project'].includes(mode)) {
-    console.error('Error: --mode must be "global" or "project"');
-    process.exit(1);
-  }
 
   const pkgRoot = findPackageRoot();
   if (!pkgRoot) {
