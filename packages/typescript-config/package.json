@@ -8,7 +8,21 @@
     "tsconfig",
     "configuration"
   ],
+  "homepage": "https://github.com/famiglio/spellbook#readme",
+  "bugs": {
+    "url": "https://github.com/famiglio/spellbook/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/famiglio/spellbook.git",
+    "directory": "packages/typescript-config"
+  },
   "license": "MIT",
+  "author": {
+    "name": "Davide Di Criscito",
+    "email": "info@dcdavidev.me",
+    "url": "https://dcdavidev.me"
+  },
   "exports": {
     "./base.json": "./presets/base.json",
     "./build/express.json": "./presets/build/express.json",
