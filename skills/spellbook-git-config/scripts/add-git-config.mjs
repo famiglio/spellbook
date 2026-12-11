@@ -4,7 +4,7 @@
  * @file Helper script to set up `@famiglio/git-config` globally or per-project.
  * Run with: node path/to/spellbook-git-config/scripts/add-git-config.mjs [--mode global|project] [--force] [--copy]
  */
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import {
   copyFileSync,
   existsSync,
@@ -25,13 +25,18 @@ const PKG_ROOT = path.resolve(SKILL_ROOT, '..', '..', 'packages', 'git-config');
 const FILES = ['.gitconfig', '.gitattributes', '.gitignore'];
 
 /**
- * Runs a shell command and returns trimmed stdout.
- * @param {string} cmd - Command to run
+ * Runs a command and returns trimmed stdout.
+ * @param {string} command - Command to run
+ * @param {string[]} args - Arguments for the command
  * @param {string} cwd - Working directory
  * @returns {string} Trimmed stdout
  */
-function run(cmd, cwd) {
-  return execSync(cmd, { cwd, encoding: 'utf8', stdio: 'pipe' }).trim();
+function run(command, args, cwd) {
+  return execFileSync(command, args, {
+    cwd,
+    encoding: 'utf8',
+    stdio: 'pipe',
+  }).trim();
 }
 
 /**
@@ -43,7 +48,7 @@ function findPackageRoot() {
     return PKG_ROOT;
   }
   try {
-    const root = run('pnpm root --global', process.cwd());
+    const root = run('pnpm', ['root', '--global'], process.cwd());
     const candidate = path.join(root, '@famiglio', 'git-config');
     if (existsSync(candidate)) return candidate;
   } catch {
@@ -65,19 +70,22 @@ function setupGlobal(pkgRoot, isForce) {
   console.log(`Package root: ${pkgRoot}`);
 
   run(
-    `git config --global include.path "${pkgRoot}/.gitconfig"`,
+    'git',
+    ['config', '--global', 'include.path', `${pkgRoot}/.gitconfig`],
     process.cwd(),
   );
   console.log('✓ Linked .gitconfig via include.path');
 
   run(
-    `git config --global core.attributesFile "${pkgRoot}/.gitattributes"`,
+    'git',
+    ['config', '--global', 'core.attributesFile', `${pkgRoot}/.gitattributes`],
     process.cwd(),
   );
   console.log('✓ Linked .gitattributes');
 
   run(
-    `git config --global core.excludesFile "${pkgRoot}/.gitignore"`,
+    'git',
+    ['config', '--global', 'core.excludesFile', `${pkgRoot}/.gitignore`],
     process.cwd(),
   );
   console.log('✓ Linked .gitignore');

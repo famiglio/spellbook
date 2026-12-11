@@ -45,7 +45,7 @@ npm install --global renovate
 The GitHub app requires no personal login. The local CLI needs a GitHub token only when looking up versions with `--platform=local`; pass the token from `gh` in the command environment without storing it in any file:
 
 ```sh
-GITHUB_COM_TOKEN="$(gh auth token)" pnpm prevciew:updates:dependencies
+GITHUB_COM_TOKEN="$(gh auth token)" pnpm preview:updates:dependencies
 ```
 
 The configuration validator needs no token.
@@ -65,7 +65,7 @@ Omit the filename so the validator checks `.github/renovate.json5` as a reposito
 To inspect the updates Renovate would propose without opening branches or pull requests, run [`package.json`](../../package.json)'s preview script with debug logging:
 
 ```sh
-GITHUB_COM_TOKEN="$(gh auth token)" LOG_LEVEL=debug pnpm prevciew:updates:dependencies
+GITHUB_COM_TOKEN="$(gh auth token)" LOG_LEVEL=debug pnpm preview:updates:dependencies
 ```
 
 It reads the repository configuration and manifests, resolves available versions, and prints the plan without modifying files.
