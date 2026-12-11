@@ -1,4 +1,5 @@
 {
   "$schema": "https://app.kilo.ai/config.json",
-  "plugin": ["@famiglio/rede"]
+  "plugin": ["@famiglio/rede"],
+  "snapshot": false
 }
