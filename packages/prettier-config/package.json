@@ -31,7 +31,6 @@
   },
   "type": "module",
   "exports": {
-    "./package.json": "./package.json",
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
@@ -77,6 +76,7 @@
       "import": "./dist/configs/tailwind.js",
       "default": "./dist/configs/tailwind.js"
     },
+    "./package.json": "./package.json",
     "./prettierignore": {
       "types": "./dist/prettierignore.d.ts",
       "import": "./dist/prettierignore.js",
@@ -87,13 +87,14 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist",
-    "!**/*.tsbuildinfo",
-    "LICENSE"
+    "assets/**",
+    "dist/**",
+    "!**/*.tsbuildinfo"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "lint:types": "tsc -p tsconfig.json && tsc -p tests",
+    "preview:pack": "npm pack --dry-run",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest"

@@ -28,7 +28,11 @@ npx skills add famiglio/spellbook
 
 This repository is a pnpm workspace built with Turborepo. It uses its own packages to lint, format and spell-check itself.
 
+You need Node.js (the version in [`.nvmrc`](./.nvmrc)), pnpm (the version in the `packageManager` field of [`package.json`](./package.json)) and Git.
+
 ```sh
+git clone https://github.com/famiglio/spellbook.git
+cd spellbook
 pnpm install        # install dependencies and the Git hooks
 pnpm build          # build every package
 pnpm lint+fmt:check # check the code, the types, the spelling and the formatting

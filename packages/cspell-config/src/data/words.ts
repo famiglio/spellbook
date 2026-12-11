@@ -5,13 +5,13 @@
 /**
  * Curated list of accepted technical keywords, package names, and domain terminology.
  */
-export const words: string[] = [
+export const words: readonly string[] = [
   'amannn',
   'auctor',
   'bumpp',
   'bunfig',
   'bunx',
-  'chackra',
+  'chakra',
   'codacy',
   'commitlintrc',
   'criscito',
@@ -31,7 +31,6 @@ export const words: string[] = [
   'gopath',
   'hiberfil',
   'ianvs',
-  'insection',
   'ipynb',
   'jscoverage',
   'lottiefiles',

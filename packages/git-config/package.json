@@ -1,0 +1,47 @@
+{
+  "name": "@famiglio/git-config",
+  "version": "4.0.0",
+  "private": false,
+  "description": "A shareable Git configuration for Git hooks and Git settings",
+  "keywords": [
+    "git"
+  ],
+  "homepage": "https://github.com/famiglio/spellbook#readme",
+  "bugs": {
+    "url": "https://github.com/famiglio/spellbook/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/famiglio/spellbook.git",
+    "directory": "packages/git-config"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Davide Di Criscito",
+    "email": "info@dcdavidev.me",
+    "url": "https://dcdavidev.me"
+  },
+  "exports": {
+    "./gitattributes": "./.gitattributes",
+    "./gitconfig": "./.gitconfig",
+    "./gitconfig-linux": "./.gitconfig-linux",
+    "./gitconfig-macos": "./.gitconfig-macos",
+    "./gitconfig-windows": "./.gitconfig-windows",
+    "./gitignore": "./.gitignore",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    ".gitattributes",
+    ".gitconfig",
+    ".gitconfig-linux",
+    ".gitconfig-macos",
+    ".gitconfig-windows",
+    ".gitignore"
+  ],
+  "scripts": {
+    "preview:pack": "npm pack --dry-run"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

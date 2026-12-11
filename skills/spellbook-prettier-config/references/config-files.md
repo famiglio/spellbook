@@ -60,6 +60,9 @@ Spread the configuration and set the options after it:
 ```js
 import recommended from '@famiglio/prettier-config/configs/recommended';
 
+/**
+ * @type {import('prettier').Config}
+ */
 export default {
   ...recommended,
   printWidth: 100,
@@ -75,6 +78,9 @@ Keep the overrides of the package, and add yours after them:
 ```js
 import recommended from '@famiglio/prettier-config/configs/recommended';
 
+/**
+ * @type {import('prettier').Config}
+ */
 export default {
   ...recommended,
   overrides: [
@@ -82,4 +88,35 @@ export default {
     { files: '*.md', options: { proseWrap: 'always' } },
   ],
 };
+```
+
+## Use the `mergeConfigs` utility function
+
+You can easily merge configs with the convenient utility function `mergeConfigs exported from the `@famiglio/prettier-config` package.
+
+```javascript
+import spellbook, {
+  mergeConfigs,
+  overrides,
+  plugins,
+} from '@famiglio/prettier-config';
+
+/**
+ * @type {import('prettier').Config}
+ */
+export default mergeConfigs(spellbook, {
+  plugins: [plugins.astro],
+  overrides: [overrides.astro],
+});
+```
+
+## The File Header
+
+The configuration file is a module too, so it needs its own `@file` block:
+
+```js
+/**
+ * @file Prettier configuration for this project.
+ * @see {@link https://prettier.io/docs/configuration | Prettier config documentation}
+ */
 ```

@@ -27,6 +27,7 @@
   // proposes a release.
   minimumReleaseAge: '3 days',
   internalChecksFilter: 'strict',
+  internalChecksAsSuccess: true,
   // An existing branch still gets the pending versions, so open the pull
   // request only once they are old enough for pnpm to install them.
   prCreation: 'not-pending',
@@ -53,7 +54,7 @@
       rangeStrategy: 'replace',
     },
     {
-      description: 'Skip the nightly builds of TypeScript 7: only take betas, RCs and stable releases.',
+      description: 'Skip the nightly builds of TypeScript 7: only take betas, RCs and stable releases. Remove once TypeScript 7 is stable and replaces @typescript/native.',
       // The catalog entry is an alias of the typescript package, so match the alias.
       matchDepNames: ['@typescript/native'],
       allowedVersions: '!/-dev\\./',
@@ -81,10 +82,10 @@
       rangeStrategy: 'widen',
     },
     {
-      description: 'Widen the typescript peer range only once typescript-eslint supports the new major: approve it on the Dependency Dashboard.',
+      description: 'Widen the typescript peer range only once typescript-eslint supports the new minor or major: approve it on the Dependency Dashboard.',
       matchDepTypes: ['peerDependencies'],
       matchPackageNames: ['typescript'],
-      matchUpdateTypes: ['major'],
+      matchUpdateTypes: ['major', 'minor'],
       dependencyDashboardApproval: true,
     },
   ],

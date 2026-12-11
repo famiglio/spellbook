@@ -23,6 +23,9 @@ export default defineConfig([famiglio.configs.recommended]);
 import { defineConfig } from 'eslint/config';
 import recommended from '@famiglio/eslint-plugin/configs/recommended';
 
+/**
+ * @type {import('eslint').Linter.Config[]}
+ */
 export default defineConfig([recommended]);
 ```
 
@@ -31,6 +34,9 @@ Every configuration is also exported by `@famiglio/eslint-plugin/configs`, as th
 ```js
 import { configs } from '@famiglio/eslint-plugin/configs';
 
+/**
+ * @type {import('eslint').Linter.Config[]}
+ */
 export default defineConfig([configs.recommended]);
 ```
 
@@ -60,5 +66,6 @@ The configuration file is a module too, so it needs its own `@file` block:
 ```js
 /**
  * @file ESLint flat configuration for this project.
+ * @see {@link https://eslint.org/docs/latest/use/configure/ | ESLint documentation}
  */
 ```

@@ -263,7 +263,6 @@ export const monorepo = [
   '^@my-org/',
   '^@workspace/',
   '^@repo/',
-  '^@sbx/',
 ] as const;
 
 /**

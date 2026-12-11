@@ -11,26 +11,44 @@ assert_lefthook_installed: true
 pre-commit:
   piped: true
   jobs:
+    # Spellbook lints and formats itself with its own workspace packages from
+    # dist/. Rebuild when any required dist/ is missing or when packages/ files
+    # are staged, so unrelated commits are not blocked by unstaged WIP.
     - name: 'build'
-      run: 'pnpm run build'
+      run: >-
+        if [ ! -f packages/shared-spells/dist/index.js ] ||
+        [ ! -f packages/eslint-plugin/dist/index.js ] ||
+        [ ! -f packages/prettier-config/dist/index.js ] ||
+        [ ! -f packages/cspell-config/dist/index.js ] ||
+        ! git diff --cached --quiet -- packages/; then pnpm build; fi
     - name: 'lint:fix'
       run: 'pnpm exec eslint --no-warn-ignored --fix {staged_files}'
       stage_fixed: true
     - name: 'fmt:fix'
       run: 'pnpm exec prettier --ignore-unknown --write {staged_files}'
+      # Prettier refuses a symlink given by name.
+      file_types: ['not symlink']
       stage_fixed: true
     - name: 'lint:spelling'
       run: 'pnpm exec cspell --no-progress --no-summary --no-must-find-files --validate-directives --show-suggestions {staged_files}'
-      fail_text: 'Fix the misspelling or add the word to the CSpell dictionary.'
+      fail_text: 'Fix the misspelling, or add the word to .config/cspell/project-words.txt.'
 
 # Check the commit message against the Conventional Commits rules.
 commit-msg:
+  piped: true
   jobs:
+    # Build @famiglio/commitlint-config (and @famiglio/shared-spells) only when
+    # missing; pre-commit already rebuilds when packages/ files are staged.
+    - name: 'build'
+      run: >-
+        if [ ! -f packages/commitlint-config/dist/index.js ] ||
+        [ ! -f packages/shared-spells/dist/index.js ]; then
+        pnpm --filter @famiglio/commitlint-config... build; fi
     - name: 'lint:commit'
       run: 'pnpm exec commitlint --edit {1} --verbose'
-      fail_text: 'Use Conventional Commits, for example "feat: add a page".'
+      fail_text: 'Use Conventional Commits (or run pnpm commit), for example "feat: ✨ add a rule".'
 
-# The full lint and the tests run in CI on every pull request and push to main,
+# The full lint runs in CI on every pull request and push to main,
 # not in a pre-push hook.
 
 # Reinstall dependencies when a pull or merge changes the lock file.

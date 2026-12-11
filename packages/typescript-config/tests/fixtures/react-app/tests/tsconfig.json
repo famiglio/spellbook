@@ -1,6 +1,6 @@
 {
   "extends": [
     "@famiglio/typescript-config/check/react-app.json",
-    "@famiglio/typescript-config/test/vitest.json"
-  ]
+    "@famiglio/typescript-config/test/vitest.json",
+  ],
 }

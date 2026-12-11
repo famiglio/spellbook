@@ -18,6 +18,9 @@ Spread the configuration into `definePrompt`, which checks the options:
 import { definePrompt } from 'czg';
 import { config } from '@famiglio/cz-config';
 
+/**
+ * @type {import('czg').CommitizenGitOptions}
+ */
 export default definePrompt({
   ...config,
   useEmoji: true,
@@ -34,3 +37,14 @@ Put your options after `...config`, so they win.
 | `@famiglio/cz-config/prompt` | `prompt` | The same configuration, from its own entry point.  |
 
 See the [czg configuration reference](https://cz-git.qbb.sh/config/) for every option.
+
+## The File Header
+
+The configuration file is a module too, so it needs its own `@file` block:
+
+```js
+/**
+ * @file czg commit prompt configuration for this project.
+ * @see {@link https://cz-git.qbb.sh/config/ | czg cli config documentation}
+ */
+```

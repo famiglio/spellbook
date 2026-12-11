@@ -10,6 +10,10 @@
     "lint:types": {
       "dependsOn": ["^build"]
     },
+    "preview:pack": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
     "test": {
       "dependsOn": ["^build"],
       "outputs": []

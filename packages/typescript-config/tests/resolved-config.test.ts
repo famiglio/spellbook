@@ -32,7 +32,7 @@ const TSC = tscOf('typescript');
  */
 interface ShownConfig {
   /**
-   * Compiler options.
+   * TypeScript compiler options from `tsc --showConfig`.
    */
   readonly compilerOptions: Record<string, unknown>;
   /**

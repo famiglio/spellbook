@@ -16,7 +16,7 @@ interface Preset {
    */
   readonly extends?: string | readonly string[];
   /**
-   * Compiler options.
+   * TypeScript compiler options for this preset.
    */
   readonly compilerOptions?: Readonly<Record<string, unknown>>;
 }

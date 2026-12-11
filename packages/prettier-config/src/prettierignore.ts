@@ -41,8 +41,6 @@ export const prettierOnlyIgnores = [
   '**/.gemini/**',
   '**/.windsurf/**',
   '**/.aider*',
-  '**/AGENTS.md',
-  '**/CLAUDE.md',
 
   // Generated docs and legal files
   '**/*LICENSE*',

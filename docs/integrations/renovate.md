@@ -1,74 +1,71 @@
 # Renovate
 
-[Renovate](https://docs.renovatebot.com/) keeps the dependencies of this repository up to date: it opens pull requests that update the npm packages and the GitHub Actions. It runs as a GitHub app on Mend's servers. The command-line tool (CLI) is only needed to check the configuration or to try a change to it on your computer.
+[Renovate](https://docs.renovatebot.com/) keeps the dependencies of this repository up to date by opening pull requests for npm packages, Node.js versions, and GitHub Actions. It runs as a GitHub app on Mend's servers; the CLI is only needed to validate or preview configuration changes locally.
 
 ## The GitHub app
 
-The [Renovate app](https://github.com/apps/renovate) is installed on the `famiglio` organization, for every repository. [`.github/renovate.json5`](../../.github/renovate.json5) configures it:
+The [Renovate app](https://github.com/apps/renovate) is installed on the `famiglio` organization. [`.github/renovate.json5`](../../.github/renovate.json5) configures it ([DP-9](../standards/dependencies.md)):
 
-- It opens pull requests on Mondays before 6am UTC, with the `dependencies` label.
-- It waits 3 days after a release before it proposes it, so a compromised version can be yanked first.
-- It groups the minor and patch updates of npm in one pull request, and those of GitHub Actions in another, and pins the actions to commit SHAs.
-- It refreshes the transitive dependencies in `pnpm-lock.yaml` once a week.
-- It bumps the ranges of the pnpm catalog, but widens the `peerDependencies` ranges, which are part of the public API of the packages. A new major of `typescript` waits for your approval on the Dependency Dashboard.
-- It never changes the `engines` ranges, and skips the nightly builds of TypeScript 7.
-- Its commit messages start with `build:`, or `ci:` for GitHub Actions, so they pass Commitlint.
-- It never merges a pull request by itself.
+- Opens pull requests on Mondays before 6am UTC with the `dependencies` label.
+- Waits 3 days after a release before proposing it (`minimumReleaseAge: '3 days'`, `internalChecksFilter: 'strict'`, `internalChecksAsSuccess: true`, and `prCreation: 'not-pending'`), strictly longer than pnpm's release delay ([DP-7](../standards/dependencies.md)).
+- Groups `minor` and `patch` updates for npm packages and GitHub Actions, pins GitHub Actions to commit SHAs ([CI-9](../standards/continuous-integration.md)), and never automerges major updates ([DP-10](../standards/dependencies.md), [DP-12](../standards/dependencies.md)).
+- Refreshes transitive dependencies in `pnpm-lock.yaml` weekly (`:maintainLockFilesWeekly`).
+- Bumps ranges in the `pnpm-workspace.yaml` catalog (`rangeStrategy: 'bump'`), widens explicit `peerDependencies` ranges (`rangeStrategy: 'widen'`), keeps `.nvmrc` major-only (`rangeStrategy: 'replace'`), and leaves `engines` manual (`enabled: false`).
+- Skips `@typescript/native` nightly `-dev.` builds ([DP-13](../standards/dependencies.md)), and gates `typescript` minor and major `peerDependencies` widening on the Dependency Dashboard until `typescript-eslint` supports them.
+- Formats commit headers as `build:` (or `ci:` for GitHub Actions) with no scope so they pass `@famiglio/commitlint-config` ([CM-3](../standards/commit-messages.md), [DP-9](../standards/dependencies.md)).
 
-Renovate keeps an issue named **Dependency Dashboard** open in the repository. It lists the pending updates, and lets you start one before its schedule by ticking its box.
+Renovate maintains an open **Dependency Dashboard** issue in the repository listing pending updates and approval checkboxes.
 
 ## Open the Mend dashboard
 
-Mend shows the jobs of Renovate, their logs, and the repositories it can access:
+Mend shows Renovate runs, logs, and repository access:
 
 1. Open [developer.mend.io](https://developer.mend.io/).
 2. Sign in with GitHub.
-3. Choose the `famiglio` organization, then the repository.
+3. Select the `famiglio` organization, then `spellbook`.
 
-Read the logs of the last job there when Renovate opens no pull request, or no Dependency Dashboard: they say whether the repository is disabled or the configuration has an error.
+Read the job logs there if Renovate stops opening pull requests or updating the Dependency Dashboard.
 
 ## Install the CLI
 
-The CLI is the `renovate` package on npm, and needs Node.js. Run it without installing it:
+The CLI runs from the `renovate` npm package with Node.js:
 
 ```sh
 npx --package renovate -- renovate-config-validator --version
 ```
 
-Or install it as a global package of your Node.js version:
+Or install it globally:
 
 ```sh
 npm install --global renovate
 ```
 
-The package is large, and you need it only to check or try the configuration.
-
 ## Sign in
 
-The GitHub app needs no sign-in from you: Mend runs it with the app's permissions. The CLI needs a GitHub token only to look up new versions locally, and to avoid the rate limits of anonymous requests. Pass the token of the GitHub CLI in the environment of the one command that needs it, as in [Try it locally](#try-it-locally), and never write it in a file:
+The GitHub app requires no personal login. The local CLI needs a GitHub token only when looking up versions with `--platform=local`; pass the token from `gh` in the command environment without storing it in any file:
 
 ```sh
-GITHUB_COM_TOKEN="$(gh auth token)" npx --package renovate -- renovate --platform=local
+GITHUB_COM_TOKEN="$(gh auth token)" pnpm preview:updates:dependencies
 ```
 
-The validator below needs no token.
+The configuration validator needs no token.
 
 ## Validate the configuration
 
-After you change `.github/renovate.json5`, check it from the root of the repository:
+After changing [`.github/renovate.json5`](../../.github/renovate.json5), validate it from the repository root:
 
 ```sh
 npx --package renovate -- renovate-config-validator --strict
 ```
 
-Without a file name, the validator finds `.github/renovate.json5` and checks it as the configuration of a repository. Do not pass the file name: the validator would check it as the global configuration of a Renovate server, which has other options. It prints the errors, or "Config validated successfully". `--strict` also fails on settings that Renovate has replaced, so the file stays current.
+Omit the filename so the validator checks `.github/renovate.json5` as a repository configuration rather than a global server config. `--strict` also rejects deprecated options.
 
 ## Try it locally
 
-To see which updates Renovate would propose, without opening any pull request, run it on your working copy:
+To inspect the updates Renovate would propose without opening branches or pull requests, run [`package.json`](../../package.json)'s preview script with debug logging:
 
 ```sh
-GITHUB_COM_TOKEN="$(gh auth token)" LOG_LEVEL=debug npx --package renovate -- renovate --platform=local
+GITHUB_COM_TOKEN="$(gh auth token)" LOG_LEVEL=debug pnpm preview:updates:dependencies
 ```
 
-It reads the configuration and the manifests of the repository, looks up new versions, and prints the updates in the log. It changes no files.
+It reads the repository configuration and manifests, resolves available versions, and prints the plan without modifying files.

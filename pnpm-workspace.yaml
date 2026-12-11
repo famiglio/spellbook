@@ -5,6 +5,7 @@ allowedDeprecatedVersions:
   mvdan-sh: 0.10.1
 
 allowBuilds:
+  esbuild: true
   lefthook: true
 
 catalog:
@@ -56,10 +57,12 @@ catalog:
   prettier-plugin-tailwindcss: ^0.8.1
   prettier-plugin-toml: ^4.1.0
   svelte: ^5.60.2
+  tsx: ^4.23.15
   turbo: ^2.11.14
   typescript: npm:@typescript/typescript6@^6.0.2
   typescript-eslint: ^8.74.0
   vitest: ^5.1.2
+  yaml: ^2.9.1
 
 minimumReleaseAgeExclude:
   - '@changesets/apply-release-plan@8.2.0'

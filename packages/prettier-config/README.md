@@ -24,8 +24,6 @@ publicHoistPattern:
 
 npm, Yarn and Bun hoist the plugins by default and need no change.
 
-[`sbx init prettier`](https://github.com/famiglio/spellbook/tree/main/packages/sbx#init) adds these lines for you.
-
 ## Usage
 
 Create `prettier.config.mjs` (or `prettier.config.ts`) in the project root:
@@ -163,9 +161,4 @@ The extension uses the `prettier` and the plugins installed in your project, and
 
 ## License
 
-This project is open-source software licensed under the [MIT License](https://github.com/famiglio/spellbook/blob/main/LICENSE).
-
-- **Author & Creator**: [Davide Di Criscito](https://github.com/dcdavidev)
-- **Copyright**: © 2026 Davide Di Criscito and contributors.
-
-For full license details and permissions, see the [LICENSE](https://github.com/famiglio/spellbook/blob/main/LICENSE) file.
+[MIT](./LICENSE)

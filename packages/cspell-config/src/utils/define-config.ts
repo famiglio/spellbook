@@ -83,7 +83,7 @@ export function defineConfig(options: DefineConfigOptions): CSpellSettings {
     useGitignore: true,
     allowCompoundWords: true,
     dictionaries: dictionariesFor(languages),
-    words,
+    words: [...words],
   };
 }
 
