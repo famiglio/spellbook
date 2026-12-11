@@ -1,0 +1,207 @@
+# Releases the @famiglio packages after each push to main (docs/releasing.md).
+#
+# 1. With changesets in .changeset/, opens or updates the version pull request.
+#    A GitHub App opens it, so the required checks run on it.
+# 2. When the packages' version has no v<version> tag yet, that is, after the
+#    version pull request is merged, waits for a person's approval in the `npm`
+#    environment (RL-15). It then publishes with trusted publishing and
+#    provenance (RL-11), and tags the release (RL-9).
+name: Release Packages
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  # One release at a time; never cancel a release that has started.
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+env:
+  # The Git hooks are not needed in CI.
+  LEFTHOOK: 0
+  TURBO_TELEMETRY_DISABLED: 1
+
+jobs:
+  version:
+    name: Version packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Holds the GitHub App's client ID and private key.
+    environment: release
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Prettier loads the configuration from the built packages.
+      - name: Build packages
+        run: pnpm build
+
+      # Pull requests opened with GITHUB_TOKEN do not start workflows, so the
+      # required checks would never run on the version pull request.
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      # Without changesets, the action does nothing. It pushes through the
+      # GitHub API with the App token, so the checkout keeps no credentials.
+      - name: Open or update the version pull request
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        with:
+          github-token: ${{ steps.app-token.outputs.token }}
+          version-script: pnpm release:version
+          commit-message: 'chore(release): ♻️ version packages'
+          pr-title: 'chore(release): ♻️ version packages'
+          create-github-releases: false
+          push-git-tags: false
+        env:
+          # @changesets/changelog-github reads pull requests and authors.
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+
+  check:
+    name: Check release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      dist-tag: ${{ steps.version.outputs.dist-tag }}
+      should-publish: ${{ steps.version.outputs.should-publish }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The packages share one version (fixed versioning in .changeset/config.json).
+      - name: Read the version of the public packages
+        id: version
+        run: |
+          version=$(node --input-type=module -e "
+            import { readdirSync, readFileSync } from 'node:fs';
+            const versions = new Set();
+            for (const dir of readdirSync('packages')) {
+              const manifest = JSON.parse(readFileSync('packages/' + dir + '/package.json', 'utf8'));
+              if (manifest.private !== true) versions.add(manifest.version);
+            }
+            if (versions.size !== 1) {
+              console.error('The public packages have different versions: ' + [...versions].join(', '));
+              process.exit(1);
+            }
+            console.log([...versions][0]);
+          ")
+          if git ls-remote --exit-code --tags origin "refs/tags/v${version}" > /dev/null; then
+            should_publish=false
+            echo "v${version} is already tagged: nothing to publish."
+          else
+            should_publish=true
+            echo "v${version} has no tag: publish it."
+          fi
+          # A prerelease, such as 5.0.0-alpha.1, never goes to `latest` (RL-12).
+          case "$version" in
+            *-*) dist_tag=next ;;
+            *) dist_tag=latest ;;
+          esac
+          {
+            echo "version=${version}"
+            echo "dist-tag=${dist_tag}"
+            echo "should-publish=${should_publish}"
+          } >> "$GITHUB_OUTPUT"
+
+  publish:
+    name: Publish to npm
+    needs: check
+    if: needs.check.outputs.should-publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Required reviewers approve each publish (CI-14, RL-15).
+    environment:
+      name: npm
+      url: https://www.npmjs.com/org/famiglio
+    permissions:
+      contents: read
+      # Trusted publishing and provenance (RL-11, CI-13).
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build packages
+        run: pnpm build
+
+      # The log shows the contents of each tarball (RL-10).
+      - name: Preview the package contents
+        run: pnpm preview:packs
+
+      # pnpm skips the versions that are already on npm, so a rerun publishes
+      # only what is missing, and replaces the workspace: and catalog: versions (RL-13).
+      - name: Publish the packages
+        run: pnpm publish --recursive --provenance --access public --no-git-checks --tag "$DIST_TAG"
+        env:
+          DIST_TAG: ${{ needs.check.outputs.dist-tag }}
+
+  tag:
+    name: Tag the release
+    needs: [check, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      # Creates the tag and the GitHub release.
+      contents: write
+
+    steps:
+      - name: Create the tag and the GitHub release
+        run: |
+          prerelease=()
+          if [ "$DIST_TAG" != latest ]; then prerelease=(--prerelease); fi
+          gh release create "v${VERSION}" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "v${VERSION}" \
+            --generate-notes \
+            "${prerelease[@]}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.check.outputs.version }}
+          DIST_TAG: ${{ needs.check.outputs.dist-tag }}

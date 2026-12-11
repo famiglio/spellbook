@@ -12,7 +12,7 @@ Spellbook is a pnpm workspace and Turborepo monorepo of 10 shareable `@famiglio/
 | [`docs/`](./README.md)                                                       | Repository guides, integration docs, and adopted Famiglio standards in [`docs/standards/`](./standards/README.md)       |
 | [`.github/`](../.github/)                                                    | CI workflows, issue forms, pull request template, branch ruleset, and Renovate configuration                            |
 | [`.coderabbit.yaml`](../.coderabbit.yaml), [`.coderabbit/`](../.coderabbit/) | CodeRabbit v3 review configuration and path-scoped review instructions                                                  |
-| [`.config/`](../.config/)                                                    | CSpell (`cspell.yaml`, `project-words.txt`), Lefthook (`lefthook.yml`), and `drpx` (`drpx.yml`) configs                 |
+| [`.config/`](../.config/)                                                    | CSpell (`cspell.yaml`, `project-words.txt`) and Lefthook (`lefthook.yml`) configs                                       |
 | [`.changeset/`](../.changeset/)                                              | Changesets release configuration and pending release notes                                                              |
 | [`.vscode/`](../.vscode/)                                                    | Recommended VS Code settings and extensions kept in sync with `@famiglio/vscode-config`                                 |
 
@@ -47,7 +47,7 @@ These 4 packages ship configuration assets or presets directly without a build s
 - **Self-hosting builds:** Root scripts run ESLint, Prettier, CSpell, and Commitlint using `@famiglio/*` loaded from `dist/`. Run `pnpm build` after cloning or modifying a workspace package ([turbo.json](../turbo.json)).
 - **Dual TypeScript setup:** In [`pnpm-workspace.yaml`](../pnpm-workspace.yaml), `typescript` aliases `@typescript/typescript6` (used by `typescript-eslint`, per [QC-5](./standards/quality-checks.md)), while `@typescript/native` aliases TypeScript 7 beta.
 - **Git hooks:** [`.config/lefthook.yml`](../.config/lefthook.yml) runs `pre-commit` on staged files only (`build` when needed, `eslint --fix`, `prettier --write`, `cspell`), `commit-msg` (`commitlint`), and `post-merge`/`post-checkout` installs when `pnpm-lock.yaml` changes ([QC-11](./standards/quality-checks.md), [QC-12](./standards/quality-checks.md)).
-- **CI workflows:** [`.github/workflows/`](../.github/workflows/) splits checks into `check-code-quality.yml`, `test.yml`, `check-pr-title.yml`, and `check-workflows.yml` ([CI-1](./standards/continuous-integration.md)–[CI-12](./standards/continuous-integration.md)).
+- **CI workflows:** [`.github/workflows/`](../.github/workflows/) splits checks into `check-code-quality.yml`, `test.yml`, `check-pr-title.yml`, and `check-workflows.yml` ([CI-1](./standards/continuous-integration.md)–[CI-12](./standards/continuous-integration.md)). `release-packages.yml` opens the version pull request and publishes to npm after a person's approval ([docs/releasing.md](./releasing.md), [CI-7](./standards/continuous-integration.md)).
 
 ## Companion skills and standards
 

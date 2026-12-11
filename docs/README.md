@@ -7,7 +7,7 @@ The documentation of `@famiglio/spellbook` for people and coding agents working 
 - [Architecture](./architecture.md): monorepo layout, package dependency graph, dual TypeScript setup, and build/test pipeline.
 - [Development tools](./development-tools.md): required local tools, optional CLIs, and `package.json` scripts.
 - [GitHub apps](./github-apps.md): the GitHub apps configured for this repository ([RB-13](./standards/repository-baseline.md)).
-- [Releasing](./releasing.md): Changesets fixed versioning, tarball previews, and publishing with `drpx`.
+- [Releasing](./releasing.md): Changesets fixed versioning, tarball previews, and publishing from CI.
 
 ## Integrations
 
