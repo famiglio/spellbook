@@ -23,6 +23,12 @@ Scripts in `scripts/` automate repository operations. They run with elevated per
 - Runs in `pnpm apply:settings:repository`.
 - **High risk**: Changes affect all contributors and CI. Review every line.
 
+### `apply-release-environments.ts`
+
+- Creates the `npm` and `release` environments of the release workflow: the required reviewer and the default-branch deployment policy.
+- Runs in `pnpm apply:settings:environments`.
+- **High risk**: The `npm` environment gates every publish. It never reads or writes the GitHub App's private key.
+
 ### `review-workspace.ts`
 
 - Runs CodeRabbit review on the entire workspace.
