@@ -1,6 +1,6 @@
 {
   "name": "@famiglio/ide-config",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "private": false,
   "description": "Shareable EditorConfig file, VS Code settings and extension recommendations for the spellbook configs",
   "keywords": [

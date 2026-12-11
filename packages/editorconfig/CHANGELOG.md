@@ -1,5 +1,11 @@
 # @famiglio/editorconfig
 
+## 5.1.0
+
+### Minor Changes
+
+- [#23](https://github.com/famiglio/spellbook/pull/23) [`1310744`](https://github.com/famiglio/spellbook/commit/131074417c887e19e3205c5f2c7e9028a0de9eac) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Deprecate `@famiglio/editorconfig` and `@famiglio/vscode-config` in favor of `@famiglio/ide-config`, which ships the same `.editorconfig` and, in its `vscode/` folder, the same `settings.json` and `extensions.json`. To migrate, install `@famiglio/ide-config`, remove the deprecated package, and copy the files from `node_modules/@famiglio/ide-config/`.
+
 ## 5.0.0
 
 ### Major Changes
