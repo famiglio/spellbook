@@ -132,6 +132,19 @@ async function syncEntries(
     }
   }
 
+  // Copies run concurrently, so two sources with the same name in one target
+  // would race, and the result would depend on which copy finished last.
+  const sourceByDestination = new Map<string, string>();
+  for (const { source, destination } of operations) {
+    const previous = sourceByDestination.get(destination);
+    if (previous !== undefined && previous !== source) {
+      throw new Error(
+        `Sources ${previous} and ${source} both copy to ${destination}.`,
+      );
+    }
+    sourceByDestination.set(destination, source);
+  }
+
   await Promise.all(
     operations.map(async ({ source, destination }) => {
       await mkdir(path.dirname(destination), { recursive: true });
@@ -155,4 +168,9 @@ if (!values.from?.length || !values.to?.length) {
   process.exit(1);
 }
 
-await syncEntries(values.from, values.to);
+try {
+  await syncEntries(values.from, values.to);
+} catch (error: unknown) {
+  console.error(error instanceof Error ? error.message : String(error));
+  process.exitCode = 1;
+}
