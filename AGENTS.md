@@ -40,11 +40,11 @@ plugins, and utilities. The adopted standards live in
 | Commit                  | `pnpm commit`                    |
 | Record a release change | `pnpm changeset`                 |
 | Validate Git hooks      | `pnpm validate:githooks`         |
-| Apply GitHub settings   | `pnpm apply:repository-settings` |
+| Apply GitHub settings   | `pnpm apply:settings:repository` |
 
 - Run `pnpm build` once after cloning or after changing workspace packages:
   the repository lints and formats itself using its own packages from `dist/`.
-- A person runs `pnpm apply:repository-settings` and `pnpm release:publish`,
+- A person runs `pnpm apply:settings:repository` and `pnpm release:publish`,
   never an agent (AG-10).
 
 ## Spelling

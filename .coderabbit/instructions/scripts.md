@@ -20,7 +20,7 @@ Scripts in `scripts/` automate repository operations. They run with elevated per
 ### `apply-repository-settings.ts`
 
 - Applies branch protection rulesets, repository settings, and GitHub Actions permissions.
-- Runs in `pnpm apply:repository-settings`.
+- Runs in `pnpm apply:settings:repository`.
 - **High risk**: Changes affect all contributors and CI. Review every line.
 
 ### `review-workspace.ts`

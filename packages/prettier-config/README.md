@@ -24,8 +24,6 @@ publicHoistPattern:
 
 npm, Yarn and Bun hoist the plugins by default and need no change.
 
-[`sbx init prettier`](https://github.com/famiglio/spellbook/tree/main/packages/sbx#init) adds these lines for you.
-
 ## Usage
 
 Create `prettier.config.mjs` (or `prettier.config.ts`) in the project root:

@@ -1,22 +1,18 @@
 /**
  * @file Prettier configuration for this project.
+ * @see {@link https://prettier.io/docs/configuration | Prettier config documentation}
  */
 
-import recommended, { mergeConfigs } from '@famiglio/prettier-config';
+import spellbook, {
+  mergeConfigs,
+  // overrides,
+  // plugins,
+} from '@famiglio/prettier-config';
 
-export default mergeConfigs(recommended, {
-  // Add any customizations here
-  overrides: [
-    {
-      files: [
-        '**/.gitconfig',
-        '**/.gitconfig-*',
-        '**/*.gitconfig-*',
-        '**/*.gitconfig*',
-      ],
-      options: {
-        parser: 'ini',
-      },
-    },
-  ],
+/**
+ * @type {import('prettier').Config}
+ */
+export default mergeConfigs(spellbook, {
+  // plugins: [plugins.astro],
+  // overrides: [overrides.astro],
 });

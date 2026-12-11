@@ -1,5 +1,6 @@
 /**
  * @file ESLint flat configuration for this project.
+ * @see {@link https://eslint.org/docs/latest/use/configure/ | ESLint config documentation}
  */
 
 import { defineConfig, globalIgnores } from 'eslint/config';
@@ -18,7 +19,10 @@ export default defineConfig([
   famiglio.configs.recommended,
   {
     // The VS Code templates of vscode-config allow comments, as in .vscode/.
-    files: ['packages/vscode-config/{settings,extensions}.json'],
+    files: [
+      'packages/vscode-config/{settings,extensions}.json',
+      'skills/spellbook-vscode-config/assets/{settings,extensions}.json',
+    ],
     language: 'json/jsonc',
   },
 ]);

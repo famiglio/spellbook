@@ -31,7 +31,7 @@ CI or reviewers run equivalent checks remotely; installing these tools lets you 
 | ------------------------------------------------------ | -------------------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------ |
 | [CodeRabbit CLI](https://docs.coderabbit.ai/cli)       | Local AI code reviews before marking a PR ready ([PR-9](./standards/pull-requests.md)) | `pnpm review`, `pnpm review:*`               | [CodeRabbit](./integrations/coderabbit.md) |
 | [Socket CLI](https://socket.dev/features/cli)          | Supply-chain dependency scan ([DP-15](./standards/dependencies.md))                    | `pnpm audit:supply-chain`                    | —                                          |
-| [Renovate CLI](https://www.npmjs.com/package/renovate) | Validating `.github/renovate.json5` and previewing updates                             | `pnpm preview:dependency-updates`            | [Renovate](./integrations/renovate.md)     |
+| [Renovate CLI](https://www.npmjs.com/package/renovate) | Validating `.github/renovate.json5` and previewing updates                             | `pnpm prevciew:updates:dependencies`            | [Renovate](./integrations/renovate.md)     |
 
 ## Repository scripts
 
@@ -52,5 +52,5 @@ Every script in [`package.json`](../package.json) follows the [naming standard](
 | `pnpm validate:githooks`         | Validates `.config/lefthook.yml`                                                                                                                                                          |
 | `pnpm preview:packs`             | Previews `npm pack --dry-run` contents for each package ([RL-10](./standards/releases.md))                                                                                                |
 | `pnpm commit`                    | Starts the interactive `czg` commit prompt ([CM-1](./standards/commit-messages.md))                                                                                                       |
-| `pnpm apply:repository-settings` | Applies GitHub repository settings and [`.github/rulesets/protect-default-branch.json`](../.github/rulesets/protect-default-branch.json) (person only, [AG-10](./standards/ai-agents.md)) |
+| `pnpm apply:settings:repository` | Applies GitHub repository settings and [`.github/rulesets/protect-default-branch.json`](../.github/rulesets/protect-default-branch.json) (person only, [AG-10](./standards/ai-agents.md)) |
 | `pnpm release:publish`           | Runs `drpx` to version and publish releases (person only, [AG-10](./standards/ai-agents.md), [RL-15](./standards/releases.md))                                                            |

@@ -44,6 +44,7 @@
 
 | Extension                        | Why it is unwanted                                                                                |
 | -------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `biomejs.biome`                  | Code is linted by ESLint                                                                          |
 | `DavidAnson.vscode-markdownlint` | Markdown is linted by ESLint and formatted by Prettier.                                           |
 | `foxundermoon.shell-format`      | Shell scripts are linted by ESLint + ShellCheck and formatted by Prettier (`prettier-plugin-sh`). |
 

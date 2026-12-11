@@ -6,7 +6,7 @@
  * script of famiglio/drpx, so that it runs on Linux, macOS and Windows.
  *
  * Usage, from the project root: `node apply-repository-settings.ts [--dry-run]`,
- * or `pnpm apply:repository-settings [--dry-run]` in rede. It reads
+ * or `pnpm apply:settings:repository [--dry-run]` in rede. It reads
  * `.github/rulesets/protect-default-branch.json`, and needs the GitHub CLI;
  * applying changes needs admin access to the repository. Self-contained, so
  * the configure-branch-ruleset skill can ship it alone. `--dry-run` shows the

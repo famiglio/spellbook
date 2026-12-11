@@ -49,7 +49,7 @@ export function resolveRootCommit(runGit: GitRunner = defaultRunGit): string {
       `Found multiple root commits (${roots.join(', ')}). Run coderabbit review --base-commit <sha> explicitly.`,
     );
   }
-  return roots[0];
+  return roots[0] as string;
 }
 
 /**

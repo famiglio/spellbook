@@ -3,7 +3,7 @@
     // Uncomment the optional language extensions that your project needs.
 
     // Repository & Monorepo
-    "vercel.turbo",
+    // "vercel.turbo",
 
     // Formatting and Linting (required)
     "dbaeumer.vscode-eslint",
@@ -30,7 +30,7 @@
     "joshbolduc.commitlint",
 
     // Code Review
-    "coderabbit.coderabbit-vscode",
+    // "coderabbit.coderabbit-vscode",
 
     // Markdown & Diagrams
     "bierner.markdown-mermaid",
@@ -55,6 +55,9 @@
     // "golang.go"
   ],
   "unwantedRecommendations": [
+    // Code is linted by ESLint
+    "biomejs.biome",
+
     // Markdown is linted by ESLint and formatted by Prettier
     "DavidAnson.vscode-markdownlint",
 

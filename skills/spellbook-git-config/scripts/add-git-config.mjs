@@ -1,6 +1,7 @@
 #!/usr/bin/env node
+
 /**
- * @file Helper script to set up @famiglio/git-config globally or per-project.
+ * @file Helper script to set up `@famiglio/git-config` globally or per-project.
  * Run with: node path/to/spellbook-git-config/scripts/add-git-config.mjs [--mode global|project] [--force] [--copy]
  */
 import { execSync } from 'node:child_process';

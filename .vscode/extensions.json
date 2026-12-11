@@ -55,6 +55,9 @@
     // "golang.go"
   ],
   "unwantedRecommendations": [
+    // Code is linted by ESLint
+    "biomejs.biome",
+
     // Markdown is linted by ESLint and formatted by Prettier
     "DavidAnson.vscode-markdownlint",
 

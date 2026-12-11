@@ -44,6 +44,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # One step per check, so the failing one is clear (CI-4). The standards
+      # and skills are linted by their own workflows.
+      - name: Audit dependencies for high-severity advisories
+        run: pnpm audit:dependencies
+
       # Build packages since the workspace relies on them directly
       - name: Build packages
         run: pnpm build
@@ -55,11 +60,11 @@ jobs:
       - name: Lint code, Markdown, JSON and shell scripts with ESLint
         run: pnpm exec eslint --no-warn-ignored .
 
-      - name: Lint TypeScript types
-        run: pnpm lint:types
-
       - name: Check formatting with Prettier
         run: pnpm fmt:check
+
+      - name: Lint TypeScript types
+        run: pnpm lint:types
 
       - name: Check spelling with CSpell
         run: pnpm lint:spelling

@@ -68,13 +68,7 @@ export const xmlOverride: OverrideEntry = {
  * EditorConfig files (`.editorconfig`), ang GitAttribute files which use the INI syntax.
  */
 export const editorconfigOverride: OverrideEntry = {
-  files: [
-    '**/.editorconfig',
-    '**/.gitconfig',
-    '**/.gitconfig-*',
-    '**/*.gitconfig-*',
-    '**/*.gitconfig*',
-  ],
+  files: ['**/.editorconfig', '**/*.gitconfig*'],
   options: {
     parser: 'ini',
   },

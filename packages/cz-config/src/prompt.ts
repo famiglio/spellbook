@@ -13,7 +13,7 @@ const TYPE_COLUMN_WIDTH =
   Math.max(...COMMIT_TYPE_DEFINITIONS.map(({ type }) => type.length)) + 2;
 
 /**
- * Commit type choices shown by czg, e.g. `feat:     ✨  A new feature`.
+ * Commit type choices shown by czg, e.g. `feat: ✨ A new feature`.
  */
 const types = COMMIT_TYPE_DEFINITIONS.map(({ type, emoji, description }) => ({
   value: type,
@@ -28,6 +28,7 @@ export const THEME_COLOR_CODE = '38;5;135';
 
 /**
  * czg interactive prompt configuration.
+ * @see {@link https://cz-git.qbb.sh/config/ | czg cli config documentation}
  */
 export const prompt: CommitizenGitOptions = {
   alias: { fd: 'docs: fix typos' },
