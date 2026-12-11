@@ -2,9 +2,10 @@
 
 <!-- cspell:ignore bierner charliermarsh coderabbit dbaeumer debugpy eamodio errorlens esbenp foxundermoon gitlens joshbolduc markdownlint mrmlnc pylance tamasfe timonwong typescriptteam usernamehw vivaxy yoavbls -->
 
-Shareable [VS Code](https://code.visualstudio.com/) settings and extension recommendations for projects that use the spellbook configurations: ESLint, Prettier, CSpell, Commitlint, TypeScript, Vitest, Git/GitHub, and Turborepo, with Next.js, Rust, Python, and Go support.
+> [!WARNING]
+> **Deprecated.** Use [`@famiglio/ide-config`](https://github.com/famiglio/spellbook/tree/main/packages/ide-config) instead: it ships the same `settings.json` and `extensions.json` in its `vscode/` folder, exported as `@famiglio/ide-config/vscode/settings.json` and `@famiglio/ide-config/vscode/extensions.json`, together with the `.editorconfig`. To migrate, run `pnpm remove @famiglio/vscode-config && pnpm add -D @famiglio/ide-config`, and copy the files from `node_modules/@famiglio/ide-config/vscode/`.
 
-[`@famiglio/ide-config`](https://github.com/famiglio/spellbook/tree/main/packages/ide-config) ships the same files, in its `vscode/` folder, together with the `.editorconfig` of [`@famiglio/editorconfig`](https://github.com/famiglio/spellbook/tree/main/packages/editorconfig).
+Shareable [VS Code](https://code.visualstudio.com/) settings and extension recommendations for projects that use the spellbook configurations: ESLint, Prettier, CSpell, Commitlint, TypeScript, Vitest, Git/GitHub, and Turborepo, with Next.js, Rust, Python, and Go support.
 
 ## Install
 

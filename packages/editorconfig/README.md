@@ -1,8 +1,9 @@
 # @famiglio/editorconfig
 
-A shareable [EditorConfig](https://editorconfig.org) file with the indentation and line rules used by the spellbook configurations. It matches the formatting of [`@famiglio/prettier-config`](https://github.com/famiglio/spellbook/tree/main/packages/prettier-config), so files look the same before and after Prettier formats them.
+> [!WARNING]
+> **Deprecated.** Use [`@famiglio/ide-config`](https://github.com/famiglio/spellbook/tree/main/packages/ide-config) instead: it ships the same `.editorconfig`, exported as `@famiglio/ide-config/editorconfig`, together with the VS Code settings and extension recommendations. To migrate, run `pnpm remove @famiglio/editorconfig && pnpm add -D @famiglio/ide-config`, and copy `.editorconfig` from `node_modules/@famiglio/ide-config/`.
 
-[`@famiglio/ide-config`](https://github.com/famiglio/spellbook/tree/main/packages/ide-config) ships the same file together with the VS Code settings and extension recommendations of [`@famiglio/vscode-config`](https://github.com/famiglio/spellbook/tree/main/packages/vscode-config).
+A shareable [EditorConfig](https://editorconfig.org) file with the indentation and line rules used by the spellbook configurations. It matches the formatting of [`@famiglio/prettier-config`](https://github.com/famiglio/spellbook/tree/main/packages/prettier-config), so files look the same before and after Prettier formats them.
 
 ## Install
 
