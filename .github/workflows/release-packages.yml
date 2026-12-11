@@ -104,11 +104,19 @@ jobs:
         id: version
         run: |
           version=$(node --input-type=module -e "
-            import { readdirSync, readFileSync } from 'node:fs';
+            import { existsSync, readdirSync, readFileSync } from 'node:fs';
             const versions = new Set();
+            const repositoryUrl = 'git+https://github.com/' + process.env.GITHUB_REPOSITORY + '.git';
             for (const dir of readdirSync('packages')) {
               const manifest = JSON.parse(readFileSync('packages/' + dir + '/package.json', 'utf8'));
-              if (manifest.private !== true) versions.add(manifest.version);
+              if (manifest.private === true) continue;
+              versions.add(manifest.version);
+              // npm rejects provenance when repository.url does not match this repository.
+              const repository = manifest.repository ?? {};
+              if (repository.url !== repositoryUrl || !existsSync(repository.directory ?? '')) {
+                console.error(manifest.name + ': set repository.url to ' + repositoryUrl + ' and repository.directory to packages/' + dir);
+                process.exit(1);
+              }
             }
             if (versions.size !== 1) {
               console.error('The public packages have different versions: ' + [...versions].join(', '));
