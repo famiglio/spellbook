@@ -31,7 +31,8 @@ function validateCodeRabbitConfig(): void {
     console.warn(
       '⚠️ CodeRabbit CLI not found. Please install it or skip this check.',
     );
-    process.exit(1);
+    process.exitCode = 1;
+    return;
   }
 
   try {
