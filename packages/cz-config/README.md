@@ -44,7 +44,7 @@ See the [czg configuration reference](https://cz-git.qbb.sh/config/) for every o
 
 - **Types:** `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`, `build` and `revert`, each listed with its emoji and description. The emoji is shown in the list but left out of the message unless you set `useEmoji: true`.
 - **Scopes:** `release` and the names of the workspace packages, found by asking the package manager (pnpm, Yarn, npm or Bun). You can select several scopes, which are joined with `,`, or leave the scope empty; custom scopes are disallowed by default (`allowCustomScopes: false`) so messages match `@famiglio/commitlint-config`.
-- **Header and subject:** at most 72 characters, non-empty (`minSubjectLength: 1`), with a lowercase first letter (`upperCaseSubject: false`).
+- **Header and subject:** at most 71 characters, so the header stays within Commitlint's 72 after czg adds a breaking-change `!`, non-empty (`minSubjectLength: 1`), with a lowercase first letter (`upperCaseSubject: false`).
 - **Body and breaking changes:** wraps lines at 100 characters (`breaklineNumber: 100`); use `|` to start a new line. Breaking changes mark `!` before the colon (`markBreakingChangeMode: true`) and are asked for `feat` and `fix` commits.
 - **Issues:** an optional footer with `Closes`, `Fixes`, or `Refs`, such as `Closes #31, #34`.
 - **Alias:** `pnpm exec czg :fd` commits `docs: fix typos` without asking anything.
