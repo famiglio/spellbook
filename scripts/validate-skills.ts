@@ -19,13 +19,6 @@ import { parseArgs } from 'node:util';
 import { parse as parseYaml } from 'yaml';
 
 /**
- * Checks whether a target string contains glob metacharacters.
- */
-function isGlobPattern(target: string): boolean {
-  return /[*?[{]/.test(target);
-}
-
-/**
  * Walks a directory collecting SKILL.md paths.
  */
 function walk(dir: string): string[] {
@@ -40,12 +33,14 @@ function walk(dir: string): string[] {
 }
 
 /**
- * Collects SKILL.md files from targets, expanding glob patterns when present.
+ * Collects SKILL.md files from targets. A target that exists is used as is,
+ * even when its name holds glob characters; any other target is expanded as a
+ * glob pattern, including extglob forms such as `@(a|b)`.
  */
 function collectFiles(targets: string[]): string[] {
   const files: string[] = [];
   for (const t of targets) {
-    const resolvedTargets = isGlobPattern(t) ? globSync(t) : [t];
+    const resolvedTargets = existsSync(t) ? [t] : globSync(t);
     if (resolvedTargets.length === 0) {
       console.error(`Not found: ${t}`);
       process.exit(1);
