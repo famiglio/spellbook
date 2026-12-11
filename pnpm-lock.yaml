@@ -701,6 +701,9 @@ importers:
       '@typescript/native':
         specifier: 'catalog:'
         version: typescript@7.1.0-beta
+      '@vitest/coverage-v8':
+        specifier: 'catalog:'
+        version: 5.1.2(vitest@5.1.2)
       typescript:
         specifier: 'catalog:'
         version: '@typescript/typescript6@6.0.2'
