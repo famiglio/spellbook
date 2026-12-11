@@ -18,13 +18,12 @@ This document expands on the package README with practical guidance for the skil
 - `core.safecrlf = warn` — Warns on mixed line endings
 - `core.filemode = false` — Ignores executable bit changes across filesystems
 - `core.quotepath = false` — Displays non-ASCII characters without escaping
-- `core.excludesfile = ~/.gitignore_global` — Global ignore file path
 
 ### Pull & Fetch
 
 - `pull.rebase = true` — Rebases local commits on top of fetched changes
 - `fetch.prune = true` — Removes stale remote-tracking branches
-- `fetch.pruneTags = true` — Removes stale tags
+- `fetch.pruneTags` — Not set: fetching keeps local tags. Set `fetch.pruneTags = true` yourself to remove tags that the remote deleted
 
 ### Push
 

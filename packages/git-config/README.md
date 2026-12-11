@@ -73,15 +73,16 @@ cp -i node_modules/@famiglio/git-config/.gitattributes .gitattributes
 cp -i node_modules/@famiglio/git-config/.gitignore .gitignore
 ```
 
-Then add to your project's `.git/config`:
+Then include `.gitconfig` from the local Git configuration. Git resolves the path from `.git/config`, so it is `../.gitconfig`. Git reads the committed `.gitattributes` and `.gitignore` by itself:
 
-```ini
-[include]
-path=../.gitconfig
+```bash
+git config --local --replace-all include.path ../.gitconfig '^\.\./\.gitconfig$'
+```
 
-[core]
-attributesFile=.gitattributes
-excludesFile=.gitignore
+Git does not share `.git/config`, so every clone runs that command. Add it to the `prepare` script of `package.json`, which `pnpm install` runs. When the project already has a `prepare` script, append the command with `&&` instead of replacing it:
+
+```json
+"prepare": "git config --local --replace-all include.path ../.gitconfig '^\\.\\./\\.gitconfig$'"
 ```
 
 ## Configuration Details

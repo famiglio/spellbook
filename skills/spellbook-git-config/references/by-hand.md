@@ -6,6 +6,8 @@ This guide explains how to set up the Git configuration without the helper scrip
 
 Best for: personal machines, sharing settings across all your projects.
 
+Ask the user before you change their global Git configuration (SC-10).
+
 ```sh
 # 1. Install globally
 pnpm add -g @famiglio/git-config
@@ -14,19 +16,19 @@ pnpm add -g @famiglio/git-config
 PKG_ROOT="$(pnpm root --global)/@famiglio/git-config"
 
 # 3. Link platform config for this OS, selected at setup time
-# (use .gitconfig-linux, .gitconfig-macos, or .gitconfig-windows)
-git config --global --replace-all include.path "$PKG_ROOT/.gitconfig-linux"
+# (use .gitconfig-linux, .gitconfig-macos, or .gitconfig-windows).
+# --add keeps your other include.path entries; run it once.
+git config --global --add include.path "$PKG_ROOT/.gitconfig-linux"
 
-# 4. Link main config (appended after the platform config)
+# 4. Link main config (after the platform config)
 git config --global --add include.path "$PKG_ROOT/.gitconfig"
 
-# 5. Link gitattributes
+# 5. Link gitattributes and the global gitignore. Check first that they are
+# not set to other files: git config --global --get core.attributesFile
 git config --global core.attributesFile "$PKG_ROOT/.gitattributes"
-
-# 6. Link global gitignore
 git config --global core.excludesFile "$PKG_ROOT/.gitignore"
 
-# 7. Create local overrides file (for user.name, user.email, signing keys)
+# 6. Create local overrides file (for user.name, user.email, signing keys)
 touch ~/.gitconfig.local
 # Git automatically includes it via the [include] section in .gitconfig
 ```
@@ -48,26 +50,27 @@ Best for: teams, CI/CD, ensuring everyone uses the same settings.
 # 1. Install as dev dependency
 pnpm add -D @famiglio/git-config
 
-# 2. Symlink .gitconfig, copy .gitattributes and .gitignore into project root
-# (.gitconfig symlink keeps updates in sync; the copied files exist as real
-# files in a fresh clone, before dependencies are installed)
+# 2. Symlink .gitconfig, and copy .gitattributes and .gitignore when the
+# project has none. Git reads these two only as real files, and they exist in
+# a fresh clone before dependencies are installed. When one exists, merge
+# its rules by hand instead: cp would erase the project's rules.
 ln -s node_modules/@famiglio/git-config/.gitconfig .gitconfig
-cp node_modules/@famiglio/git-config/.gitattributes .gitattributes
-cp node_modules/@famiglio/git-config/.gitignore .gitignore
+test -e .gitattributes || cp node_modules/@famiglio/git-config/.gitattributes .gitattributes
+test -e .gitignore || cp node_modules/@famiglio/git-config/.gitignore .gitignore
 
-# 3. Add to project's .git/config
-cat >> .git/config << 'EOF'
-[include]
-path=.gitconfig
+# 3. Include .gitconfig from the local Git configuration. Git resolves the
+# path from .git/config, so it is ../.gitconfig
+git config --local --replace-all include.path ../.gitconfig '^\.\./\.gitconfig$'
 
-[core]
-attributesFile=.gitattributes
-excludesFile=.gitignore
-EOF
-
-# 4. Commit the files and .git/config
-git add .gitconfig .gitattributes .gitignore .git/config
+# 4. Commit the files, with the manifest and lock file that step 1 changed
+git add .gitconfig .gitattributes .gitignore package.json pnpm-lock.yaml
 git commit -m "chore: add shared git-config from @famiglio/git-config"
+```
+
+Git does not track `.git/config`, so every clone must run step 3. Add it to the `prepare` script of `package.json`, which `pnpm install` runs, and commit `package.json` too. When the project already has a `prepare` script, such as `lefthook install`, append the command with `&&`:
+
+```json
+"prepare": "lefthook install && git config --local --replace-all include.path ../.gitconfig '^\\.\\./\\.gitconfig$'"
 ```
 
 **Alternative: Copy `.gitconfig` instead of symlinking**
@@ -75,7 +78,7 @@ git commit -m "chore: add shared git-config from @famiglio/git-config"
 ```sh
 cp node_modules/@famiglio/git-config/.gitconfig .gitconfig
 # .gitattributes and .gitignore are copied as above either way
-# Then add to .git/config as above
+# Then include it and add the prepare script as above
 ```
 
 **Tradeoffs:**
@@ -106,10 +109,11 @@ pnpm up -g @famiglio/git-config
 
 ```sh
 pnpm up @famiglio/git-config
-git add pnpm-lock.yaml # pnpm up can change the lock file thus it must be committed
-cp node_modules/@famiglio/git-config/.gitattributes .gitattributes
-cp node_modules/@famiglio/git-config/.gitignore .gitignore
-git add .gitattributes .gitignore
+# Merge the new rules into your copies; compare first to keep project rules
+diff .gitattributes node_modules/@famiglio/git-config/.gitattributes
+diff .gitignore node_modules/@famiglio/git-config/.gitignore
+# pnpm up changes the lock file, and can change package.json (DP-2)
+git add package.json pnpm-lock.yaml .gitattributes .gitignore
 git commit -m "chore: update @famiglio/git-config"
 ```
 
@@ -117,11 +121,10 @@ git commit -m "chore: update @famiglio/git-config"
 
 ```sh
 pnpm up @famiglio/git-config
-# Re-copy files:
+# Re-copy .gitconfig, and merge the new rules into the other two as above
 cp node_modules/@famiglio/git-config/.gitconfig .gitconfig
-cp node_modules/@famiglio/git-config/.gitattributes .gitattributes
-cp node_modules/@famiglio/git-config/.gitignore .gitignore
-git add .gitconfig .gitattributes .gitignore
+# pnpm up changes the lock file, and can change package.json (DP-2)
+git add package.json pnpm-lock.yaml .gitconfig .gitattributes .gitignore
 git commit -m "chore: update @famiglio/git-config"
 ```
 
@@ -149,7 +152,8 @@ git lg
 **Config not loading?**
 
 - Check `git config --list --show-origin` for the include.path
-- Ensure paths are absolute, not relative
+- Global: ensure the include paths are absolute
+- Project: the include path is `../.gitconfig`, relative to `.git/config`, and each clone has run the `prepare` script
 - For global: verify `pnpm root --global` returns the correct path
 
 **Platform-specific config not loading?**
@@ -160,4 +164,4 @@ git lg
 **Want to override a setting?**
 
 - Global: add to `~/.gitconfig.local`
-- Project: add to `.git/config` after the `[include]` section, or modify the symlinked/copied file
+- Project: run `git config --local <key> <value>`, or change the copied `.gitconfig`

@@ -5,6 +5,7 @@ license: MIT
 metadata:
   author: famiglio
   package: '@famiglio/git-config'
+  standard: repository-baseline
 ---
 
 # spellbook Git Config
@@ -22,29 +23,35 @@ The files can be used **globally** (linked via `git config --global include.path
 
 ### Option A: Global Configuration (recommended for personal use)
 
-1. **Install** the package globally:
+1. **Ask the user** before changing their global Git configuration (SC-10). Show them what they have now:
+
+   ```sh
+   git config --global --list --show-origin
+   ```
+
+2. **Install** the package globally:
 
    ```sh
    pnpm add -g @famiglio/git-config
    ```
 
-2. **Link the configs** globally:
+3. **Link the configs** globally. `--add` keeps the user's other `include.path` entries:
 
    ```sh
+   PKG_ROOT="$(pnpm root --global)/@famiglio/git-config"
    # Platform config for this OS, selected at setup time
    # (use .gitconfig-linux, .gitconfig-macos, or .gitconfig-windows)
-   git config --global --replace-all include.path "$(pnpm root --global)/@famiglio/git-config/.gitconfig-linux"
-   # Main config (appended after the platform config)
-   git config --global --add include.path "$(pnpm root --global)/@famiglio/git-config/.gitconfig"
+   git config --global --add include.path "$PKG_ROOT/.gitconfig-linux"
+   # Main config, after the platform config
+   git config --global --add include.path "$PKG_ROOT/.gitconfig"
    
-   # Git attributes
-   git config --global core.attributesFile "$(pnpm root --global)/@famiglio/git-config/.gitattributes"
-   
-   # Global gitignore
-   git config --global core.excludesFile "$(pnpm root --global)/@famiglio/git-config/.gitignore"
+   # Git attributes and global gitignore: check first that they are not set
+   # to other files (`git config --global --get core.attributesFile`)
+   git config --global core.attributesFile "$PKG_ROOT/.gitattributes"
+   git config --global core.excludesFile "$PKG_ROOT/.gitignore"
    ```
 
-3. **Add local overrides** (user.name, user.email, signing keys) in `~/.gitconfig.local` — this file is untracked and loaded last.
+4. **Add local overrides** (user.name, user.email, signing keys) in `~/.gitconfig.local` — this file is untracked and loaded last.
 
 ### Option B: Project-Local Configuration (recommended for teams)
 
@@ -54,33 +61,33 @@ The files can be used **globally** (linked via `git config --global include.path
    pnpm add -D @famiglio/git-config
    ```
 
-2. **Symlink** `.gitconfig` and **copy** `.gitattributes` and `.gitignore` into the project:
+2. **Symlink** `.gitconfig`, and **copy** `.gitattributes` and `.gitignore` when the project has none. Git reads `.gitattributes` and `.gitignore` only as real files, and they must exist in a fresh clone before dependencies are installed:
 
    ```sh
-   # Symlink approach for .gitconfig (keeps package updates in sync)
    ln -s node_modules/@famiglio/git-config/.gitconfig .gitconfig
-   # Copy .gitattributes and .gitignore so they exist as real files in a
-   # fresh clone, before dependencies are installed
-   cp node_modules/@famiglio/git-config/.gitattributes .gitattributes
-   cp node_modules/@famiglio/git-config/.gitignore .gitignore
+   test -e .gitattributes || cp node_modules/@famiglio/git-config/.gitattributes .gitattributes
+   test -e .gitignore || cp node_modules/@famiglio/git-config/.gitignore .gitignore
    ```
 
-3. **Add to the project's `.git/config`**:
+   When a file already exists, `cp` would replace it and its project rules. Compare it with `diff .gitignore node_modules/@famiglio/git-config/.gitignore`, and merge the rules you want by hand.
 
-   ```ini
-   [include]
-   path=.gitconfig
+3. **Include `.gitconfig`** from the local Git configuration. Git resolves the path from `.git/config`, so it is `../.gitconfig`:
 
-   [core]
-   attributesFile=.gitattributes
-   excludesFile=.gitignore
+   ```sh
+   git config --local --replace-all include.path ../.gitconfig '^\.\./\.gitconfig$'
    ```
 
-4. **Commit** `.gitconfig`, `.gitattributes`, and `.gitignore` to share the config with the team.
+4. **Run that step in every clone:** Git does not share `.git/config`. Add it to the `prepare` script of `package.json`, which `pnpm install` runs. When the project already has a `prepare` script, append the command with `&&` instead of replacing it:
+
+   ```json
+   "prepare": "git config --local --replace-all include.path ../.gitconfig '^\\.\\./\\.gitconfig$'"
+   ```
+
+5. **Commit** `.gitconfig`, `.gitattributes`, `.gitignore`, `package.json` and `pnpm-lock.yaml` to share the config with the team (DP-2).
 
 ### Using the Script
 
-Run the helper script to set up the configuration:
+Run the helper script to set up the configuration. Its default mode changes the global Git configuration, so ask the user first (SC-10). It keeps other `include.path` entries, and skips existing files and settings unless `--force` is given:
 
 ```sh
 node path/to/spellbook-git-config/scripts/add-git-config.mjs
@@ -89,14 +96,14 @@ node path/to/spellbook-git-config/scripts/add-git-config.mjs
 Options:
 
 - `--mode global` — runs global setup (default)
-- `--mode project` — runs project-local setup (copies/symlinks files)
-- `--force` — overwrites existing files without asking
-- `--copy` — copies files instead of symlinking (project mode only)
+- `--mode project` — runs project-local setup: copies `.gitattributes` and `.gitignore`, links `.gitconfig`, and includes it from the local Git configuration
+- `--force` — replaces existing files and global settings without asking; it erases their rules, so ask the user first
+- `--copy` — copies `.gitconfig` instead of symlinking it (project mode only)
 
 ## Rules
 
-- Never overwrite the user's existing Git config without asking.
-- For project-local setup, commit the files so the team shares the same settings.
+- Ask before changing the user's global Git configuration, and never replace their existing settings or files without asking (SC-10).
+- For project-local setup, commit `.gitattributes` (RB-8) and `.gitignore` (RB-5) so the team shares the same settings.
 - Keep `~/.gitconfig.local` for personal settings (user.name, user.email, signing keys).
 - When a new version of `@famiglio/git-config` is released, re-run the script to get updates.
 - For global setup, the platform-specific config for the current OS is included at setup time — no `includeIf` location condition is needed.
