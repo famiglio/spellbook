@@ -9,7 +9,7 @@ metadata:
 
 # spellbook EditorConfig
 
-`@famiglio/editorconfig` holds an `.editorconfig` file that matches the formatting of `@famiglio/prettier-config`, so files look the same before and after Prettier formats them. Editors read `.editorconfig` only from the folders of the project, so the file must be copied into it.
+`@famiglio/editorconfig` holds an `.editorconfig` file that matches the formatting of `@famiglio/prettier-config`, so files look the same before and after Prettier formats them. Editors read `.editorconfig` only from the folders of the project, so the file must be copied into it. To add it with the VS Code files, use the `spellbook-ide-config` skill and `@famiglio/ide-config` instead.
 
 ## Steps
 

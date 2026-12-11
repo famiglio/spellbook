@@ -8,6 +8,7 @@
 | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | [`@famiglio/eslint-plugin`](./packages/eslint-plugin)         | ESLint flat configs for JavaScript, TypeScript, JSON, Markdown, CSS, shell and Next.js.  |
 | [`@famiglio/prettier-config`](./packages/prettier-config)     | Prettier rules and plugins, with configs for Astro, Svelte, Tailwind CSS, SQL and nginx. |
+| [`@famiglio/ide-config`](./packages/ide-config)               | EditorConfig file, VS Code settings and extension recommendations in one package.        |
 | [`@famiglio/editorconfig`](./packages/editorconfig)           | EditorConfig file with the indentation and line rules of the spellbook configs.          |
 | [`@famiglio/typescript-config`](./packages/typescript-config) | `tsconfig` presets for building, type checking and testing Node.js, React and web apps.  |
 | [`@famiglio/cspell-config`](./packages/cspell-config)         | CSpell configuration for code and docs in five languages.                                |

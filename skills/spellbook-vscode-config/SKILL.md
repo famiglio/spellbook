@@ -9,7 +9,7 @@ metadata:
 
 # spellbook VS Code
 
-`@famiglio/vscode-config` holds a `settings.json` and an `extensions.json` for the `.vscode/` folder. VS Code cannot extend settings from a package, so the files are copied into the project, and they belong to it.
+`@famiglio/vscode-config` holds a `settings.json` and an `extensions.json` for the `.vscode/` folder. VS Code cannot extend settings from a package, so the files are copied into the project, and they belong to it. To add them with the `.editorconfig`, use the `spellbook-ide-config` skill and `@famiglio/ide-config` instead.
 
 ## Steps
 

@@ -19,6 +19,7 @@ body:
         - '@famiglio/editorconfig'
         - '@famiglio/eslint-plugin'
         - '@famiglio/git-config'
+        - '@famiglio/ide-config'
         - '@famiglio/prettier-config'
         - '@famiglio/shared-spells'
         - '@famiglio/typescript-config'

@@ -4,6 +4,8 @@
 
 Shareable [VS Code](https://code.visualstudio.com/) settings and extension recommendations for projects that use the spellbook configurations: ESLint, Prettier, CSpell, Commitlint, TypeScript, Vitest, Git/GitHub, and Turborepo, with Next.js, Rust, Python, and Go support.
 
+[`@famiglio/ide-config`](https://github.com/famiglio/spellbook/tree/main/packages/ide-config) ships the same files, in its `vscode/` folder, together with the `.editorconfig` of [`@famiglio/editorconfig`](https://github.com/famiglio/spellbook/tree/main/packages/editorconfig).
+
 ## Install
 
 ```sh

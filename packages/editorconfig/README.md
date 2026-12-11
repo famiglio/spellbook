@@ -2,6 +2,8 @@
 
 A shareable [EditorConfig](https://editorconfig.org) file with the indentation and line rules used by the spellbook configurations. It matches the formatting of [`@famiglio/prettier-config`](https://github.com/famiglio/spellbook/tree/main/packages/prettier-config), so files look the same before and after Prettier formats them.
 
+[`@famiglio/ide-config`](https://github.com/famiglio/spellbook/tree/main/packages/ide-config) ships the same file together with the VS Code settings and extension recommendations of [`@famiglio/vscode-config`](https://github.com/famiglio/spellbook/tree/main/packages/vscode-config).
+
 ## Install
 
 ```sh
