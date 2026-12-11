@@ -15,8 +15,6 @@ safecrlf=warn
 filemode=false
 # Display non-ASCII characters in file paths without escaping
 quotepath=false
-# Global ignore file path
-excludesfile=~/.gitignore_global
 
 [pull]
 # Rebase local commits on top of fetched changes instead of merging
@@ -25,7 +23,7 @@ rebase=true
 [fetch]
 # Remove stale remote-tracking branches and tags automatically
 prune=true
-pruneTags=true
+# pruneTags=true # fetching does not prune unrelated local tags by default; tag pruning should occur only when explicitly opted into
 
 [push]
 # Automatically set upstream tracking branch on first push
@@ -77,20 +75,9 @@ last=log -1 HEAD --stat
 # Display a colorized, abbreviated commit graph
 lg=log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
 
-# Load Windows-specific settings when working inside C:/ or D:/ drives (case-insensitive)
-[includeIf "gitdir/i:C:/"]
-path=~/.gitconfig-windows
-
-[includeIf "gitdir/i:D:/"]
-path=~/.gitconfig-windows
-
-# Load macOS-specific settings when working inside /Users/
-[includeIf "gitdir:/Users/"]
-path=~/.gitconfig-macos
-
-# Load Linux-specific settings when working inside /home/
-[includeIf "gitdir:/home/"]
-path=~/.gitconfig-linux
+# Platform-specific settings (.gitconfig-linux, .gitconfig-macos,
+# .gitconfig-windows) are selected at setup time and included from the
+# global config, not selected by repository location.
 
 # Load untracked local overrides (e.g., user.name, user.email, signing keys)
 [include]

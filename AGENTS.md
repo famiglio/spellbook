@@ -39,7 +39,7 @@ plugins, and utilities. The adopted standards live in
 | Audit dependencies      | `pnpm audit:dependencies`        |
 | Commit                  | `pnpm commit`                    |
 | Record a release change | `pnpm changeset`                 |
-| Validate Git hooks      | `pnpm validate:githooks`         |
+| Validate Git hooks      | `pnpm validate:config:lefthook`  |
 | Apply GitHub settings   | `pnpm apply:settings:repository` |
 
 - Run `pnpm build` once after cloning or after changing workspace packages:

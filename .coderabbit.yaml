@@ -24,8 +24,6 @@ reviews:
       # Lock files, written by pnpm and the skills installer.
       - '!pnpm-lock.yaml'
       - '!skills-lock.json'
-      # Adopted standards copied from famiglio/rede (still review *.local.md).
-      - '!docs/standards/**/!(*.local).md'
       # Turbo and build outputs.
       - '!.turbo/**'
       - '!**/dist/**'

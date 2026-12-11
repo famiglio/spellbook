@@ -6,11 +6,24 @@
  * Usage: `node scripts/validate-skill.ts [file|dir|glob]* [--ignore-pattern <pattern>]`
  */
 
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import {
+  existsSync,
+  globSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+} from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { parse as parseYaml } from 'yaml';
+
+/**
+ * Checks whether a target string contains glob metacharacters.
+ */
+function isGlobPattern(target: string): boolean {
+  return /[*?[{]/.test(target);
+}
 
 /**
  * Walks a directory collecting SKILL.md paths.
@@ -27,18 +40,25 @@ function walk(dir: string): string[] {
 }
 
 /**
- * Collects SKILL.md files from targets.
+ * Collects SKILL.md files from targets, expanding glob patterns when present.
  */
 function collectFiles(targets: string[]): string[] {
   const files: string[] = [];
   for (const t of targets) {
-    if (!existsSync(t)) {
+    const resolvedTargets = isGlobPattern(t) ? globSync(t) : [t];
+    if (resolvedTargets.length === 0) {
       console.error(`Not found: ${t}`);
       process.exit(1);
     }
-    const stat = statSync(t);
-    if (stat.isDirectory()) files.push(...walk(t));
-    else files.push(path.resolve(t));
+    for (const item of resolvedTargets) {
+      if (!existsSync(item)) {
+        console.error(`Not found: ${item}`);
+        process.exit(1);
+      }
+      const stat = statSync(item);
+      if (stat.isDirectory()) files.push(...walk(item));
+      else files.push(path.resolve(item));
+    }
   }
   return files;
 }

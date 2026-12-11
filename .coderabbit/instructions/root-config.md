@@ -41,7 +41,7 @@ Root configuration files set up the monorepo and affect all packages.
 - **Package declares own deps**: Each package declares its own dependencies in its `package.json` (MR-4).
 - **No cycles**: No package depends on an app, no dependency cycles (MR-6).
 - **Same scripts per package**: Every package has `build`, `lint:types`, `test`, etc. (MR-7).
-- **Turborepo from root**: Run package scripts via `pnpm ^build` etc. (MR-8).
+- **Turborepo from root**: Run package scripts via `pnpm build` etc. (MR-8).
 - **Runtime pins**: `.nvmrc`, `engines.node`, `packageManager` must match (RB-4, NP-1).
 - **Lock files tracked**: Never ignore `pnpm-lock.yaml` (RB-6).
 - **No generated files**: Never track `node_modules/`, `dist/`, `coverage/`, `*.tsbuildinfo`, `*.log`, `.DS_Store` (RB-7).

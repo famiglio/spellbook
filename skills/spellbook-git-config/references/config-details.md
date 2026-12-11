@@ -64,11 +64,11 @@ This document expands on the package README with practical guidance for the skil
 | `last`    | `log -1 HEAD --stat`       | Latest commit with stats               |
 | `lg`      | `log --graph --pretty=...` | Colorized commit graph                 |
 
-### Platform-Specific Includes (auto-loaded via `includeIf`)
+### Platform-Specific Includes (selected at setup time)
 
-- Windows (C:/, D:/) → `.gitconfig-windows`
-- macOS (/Users/) → `.gitconfig-macos`
-- Linux (/home/) → `.gitconfig-linux`
+- Linux → `.gitconfig-linux`
+- macOS → `.gitconfig-macos`
+- Windows → `.gitconfig-windows`
 
 ### Local Overrides
 

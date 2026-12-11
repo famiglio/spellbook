@@ -13,7 +13,7 @@ Without these tools you cannot install dependencies, run checks, or follow the G
 | [Git](https://git-scm.com/)                  | Any recent version                                                                                             | Version control and Lefthook Git hooks                                                   |
 | [GitHub CLI (`gh`)](https://cli.github.com/) | Any recent version                                                                                             | Issues, pull requests, and repository inspection ([IW-1](./standards/issue-workflow.md)) |
 | [Node.js](https://nodejs.org/)               | [`.nvmrc`](../.nvmrc) (`26`) and `engines` (`>=26`) ([RB-4](./standards/repository-baseline.md))               | Running builds, tests, scripts, and tooling                                              |
-| [pnpm](https://pnpm.io/)                     | `packageManager` in [`package.json`](../package.json) (`12.28.0`) ([RB-4](./standards/repository-baseline.md)) | Installing workspace dependencies and running scripts                                    |
+| [pnpm](https://pnpm.io/)                     | `packageManager` in [`package.json`](../package.json) (`12.29.0`) ([RB-4](./standards/repository-baseline.md)) | Installing workspace dependencies and running scripts                                    |
 
 Verify your local setup:
 

@@ -13,21 +13,25 @@ pnpm add -g @famiglio/git-config
 # 2. Find the package root
 PKG_ROOT="$(pnpm root --global)/@famiglio/git-config"
 
-# 3. Link main config (includes platform-specific configs automatically)
-git config --global include.path "$PKG_ROOT/.gitconfig"
+# 3. Link platform config for this OS, selected at setup time
+# (use .gitconfig-linux, .gitconfig-macos, or .gitconfig-windows)
+git config --global --replace-all include.path "$PKG_ROOT/.gitconfig-linux"
 
-# 4. Link gitattributes
+# 4. Link main config (appended after the platform config)
+git config --global --add include.path "$PKG_ROOT/.gitconfig"
+
+# 5. Link gitattributes
 git config --global core.attributesFile "$PKG_ROOT/.gitattributes"
 
-# 5. Link global gitignore
+# 6. Link global gitignore
 git config --global core.excludesFile "$PKG_ROOT/.gitignore"
 
-# 6. Create local overrides file (for user.name, user.email, signing keys)
+# 7. Create local overrides file (for user.name, user.email, signing keys)
 touch ~/.gitconfig.local
-# Git automatically includes it via the [includeIf "gitdir:~"] section in .gitconfig
+# Git automatically includes it via the [include] section in .gitconfig
 ```
 
-**How it works:** The main `.gitconfig` uses `includeIf` to auto-load the platform-specific config based on your home directory path. Your `~/.gitconfig.local` is loaded last, so it overrides everything.
+**How it works:** Setup selects the platform-specific config for the current OS and adds it to the global `include.path` before the main config, so it applies in every repository regardless of checkout location. Your `~/.gitconfig.local` is loaded last, so it overrides everything.
 
 **Tradeoffs:**
 
@@ -145,8 +149,8 @@ git lg
 
 **Platform-specific config not loading?**
 
-- The main `.gitconfig` uses `includeIf "gitdir:/home/"` (Linux), `includeIf "gitdir:/Users/"` (macOS), `includeIf "gitdir:C:/"` (Windows)
-- Verify your home directory matches one of these patterns
+- Setup included the platform file for the current OS: `.gitconfig-linux` (Linux), `.gitconfig-macos` (macOS), or `.gitconfig-windows` (Windows)
+- Check `git config --global --get-all include.path` lists that platform file before `.gitconfig`; re-run setup if it does not
 
 **Want to override a setting?**
 

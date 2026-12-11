@@ -49,6 +49,10 @@ import { config } from '@famiglio/commitlint-config';
  */
 export default {
   ...config,
+  rules: {
+    ...config.rules,
+    'body-max-line-length': [2, 'always', 120],
+  },
 };
 ```
 

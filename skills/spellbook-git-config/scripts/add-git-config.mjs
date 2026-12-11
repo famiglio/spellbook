@@ -25,6 +25,17 @@ const PKG_ROOT = path.resolve(SKILL_ROOT, '..', '..', 'packages', 'git-config');
 const FILES = ['.gitconfig', '.gitattributes', '.gitignore'];
 
 /**
+ * Platform-specific config file for each Node.js `process.platform` value.
+ * Selected at setup time so the helper applies in every repository,
+ * regardless of where it is checked out.
+ */
+const PLATFORM_FILES = {
+  darwin: '.gitconfig-macos',
+  linux: '.gitconfig-linux',
+  win32: '.gitconfig-windows',
+};
+
+/**
  * Runs a command and returns trimmed stdout.
  * @param {string} command - Command to run
  * @param {string[]} args - Arguments for the command
@@ -69,11 +80,46 @@ function setupGlobal(pkgRoot, isForce) {
   console.log('Setting up global Git configuration...');
   console.log(`Package root: ${pkgRoot}`);
 
-  run(
-    'git',
-    ['config', '--global', 'include.path', `${pkgRoot}/.gitconfig`],
-    process.cwd(),
-  );
+  // Platform file first: `--replace-all` collapses any existing include.path
+  // values to the platform file (idempotent on re-run), then `--add`
+  // appends the main config after it.
+  const platformFile = PLATFORM_FILES[process.platform];
+  if (platformFile) {
+    run(
+      'git',
+      [
+        'config',
+        '--global',
+        '--replace-all',
+        'include.path',
+        `${pkgRoot}/${platformFile}`,
+      ],
+      process.cwd(),
+    );
+    console.log(
+      `✓ Linked ${platformFile} for ${process.platform} via include.path`,
+    );
+    run(
+      'git',
+      ['config', '--global', '--add', 'include.path', `${pkgRoot}/.gitconfig`],
+      process.cwd(),
+    );
+  } else {
+    console.log(
+      `⚠ No platform-specific config for ${process.platform} (skipped)`,
+    );
+    run(
+      'git',
+      [
+        'config',
+        '--global',
+        '--replace-all',
+        'include.path',
+        `${pkgRoot}/.gitconfig`,
+      ],
+      process.cwd(),
+    );
+  }
   console.log('✓ Linked .gitconfig via include.path');
 
   run(

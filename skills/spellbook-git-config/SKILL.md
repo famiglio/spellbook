@@ -11,7 +11,7 @@ metadata:
 
 `@famiglio/git-config` provides a shareable Git configuration with:
 
-- **Main config** (`.gitconfig`) — aliases, sensible defaults, auto-includes platform-specific configs
+- **Main config** (`.gitconfig`) — aliases, sensible defaults
 - **Platform-specific configs** (`.gitconfig-linux`, `.gitconfig-macos`, `.gitconfig-windows`) — editor, credentials, filesystem settings
 - **Git attributes** (`.gitattributes`) — line-ending normalization, language-aware diffs, binary handling
 - **Global gitignore** (`.gitignore`) — comprehensive ignore patterns for macOS, Windows, Linux, editors, build outputs
@@ -31,8 +31,11 @@ The files can be used **globally** (linked via `git config --global include.path
 2. **Link the configs** globally:
 
    ```sh
-   # Main config (auto-includes platform-specific configs)
-   git config --global include.path "$(pnpm root --global)/@famiglio/git-config/.gitconfig"
+   # Platform config for this OS, selected at setup time
+   # (use .gitconfig-linux, .gitconfig-macos, or .gitconfig-windows)
+   git config --global --replace-all include.path "$(pnpm root --global)/@famiglio/git-config/.gitconfig-linux"
+   # Main config (appended after the platform config)
+   git config --global --add include.path "$(pnpm root --global)/@famiglio/git-config/.gitconfig"
    
    # Git attributes
    git config --global core.attributesFile "$(pnpm root --global)/@famiglio/git-config/.gitattributes"
@@ -94,7 +97,7 @@ Options:
 - For project-local setup, commit the files so the team shares the same settings.
 - Keep `~/.gitconfig.local` for personal settings (user.name, user.email, signing keys).
 - When a new version of `@famiglio/git-config` is released, re-run the script to get updates.
-- For global setup, the platform-specific configs are auto-loaded via `includeIf` — no extra steps needed.
+- For global setup, the platform-specific config for the current OS is included at setup time — no `includeIf` location condition is needed.
 
 ## References
 

@@ -24,8 +24,12 @@ pnpm add @famiglio/git-config
 ### As a Global Git Config
 
 ```bash
-# Link the main config (includes platform-specific configs automatically)
-git config --global include.path "$(pnpm root --global)/@famiglio/git-config/.gitconfig"
+# Platform config for this OS, selected at setup time
+# (use .gitconfig-linux, .gitconfig-macos, or .gitconfig-windows)
+git config --global --replace-all include.path "$(pnpm root --global)/@famiglio/git-config/.gitconfig-linux"
+
+# Main config (appended after the platform config)
+git config --global --add include.path "$(pnpm root --global)/@famiglio/git-config/.gitconfig"
 
 # Link gitattributes
 git config --global core.attributesFile "$(pnpm root --global)/@famiglio/git-config/.gitattributes"
@@ -118,11 +122,11 @@ excludesFile=.gitignore
 | `last`    | `log -1 HEAD --stat`       | Latest commit with stats               |
 | `lg`      | `log --graph --pretty=...` | Colorized commit graph                 |
 
-**Platform-Specific Includes** (auto-loaded via `includeIf`)
+**Platform-Specific Includes** (selected at setup time)
 
-- Windows (C:/, D:/) → `.gitconfig-windows`
-- macOS (/Users/) → `.gitconfig-macos`
-- Linux (/home/) → `.gitconfig-linux`
+- Linux → `.gitconfig-linux`
+- macOS → `.gitconfig-macos`
+- Windows → `.gitconfig-windows`
 
 **Local Overrides**
 
