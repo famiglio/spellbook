@@ -118,11 +118,19 @@ describe('@famiglio/prettier-config (recommended)', () => {
     );
   });
 
-  it('keeps trailing commas out of JSONC files', async () => {
+  it('adds trailing commas to JSONC files', async () => {
     const source = '{\n"strict":true,\n"noEmit":true}';
 
     expect(await formatWith(source, 'settings.jsonc')).toBe(
-      '{\n  "strict": true,\n  "noEmit": true\n}\n',
+      '{\n  "strict": true,\n  "noEmit": true,\n}\n',
+    );
+  });
+
+  it('formats tsconfig files as JSONC', async () => {
+    const source = '{\n"compilerOptions":{"strict":true}}';
+
+    expect(await formatWith(source, 'tsconfig.build.json')).toBe(
+      '{\n  "compilerOptions": { "strict": true },\n}\n',
     );
   });
 
