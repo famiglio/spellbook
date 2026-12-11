@@ -24,18 +24,40 @@ pnpm add @famiglio/git-config
 ### As a Global Git Config
 
 ```bash
+# Install globally first
+pnpm add --global @famiglio/git-config
+
+PKG_DIR="$(pnpm root --global)/@famiglio/git-config"
+
+# Preserve existing unrelated include.path values
+EXISTING_PATHS=()
+while IFS= read -r line; do
+  [ -n "$line" ] && EXISTING_PATHS+=("$line")
+done < <(git config --global --get-all include.path 2> /dev/null || true)
+
+# Clear all include.path values
+git config --global --unset-all include.path 2> /dev/null || true
+
+# Restore unrelated paths (not managed by this package)
+MANAGED_PATHS=("$PKG_DIR/.gitconfig-linux" "$PKG_DIR/.gitconfig-macos" "$PKG_DIR/.gitconfig-windows" "$PKG_DIR/.gitconfig")
+for path in "${EXISTING_PATHS[@]}"; do
+  if [[ ! " ${MANAGED_PATHS[@]} " =~ " ${path} " ]]; then
+    git config --global --add include.path "$path"
+  fi
+done
+
 # Platform config for this OS, selected at setup time
 # (use .gitconfig-linux, .gitconfig-macos, or .gitconfig-windows)
-git config --global --replace-all include.path "$(pnpm root --global)/@famiglio/git-config/.gitconfig-linux"
+git config --global --add include.path "$PKG_DIR/.gitconfig-linux"
 
 # Main config (appended after the platform config)
-git config --global --add include.path "$(pnpm root --global)/@famiglio/git-config/.gitconfig"
+git config --global --add include.path "$PKG_DIR/.gitconfig"
 
 # Link gitattributes
-git config --global core.attributesFile "$(pnpm root --global)/@famiglio/git-config/.gitattributes"
+git config --global core.attributesFile "$PKG_DIR/.gitattributes"
 
 # Link global gitignore
-git config --global core.excludesFile "$(pnpm root --global)/@famiglio/git-config/.gitignore"
+git config --global core.excludesFile "$PKG_DIR/.gitignore"
 ```
 
 ### As a Project-Local Config

@@ -975,28 +975,48 @@ export function findRuleset(
   name: string,
   branch: string,
 ): Ruleset | undefined {
-  const summaries = ghJson<Ruleset[]>(run, [
-    'api',
-    `repos/${repo}/rulesets?includes_parents=false`,
-  ]).filter((ruleset) => ruleset.source_type === 'Repository');
-  const rulesets = summaries.map((ruleset) =>
-    ghJson<Ruleset>(run, ['api', `repos/${repo}/rulesets/${ruleset.id}`]),
-  );
   const defaultBranchRefs = new Set([
     '~DEFAULT_BRANCH',
     `refs/heads/${branch}`,
   ]);
-  const matches = rulesets.filter(
+  const wildcardRefs = new Set(['refs/heads/*', 'refs/heads/**']);
+
+  // Paginate through all rulesets (GitHub API returns max 30 per page)
+  const allRulesets: Ruleset[] = [];
+  let page = 1;
+  while (true) {
+    const summaries = ghJson<Ruleset[]>(run, [
+      'api',
+      `repos/${repo}/rulesets?includes_parents=false&per_page=100&page=${page}`,
+    ]).filter((ruleset) => ruleset.source_type === 'Repository');
+
+    if (summaries.length === 0) break;
+
+    for (const summary of summaries) {
+      const fullRuleset = ghJson<Ruleset>(run, [
+        'api',
+        `repos/${repo}/rulesets/${summary.id}`,
+      ]);
+      allRulesets.push(fullRuleset);
+    }
+
+    if (summaries.length < 100) break;
+    page++;
+  }
+
+  const matches = allRulesets.filter(
     (ruleset) =>
       ruleset.name.toLowerCase() === name.toLowerCase() ||
       (ruleset.target === 'branch' &&
-        (ruleset.conditions?.ref_name?.include ?? []).some((ref) =>
-          defaultBranchRefs.has(ref),
+        (ruleset.conditions?.ref_name?.include ?? []).some(
+          (ref) => defaultBranchRefs.has(ref) || wildcardRefs.has(ref),
         )),
   );
+
   if (matches.length === 0) {
     return undefined;
   }
+
   if (matches.length > 1) {
     const list = matches
       .map((ruleset) => `${ruleset.id} ("${ruleset.name}")`)
@@ -1005,22 +1025,39 @@ export function findRuleset(
       `Found multiple matching rulesets on ${repo}: ${list}. Merge or remove the duplicates in GitHub before running this script.`,
     );
   }
+
   const [match] = matches;
   if (!match) {
     return undefined;
   }
+
   const include = match.conditions?.ref_name?.include ?? [];
   const exclude = match.conditions?.ref_name?.exclude ?? [];
+
+  const hasWildcardInclude = include.some((ref) => wildcardRefs.has(ref));
+  const _hasWildcardExclude = exclude.some((ref) => wildcardRefs.has(ref));
+
   const targetsOnlyDefaultBranch =
     match.target === 'branch' &&
     include.length > 0 &&
-    include.every((ref) => defaultBranchRefs.has(ref)) &&
+    include.every(
+      (ref) => defaultBranchRefs.has(ref) || wildcardRefs.has(ref),
+    ) &&
     exclude.length === 0;
-  if (!targetsOnlyDefaultBranch) {
+
+  if (!targetsOnlyDefaultBranch && !hasWildcardInclude) {
     throw new Error(
       `Refusing to overwrite ruleset ${match.id} ("${match.name}") because its scope (target: ${match.target ?? 'unknown'}, include: ${include.join(', ') || 'none'}, exclude: ${exclude.join(', ') || 'none'}) extends beyond ${branch}.`,
     );
   }
+
+  // If the existing ruleset has a wildcard include, warn but allow overwrite
+  if (hasWildcardInclude) {
+    console.warn(
+      `Existing ruleset ${match.id} ("${match.name}") has wildcard ref patterns. Overwriting with default-branch-only ruleset.`,
+    );
+  }
+
   return match;
 }
 
@@ -1309,6 +1346,19 @@ export function applySettings(options: SettingsOptions = {}): void {
 
   if (shouldSkipRuleset) {
     return;
+  }
+
+  // Recheck the remote branch/commit to ensure we're applying to the latest state
+  const remoteCommit = run([
+    'api',
+    `repos/${repo}/commits/${branch}`,
+    '--jq',
+    '.sha',
+  ]);
+  if (commit !== remoteCommit) {
+    throw new Error(
+      `The checkout is at ${commit.slice(0, 7)}, but ${branch} on GitHub is now at ${remoteCommit.slice(0, 7)} (changed since preflight). Switch to ${branch} and run git pull --ff-only, then retry.`,
+    );
   }
 
   log(

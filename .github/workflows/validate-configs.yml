@@ -21,7 +21,7 @@ env:
 
 jobs:
   check:
-    name: Validate Skills
+    name: Validate Configs
     runs-on: ubuntu-latest
     timeout-minutes: 15
 

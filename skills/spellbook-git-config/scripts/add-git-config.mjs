@@ -80,10 +80,61 @@ function setupGlobal(pkgRoot, isForce) {
   console.log('Setting up global Git configuration...');
   console.log(`Package root: ${pkgRoot}`);
 
+  // Get existing include.path values to preserve unrelated ones
+  let existingPaths = [];
+  try {
+    const output = run(
+      'git',
+      ['config', '--global', '--get-all', 'include.path'],
+      process.cwd(),
+    );
+    // Handle CRLF line endings
+    existingPaths = output.split(/\r?\n/).filter((p) => p.trim() !== '');
+  } catch {
+    // No existing include.path values
+  }
+
+  // Paths we manage
+  const platformFile = PLATFORM_FILES[process.platform];
+  const managedPaths = [];
+  if (platformFile) {
+    managedPaths.push(`${pkgRoot}/${platformFile}`);
+  }
+  managedPaths.push(`${pkgRoot}/.gitconfig`);
+
+  // Filter out our managed paths from existing
+  const unrelatedPaths = existingPaths.filter(
+    (p) => !managedPaths.includes(p.trim()),
+  );
+
+  // Clear all include.path values first
+  try {
+    run(
+      'git',
+      ['config', '--global', '--unset-all', 'include.path'],
+      process.cwd(),
+    );
+  } catch {
+    // Ignore if no include.path exists
+  }
+
+  // Restore unrelated paths first
+  for (const unrelatedPath of unrelatedPaths) {
+    run(
+      'git',
+      ['config', '--global', '--add', 'include.path', unrelatedPath.trim()],
+      process.cwd(),
+    );
+  }
+  if (unrelatedPaths.length > 0) {
+    console.log(
+      `✓ Preserved ${unrelatedPaths.length} unrelated include.path entries`,
+    );
+  }
+
   // Platform file first: `--replace-all` collapses any existing include.path
   // values to the platform file (idempotent on re-run), then `--add`
   // appends the main config after it.
-  const platformFile = PLATFORM_FILES[process.platform];
   if (platformFile) {
     run(
       'git',
