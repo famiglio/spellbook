@@ -1,5 +1,19 @@
 # @famiglio/eslint-plugin
 
+## 5.0.0
+
+### Minor Changes
+
+- [#8](https://github.com/famiglio/spellbook/pull/8) [`ca7c022`](https://github.com/famiglio/spellbook/commit/ca7c0220c13f16647637ac0cc17b91dc032aaf9f) Thanks [@dcdavidev](https://github.com/dcdavidev)! - JSONC files, `tsconfig*.json` files and the JSON files in `.vscode/` now get trailing commas: Prettier formats them with the `jsonc` parser and `trailingComma: 'all'`, and the ESLint JSON configuration accepts trailing commas. Run `pnpm lint+fmt:fix` once after the update to add them.
+  
+  `@famiglio/eslint-plugin` now exports `configs` and the `ESLintConfig` type from its root. `@famiglio/prettier-config` exports `overrides` and `plugins` from its root, and no longer ignores `AGENTS.md` and `CLAUDE.md`, so Prettier formats them.
+
+### Patch Changes
+
+- [#10](https://github.com/famiglio/spellbook/pull/10) [`d4d5507`](https://github.com/famiglio/spellbook/commit/d4d550771c9a0b92ee25b4ea45e6f4eb925730fb) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Require `typescript-eslint` 8.75.0, `eslint-config-prettier` 10.2.0, `@next/eslint-plugin-next` 16.5.1 and `eslint-plugin-jsdoc` 65.7.5 or later.
+- Updated dependencies [[`ca7c022`](https://github.com/famiglio/spellbook/commit/ca7c0220c13f16647637ac0cc17b91dc032aaf9f)]:
+  - @famiglio/shared-spells@5.0.0
+
 ## 4.0.0
 
 ### Major Changes

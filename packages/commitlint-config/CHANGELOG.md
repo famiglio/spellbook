@@ -1,5 +1,12 @@
 # @famiglio/commitlint-config
 
+## 5.0.0
+
+### Patch Changes
+
+- Updated dependencies [[`ca7c022`](https://github.com/famiglio/spellbook/commit/ca7c0220c13f16647637ac0cc17b91dc032aaf9f)]:
+  - @famiglio/shared-spells@5.0.0
+
 ## 4.0.0
 
 ### Patch Changes

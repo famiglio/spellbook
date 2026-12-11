@@ -1,5 +1,20 @@
 # @famiglio/cspell-config
 
+## 5.0.0
+
+### Major Changes
+
+- [#8](https://github.com/famiglio/spellbook/pull/8) [`ca7c022`](https://github.com/famiglio/spellbook/commit/ca7c0220c13f16647637ac0cc17b91dc032aaf9f) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Remove the `dictionaries` export. Use `DICTIONARIES` instead, which holds the same list.
+  
+  `DICTIONARIES`, `LANGUAGE_DICTIONARIES` and `words` are now `readonly string[]`. Copy them before you change them, for example `[...words, 'kubectl']`.
+  
+  Add the `configs` object, which maps each configuration name, such as `recommended-it` or `polyglot`, to its configuration, and the `@famiglio/cspell-config/data` and `@famiglio/cspell-config/utils` entry points. The accepted words now spell `chakra` correctly, and no longer include `insection`.
+
+### Patch Changes
+
+- Updated dependencies [[`ca7c022`](https://github.com/famiglio/spellbook/commit/ca7c0220c13f16647637ac0cc17b91dc032aaf9f)]:
+  - @famiglio/shared-spells@5.0.0
+
 ## 4.0.0
 
 ### Minor Changes

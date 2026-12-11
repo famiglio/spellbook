@@ -1,5 +1,11 @@
 # @famiglio/shared-spells
 
+## 5.0.0
+
+### Patch Changes
+
+- [#8](https://github.com/famiglio/spellbook/pull/8) [`ca7c022`](https://github.com/famiglio/spellbook/commit/ca7c0220c13f16647637ac0cc17b91dc032aaf9f) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Remove `@sbx/` from the `monorepo` import group: no spellbook package uses that scope any more.
+
 ## 4.0.0
 
 No changes in this release.
