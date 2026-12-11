@@ -58,10 +58,10 @@
     "test": "turbo run test",
     "test:coverage": "turbo run test:coverage",
     "validate": "pnpm run \"/^validate:(?!config$)/\"",
-    "validate:config": "pnpm run \"/^validate:config:/\"",
     "validate:config:coderabbit": "pnpm run .script:validate-config-coderabbit",
     "validate:config:lefthook": "lefthook validate",
     "validate:config:renovate": "pnpm run .cmd:renovate-config-validator --strict",
+    "validate:configs": "pnpm run \"/^validate:config:/\"",
     "validate:skills": "pnpm run .script:validate-skills skills/"
   },
   "devDependencies": {
