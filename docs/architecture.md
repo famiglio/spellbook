@@ -4,17 +4,17 @@ Spellbook is a pnpm workspace and Turborepo monorepo of 9 shareable `@famiglio/*
 
 ## Repository layout
 
-| Path                                                                         | What it holds                                                                                                           |
-| ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| [`packages/`](../packages/)                                                  | Published `@famiglio/*` configuration packages, plugins, and shared helpers                                             |
-| [`skills/`](../skills/)                                                      | Companion agent skills (`spellbook-*`) following the [Agent Skills specification](https://agentskills.io/specification) |
-| [`scripts/`](../scripts/)                                                    | Repository maintenance scripts (`review-workspace.ts` and `apply-repository-settings*`)                                 |
-| [`docs/`](./README.md)                                                       | Repository guides, integration docs, and adopted Famiglio standards in [`docs/standards/`](./standards/README.md)       |
-| [`.github/`](../.github/)                                                    | CI workflows, issue forms, pull request template, branch ruleset, and Renovate configuration                            |
-| [`.coderabbit.yaml`](../.coderabbit.yaml), [`.coderabbit/`](../.coderabbit/) | CodeRabbit v3 review configuration and path-scoped review instructions                                                  |
-| [`.config/`](../.config/)                                                    | CSpell (`cspell.yaml`, `project-words.txt`) and Lefthook (`lefthook.yml`) configs                                       |
-| [`.changeset/`](../.changeset/)                                              | Changesets release configuration and pending release notes                                                              |
-| [`.vscode/`](../.vscode/)                                                    | Recommended VS Code settings and extensions kept in sync with `@famiglio/ide-config`                                    |
+| Path                                                                         | What it holds                                                                                                                                          |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`packages/`](../packages/)                                                  | Published `@famiglio/*` configuration packages, plugins, and shared helpers                                                                            |
+| [`skills/`](../skills/)                                                      | Companion agent skills (`spellbook-*`) following the [Agent Skills specification](https://agentskills.io/specification)                                |
+| [`scripts/`](../scripts/)                                                    | Repository maintenance scripts (`review-workspace.ts` and `apply-release-environments.ts`); the other maintenance commands come from `@famiglio/rites` |
+| [`docs/`](./README.md)                                                       | Repository guides, integration docs, and adopted Famiglio standards in [`docs/standards/`](./standards/README.md)                                      |
+| [`.github/`](../.github/)                                                    | CI workflows, issue forms, pull request template, branch ruleset, and Renovate configuration                                                           |
+| [`.coderabbit.yaml`](../.coderabbit.yaml), [`.coderabbit/`](../.coderabbit/) | CodeRabbit v3 review configuration and path-scoped review instructions                                                                                 |
+| [`.config/`](../.config/)                                                    | CSpell (`cspell.yaml`, `project-words.txt`) and Lefthook (`lefthook.yml`) configs                                                                      |
+| [`.changeset/`](../.changeset/)                                              | Changesets release configuration and pending release notes                                                                                             |
+| [`.vscode/`](../.vscode/)                                                    | Recommended VS Code settings and extensions kept in sync with `@famiglio/ide-config`                                                                   |
 
 ## Packages and dependency graph
 

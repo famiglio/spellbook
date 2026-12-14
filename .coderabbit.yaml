@@ -106,8 +106,8 @@ reviews:
       configuration, ADRs, and adopted Famiglio standards.
 
       Higher risk:
-      - scripts/apply-repository-settings.ts or .github/rulesets/**: they
-        change repository security and branch protection settings.
+      - .github/rulesets/**, or the apply:settings:* scripts in package.json:
+        they change repository security and branch protection settings.
       - .github/workflows/**: they run in CI with repository permissions.
       - An adopted standard copy in docs/standards/<id>.md is edited directly
         instead of recording a departure in docs/standards/<id>.local.md or an
