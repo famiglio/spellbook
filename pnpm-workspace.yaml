@@ -27,6 +27,7 @@ catalog:
   '@eslint/json': ^2.1.2
   '@eslint/markdown': ^9.0.0
   '@eslint/shell': ^0.1.2
+  '@famiglio/rites': ^0.3.0
   '@next/eslint-plugin-next': ^16.5.1
   '@prettier/plugin-xml': ^3.4.2
   '@types/node': ^26.6.11
@@ -78,6 +79,9 @@ minimumReleaseAgeExclude:
   - '@changesets/should-skip-package@1.0.1'
   - '@changesets/types@7.1.0'
   - '@changesets/write@1.1.0'
+  # Our own CLI, published on 2026-12-14. Remove once 0.3.0 is older than
+  # the release delay.
+  - '@famiglio/rites@0.3.0'
   - eslint-plugin-jsdoc@65.6.1
 
 publicHoistPattern:
