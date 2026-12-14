@@ -57,7 +57,7 @@ history and leak, and removing them later means rewriting it.
 ### Configuration
 
 - **RB-9** (must) Commit an `.editorconfig` with `root = true`, from
-  `@famiglio/editorconfig` when the project uses the spellbook tools.
+  `@famiglio/ide-config` when the project uses the spellbook tools.
 - **RB-10** (should) Put tool configuration in `.config/` when the tool reads
   it from there by itself, and leave at the root what a tool requires there.
   Never move a file only to load it again with a `--config` flag.

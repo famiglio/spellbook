@@ -367,10 +367,8 @@ The standards are in [`docs/standards/`](docs/standards/README.md). Follow these
 - **RB-6** (must not) Ignore lock files, such as `pnpm-lock.yaml` or `uv.lock`.
 - **RB-7** (must not) Track generated files, such as `node_modules/`, `dist/`, `coverage/`, `*.tsbuildinfo`, `*.log` or `.DS_Store`.
 - **RB-8** (must) Commit a `.gitattributes` that stores text files with LF line endings and marks binary files as `binary`.
-- **RB-9** (must) Commit an `.editorconfig` with `root = true`, from `@famiglio/editorconfig` when the project uses the spellbook tools.
+- **RB-9** (must) Commit an `.editorconfig` with `root = true`, from `@famiglio/ide-config` when the project uses the spellbook tools.
 - **RB-12** (must not) Create, move or delete files outside the task. Report missing baseline files instead.
-
-Departures of this project: [repository-baseline.local.md](docs/standards/repository-baseline.local.md).
 
 ### Runtime configuration
 
