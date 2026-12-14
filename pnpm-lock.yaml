@@ -237,6 +237,9 @@ catalogs:
     '@eslint/shell':
       specifier: ^0.1.2
       version: 0.1.2
+    '@famiglio/rites':
+      specifier: ^0.3.0
+      version: 0.3.0
     '@next/eslint-plugin-next':
       specifier: ^16.5.1
       version: 16.5.1
@@ -339,9 +342,6 @@ catalogs:
     vitest:
       specifier: ^5.1.2
       version: 5.1.2
-    yaml:
-      specifier: ^2.9.1
-      version: 2.9.1
 
 importers:
 
@@ -377,6 +377,9 @@ importers:
       '@famiglio/prettier-config':
         specifier: workspace:*
         version: link:packages/prettier-config
+      '@famiglio/rites':
+        specifier: 'catalog:'
+        version: 0.3.0
       '@famiglio/typescript-config':
         specifier: workspace:*
         version: link:packages/typescript-config
@@ -422,9 +425,6 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: '@typescript/typescript6@6.0.2'
-      yaml:
-        specifier: 'catalog:'
-        version: 2.9.1
 
   packages/commitlint-config:
     dependencies:
@@ -1553,6 +1553,11 @@ packages:
     resolution: {integrity: sha512-LmvpGgfc2APaeMtWDIW3OKNTs6D/oLEPPQNYyPYYsUOdpx+mTxeChdzifg37C0lKJibq/ZozDDXWs1kRBbPFtA==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
+  '@famiglio/rites@0.3.0':
+    resolution: {integrity: sha512-+MufAJz3XHSJyhVoafioOYNdxEckX+pPYehTeLo9AfsQWwztiWrDxezknpYgN79eboa6w9me8OU4lxS4XCV9mw==}
+    engines: {node: '>=26'}
+    hasBin: true
+
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
     engines: {node: '>=18.18.0'}
@@ -2430,6 +2435,10 @@ packages:
     resolution: {integrity: sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==}
     engines: {node: '>=6'}
 
+  commander@14.0.3:
+    resolution: {integrity: sha512-H+y0Jo/T1RZ9qPP4Eh1pkcQcLRglraJaSLoyOtHxu6AapkjWVCy2Sit1QQ4x3Dng8qDlSsZEet7g5Pq06MvTgw==}
+    engines: {node: '>=20'}
+
   commander@15.1.0:
     resolution: {integrity: sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==}
     engines: {node: '>=22.12.0'}
@@ -2878,6 +2887,11 @@ packages:
     peerDependenciesMeta:
       picomatch:
         optional: true
+
+  figlet@1.13.0:
+    resolution: {integrity: sha512-gtv594/YXiGqBNyxnz7OcJkFwJ8VHv8nKPQpg6lKNvkAj3tBVI5rP+sapaTQ96EsBl063MNZMGwCjB80ymcnXA==}
+    engines: {node: '>= 17.0.0'}
+    hasBin: true
 
   file-entry-cache@11.1.5:
     resolution: {integrity: sha512-+PFTHITI08JIGhnNpGNI8T8inUpgZfk3GNEqfT9R2zZV2iFXg3CvqzSl/uEhs7TSGujYRELEANyDvS8Fj7+S7Q==}
@@ -5043,6 +5057,11 @@ snapshots:
       '@eslint/plugin-kit': 0.7.3
       mvdan-sh: 0.10.1
 
+  '@famiglio/rites@0.3.0':
+    dependencies:
+      figlet: 1.13.0
+      yaml: 2.9.1
+
   '@humanfs/core@0.19.2':
     dependencies:
       '@humanfs/types': 0.15.0
@@ -5697,6 +5716,8 @@ snapshots:
 
   clsx@2.1.1: {}
 
+  commander@14.0.3: {}
+
   commander@15.1.0: {}
 
   commander@2.20.3: {}
@@ -6267,6 +6288,10 @@ snapshots:
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
       picomatch: 4.0.7
+
+  figlet@1.13.0:
+    dependencies:
+      commander: 14.0.3
 
   file-entry-cache@11.1.5:
     dependencies:
