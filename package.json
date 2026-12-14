@@ -24,15 +24,12 @@
     ".cmd:lefthook": "lefthook",
     ".cmd:prettier": "prettier --ignore-unknown",
     ".cmd:renovate": "pnpm --allow-build=core-js-pure,dtrace-provider,protobufjs,re2 dlx renovate",
-    ".cmd:renovate-config-validator": "pnpm dlx --allow-build=core-js-pure,dtrace-provider,protobufjs,re2 --package renovate renovate-config-validator",
     ".cmd:rites": "rites",
     ".script:apply-release-environments": "tsx scripts/apply-release-environments.ts",
     ".script:apply-repository-settings": "tsx scripts/apply-repository-settings.ts",
     ".script:review-workspace": "tsx scripts/review-workspace.ts",
     ".script:sync-files": "tsx scripts/sync-files.ts",
     ".script:sync-files:prettierignore": "pnpm run .script:sync-files -f \"packages/prettier-config/assets/.prettierignore\"",
-    ".script:validate-config-coderabbit": "node scripts/validate-config-coderabbit.ts",
-    ".script:validate-skills": "tsx scripts/validate-skills.ts",
     "apply:settings:environments": "pnpm run .script:apply-release-environments",
     "apply:settings:repository": "pnpm run .script:apply-repository-settings",
     "audit:dependencies": "pnpm audit --audit-level=high",
@@ -65,11 +62,11 @@
     "sync:license": "pnpm run .script:sync-files -f LICENSE -t \"packages/*\"",
     "test": "turbo run test",
     "test:coverage": "turbo run test:coverage",
-    "validate:config:coderabbit": "pnpm run .script:validate-config-coderabbit",
+    "validate:config:coderabbit": "pnpm run .cmd:rites configs coderabbit --validate",
     "validate:config:lefthook": "pnpm run .cmd:lefthook validate",
-    "validate:config:renovate": "pnpm run .cmd:renovate-config-validator --strict",
+    "validate:config:renovate": "pnpm run .cmd:rites configs renovate --validate",
     "validate:configs": "pnpm run \"/^validate:config:/\"",
-    "validate:skills": "pnpm run .script:validate-skills skills/"
+    "validate:skills": "pnpm run .cmd:rites skills --validate skills/"
   },
   "devDependencies": {
     "@changesets/changelog-github": "catalog:",
@@ -97,8 +94,7 @@
     "prettier-plugin-toml": "catalog:",
     "tsx": "catalog:",
     "turbo": "catalog:",
-    "typescript": "catalog:",
-    "yaml": "catalog:"
+    "typescript": "catalog:"
   },
   "packageManager": "pnpm@12.29.0",
   "engines": {

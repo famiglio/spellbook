@@ -55,10 +55,10 @@ The configuration validator needs no token.
 After changing [`.github/renovate.json5`](../../.github/renovate.json5), validate it from the repository root:
 
 ```sh
-npx --package renovate -- renovate-config-validator --strict
+pnpm validate:config:renovate
 ```
 
-Omit the filename so the validator checks `.github/renovate.json5` as a repository configuration rather than a global server config. `--strict` also rejects deprecated options.
+It runs `rites configs renovate --validate`, which runs `renovate-config-validator --strict` on `.github/renovate.json5` as a repository configuration. `--strict` also rejects deprecated options.
 
 ## Try it locally
 

@@ -342,9 +342,6 @@ catalogs:
     vitest:
       specifier: ^5.1.2
       version: 5.1.2
-    yaml:
-      specifier: ^2.9.1
-      version: 2.9.1
 
 importers:
 
@@ -428,9 +425,6 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: '@typescript/typescript6@6.0.2'
-      yaml:
-        specifier: 'catalog:'
-        version: 2.9.1
 
   packages/commitlint-config:
     dependencies:
