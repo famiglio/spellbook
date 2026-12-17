@@ -1,13 +1,14 @@
 {
+  "enabledPlugins": {
+    "rede@famiglio": true
+  },
   "extraKnownMarketplaces": {
     "famiglio": {
       "source": {
         "source": "github",
         "repo": "famiglio/rede"
-      }
+      },
+      "autoUpdate": true
     }
-  },
-  "enabledPlugins": {
-    "rede@famiglio": true
   }
 }

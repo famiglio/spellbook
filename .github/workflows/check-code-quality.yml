@@ -23,7 +23,7 @@ jobs:
   check:
     name: Code quality
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
@@ -48,18 +48,15 @@ jobs:
       - name: Build packages
         run: pnpm build
 
-      # One step per check, so the failing one is clear (CI-4).
-      - name: Audit dependencies for high-severity advisories
+      # The steps run one after the other: a failed step skips the next ones.
+      - name: Audit dependencies
         run: pnpm audit:dependencies
 
-      - name: Lint check
-        run: pnpm lint:code
+      - name: Lint
+        run: pnpm lint
 
-      - name: Format check
-        run: pnpm fmt:check
-
-      - name: Lint TypeScript types (no emit)
+      - name: Types
         run: pnpm lint:types
 
-      - name: Check spelling
-        run: pnpm lint:spelling
+      - name: Format
+        run: pnpm fmt

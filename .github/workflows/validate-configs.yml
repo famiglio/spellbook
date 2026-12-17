@@ -17,13 +17,12 @@ concurrency:
 env:
   # The Git hooks are not needed in CI.
   LEFTHOOK: 0
-  TURBO_TELEMETRY_DISABLED: 1
 
 jobs:
-  check:
-    name: Validate Configs
+  configs:
+    name: Configs
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
@@ -44,11 +43,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Install Coderabbit.ai CLI
+      # Required by validate:config:coderabbit.
+      - name: Install CodeRabbit CLI
         run: |
           curl -fsSL https://cli.coderabbit.ai/install.sh | sh
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          echo "${HOME}/.local/bin" >> "${GITHUB_PATH}"
 
-      # Build packages since the workspace relies on them directly
-      - name: Validate Skills
+      # Runs every validate:config:* script of package.json.
+      - name: Validate the configuration files
         run: pnpm validate:configs

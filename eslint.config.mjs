@@ -15,15 +15,18 @@ export default defineConfig([
 
     // Famiglio's Rede Standards except *.local.md files
     'docs/standards/**/!(*.local).md',
+
+    // Locally installed AI Agents plugins
+    '.agents/plugins/**',
   ]),
 
   famiglio.configs.recommended,
+
   {
     // The VS Code templates of ide-config allow comments, as in .vscode/.
     files: [
       '**/tsconfig*.json',
       'packages/ide-config/vscode/{settings,extensions}.json',
-      'skills/spellbook-ide-config/assets/vscode/{settings,extensions}.json',
     ],
     plugins: { json: jsonPlugin },
     language: 'json/jsonc',
