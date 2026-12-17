@@ -28,26 +28,25 @@ plugins, and utilities. The adopted standards live in
 
 ## Project
 
-| Task                       | Command                            |
-| -------------------------- | ---------------------------------- |
-| Install                    | `pnpm install`                     |
-| Build                      | `pnpm build`                       |
-| Fix                        | `pnpm lint+fmt:fix`                |
-| Check                      | `pnpm lint+fmt:check`              |
-| Test                       | `pnpm test`                        |
-| Test coverage              | `pnpm test:coverage`               |
-| Audit dependencies         | `pnpm audit:dependencies`          |
-| Commit                     | `pnpm commit`                      |
-| Record a release change    | `pnpm changeset`                   |
-| Validate Git hooks         | `pnpm validate:config:lefthook`    |
-| Apply GitHub settings      | `pnpm apply:settings:repository`   |
-| Apply release environments | `pnpm apply:settings:environments` |
+| Task                    | Command                         |
+| ----------------------- | ------------------------------- |
+| Install                 | `pnpm install`                  |
+| Build                   | `pnpm build`                    |
+| Fix                     | `pnpm lint+fmt:fix`             |
+| Check                   | `pnpm lint+fmt:check`           |
+| Test                    | `pnpm test`                     |
+| Test coverage           | `pnpm test:coverage`            |
+| Audit dependencies      | `pnpm audit:dependencies`       |
+| Commit                  | `pnpm commit`                   |
+| Record a release change | `pnpm changeset`                |
+| Validate Git hooks      | `pnpm validate:config:lefthook` |
 
 - Run `pnpm build` once after cloning or after changing workspace packages:
   the repository lints and formats itself using its own packages from `dist/`.
-- A person runs `pnpm apply:settings:repository` and
-  `pnpm apply:settings:environments`, merges the version pull request, and
-  approves the `npm` environment; CI publishes. Never an agent (AG-10).
+- A person changes GitHub repository settings (such as applying
+  `.github/rulesets/protect-default-branch.json` via `gh api`), merges pull
+  requests and version pull requests, and approves the `npm` environment; CI
+  publishes. Never an agent without a person's request (AG-10).
 
 ## Spelling
 
