@@ -21,12 +21,12 @@ export default defineConfig([
   ]),
 
   famiglio.configs.recommended,
+
   {
     // The VS Code templates of ide-config allow comments, as in .vscode/.
     files: [
       '**/tsconfig*.json',
       'packages/ide-config/vscode/{settings,extensions}.json',
-      'skills/spellbook-ide-config/assets/vscode/{settings,extensions}.json',
     ],
     plugins: { json: jsonPlugin },
     language: 'json/jsonc',

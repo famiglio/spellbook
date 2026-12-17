@@ -20,13 +20,8 @@ Each skill follows the [Agent Skills specification](https://agentskills.io/speci
 
 ```text
 spellbook-prettier-config/
-├── SKILL.md      # the steps and the rules, loaded when the skill is used
-├── references/   # details, loaded only when a step needs them
-├── assets/       # files to copy into the project, such as config templates
-└── scripts/      # scripts to run, such as a merge of an existing file
+└── SKILL.md      # the steps and rules, loaded when the skill is used
 ```
-
-`references/`, `assets/` and `scripts/` are optional: a skill has the ones it needs.
 
 ## Install
 
