@@ -1,4 +1,4 @@
-name: Test and Coverage
+name: Test Coverage
 
 on:
   push:
@@ -20,10 +20,10 @@ env:
   TURBO_TELEMETRY_DISABLED: 1
 
 jobs:
-  check:
-    name: Code tests and coverage
+  test:
+    name: Test coverage
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
@@ -47,5 +47,5 @@ jobs:
       - name: Build
         run: pnpm build
 
-      - name: Run tests with coverage
+      - name: Test
         run: pnpm test:coverage
