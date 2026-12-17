@@ -15,6 +15,9 @@ export default defineConfig([
 
     // Famiglio's Rede Standards except *.local.md files
     'docs/standards/**/!(*.local).md',
+
+    // Locally installed AI Agents plugins
+    '.agents/plugins/**',
   ]),
 
   famiglio.configs.recommended,
