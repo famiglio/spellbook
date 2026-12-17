@@ -1,5 +1,11 @@
 # @famiglio/git-config
 
+## 5.1.1
+
+### Patch Changes
+
+- [#44](https://github.com/famiglio/spellbook/pull/44) [`7b52a7f`](https://github.com/famiglio/spellbook/commit/7b52a7fba31d6ff0cc66239851548dee841089bf) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Ignore CodeRabbit backup folders, local AI agent plugins, credential files, and extra log files in `.gitignore`.
+
 ## 5.1.0
 
 No changes in this release.
