@@ -39,12 +39,19 @@ describe('command-call', () => {
   });
 
   it.each(['a b', 'a&b', '%PATH%', '"a"', 'a\nb', ''])(
-    'refuses the argument %j on every system',
+    'refuses the argument %j on Windows',
     (text) => {
       expect(() => commandCall('draw', [text], 'win32')).toThrow('not safe');
-      expect(() => commandCall('draw', [text], 'linux')).toThrow('not safe');
     },
   );
+
+  it('passes spaces and special characters without a shell outside Windows', () => {
+    expect(commandCall('draw', ['my config.yaml', 'a&b'], 'linux')).toEqual({
+      args: ['my config.yaml', 'a&b'],
+      file: 'draw',
+      shell: false,
+    });
+  });
 
   it('runs a command the way this system installs it', () => {
     writeFileSync(path.join(root, 'draw'), '#!/bin/sh\necho "drew $*"\n', {

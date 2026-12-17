@@ -16,8 +16,10 @@ import path from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { commandCall } from './lib/command-call.ts';
 import {
   CODERABBIT_FILE,
+  normalizeValidatorArgs,
   resolveConfigArgs,
   run,
 } from './validate-config-coderabbit.ts';
@@ -123,6 +125,35 @@ describe('validate-config-coderabbit', () => {
       expect(() => resolveConfigArgs(['config-dir'], root)).toThrow(
         '"config-dir" is not a file that exists.',
       );
+    });
+
+    it('passes a nested custom configuration file path', () => {
+      mkdirSync(path.join(root, 'config'));
+      writeFileSync(path.join(root, 'config/coderabbit.yml'), configContent);
+
+      expect(resolveConfigArgs(['config/coderabbit.yml'], root)).toEqual([
+        'config',
+        'validate',
+        'config/coderabbit.yml',
+      ]);
+    });
+
+    it('normalizes Windows backslashes for nested configuration paths', () => {
+      const normalized = normalizeValidatorArgs(
+        ['config', 'validate', String.raw`config\coderabbit.yml`],
+        'win32',
+      );
+
+      expect(normalized).toEqual([
+        'config',
+        'validate',
+        'config/coderabbit.yml',
+      ]);
+      expect(commandCall('coderabbit', normalized, 'win32')).toEqual({
+        args: [],
+        file: 'coderabbit config validate config/coderabbit.yml',
+        shell: true,
+      });
     });
 
     it('refuses more than one configuration file', () => {

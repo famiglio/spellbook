@@ -17,12 +17,12 @@ export interface CommandCall {
 }
 
 /**
- * Prepares the call of a command. With a shell, a missing command gives no
- * `ENOENT` error: check it first with `requireCommand`.
+ * Prepares the call of a command. With a shell on Windows, a missing command
+ * gives no `ENOENT` error: check it first with `requireCommand`.
  *
  * @param command - The name of the command, such as `pnpm`.
- * @param args - Its arguments. They can have only letters, numbers and
- * `. _ : = @ / -`, because a shell gives a meaning to other characters.
+ * @param args - Its arguments. On Windows, they can have only letters, numbers,
+ * and `. _ : = @ / -`, because a shell gives a meaning to other characters.
  * @param platform - The system that runs the script.
  * @returns The file and the arguments to start.
  */
@@ -31,6 +31,10 @@ export function commandCall(
   args: readonly string[],
   platform: NodeJS.Platform = process.platform,
 ): CommandCall {
+  if (platform !== 'win32') {
+    return { args: [...args], file: command, shell: false };
+  }
+
   const unsafe = [command, ...args].find((text) => !/^[\w.:=@/-]+$/.test(text));
   if (unsafe !== undefined) {
     throw new Error(
@@ -38,7 +42,5 @@ export function commandCall(
     );
   }
   // Node.js warns about arguments next to a shell, because it only joins them.
-  return platform === 'win32'
-    ? { args: [], file: [command, ...args].join(' '), shell: true }
-    : { args: [...args], file: command, shell: false };
+  return { args: [], file: [command, ...args].join(' '), shell: true };
 }

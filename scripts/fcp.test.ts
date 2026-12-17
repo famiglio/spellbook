@@ -174,6 +174,27 @@ describe('copyFiles', () => {
     ).rejects.toThrow(/both copy to/u);
     expect(existsSync(path.join(temp.root, 'out'))).toBe(false);
   });
+
+  it('rejects overlapping destination trees', async () => {
+    await write('src/config/a.txt', '1');
+    await write('other/a.txt', '2');
+
+    await expect(
+      copyFiles(['src/config', 'other/a.txt'], ['out', 'out/config'], {
+        cwd: temp.root,
+      }),
+    ).rejects.toThrow(/overlap/u);
+    expect(existsSync(path.join(temp.root, 'out'))).toBe(false);
+  });
+
+  it('rejects an explicit target that is a regular file', async () => {
+    await write('a.txt', 'a');
+    await write('out', 'file');
+
+    await expect(
+      copyFiles(['a.txt'], ['out'], { cwd: temp.root }),
+    ).rejects.toThrow('Target path is not a directory: out');
+  });
 });
 
 describe('copyFiles with npm: sources', () => {
@@ -274,6 +295,33 @@ describe('copyFiles with npm: sources', () => {
       copyFiles(['npm:plain/nope.txt'], ['out'], { cwd: temp.root }),
     ).rejects.toThrow('Source path does not exist: npm:plain/nope.txt');
   });
+
+  it.skipIf(process.platform === 'win32')(
+    'rejects a symlink inside the package that escapes the package folder',
+    async () => {
+      await install('plain', {});
+      await write('secret.txt', 'secret');
+      await mkdir(path.join(temp.root, 'node_modules/plain/escape'), {
+        recursive: true,
+      });
+      await symlink(
+        path.join(temp.root, 'secret.txt'),
+        path.join(temp.root, 'node_modules/plain/escape/secret.txt'),
+      );
+
+      await expect(
+        copyFiles(['npm:plain/escape/secret.txt'], ['out'], {
+          cwd: temp.root,
+        }),
+      ).rejects.toThrow(
+        'Source path leaves its package: npm:plain/escape/secret.txt',
+      );
+      await expect(
+        copyFiles(['npm:plain/escape'], ['out'], { cwd: temp.root }),
+      ).rejects.toThrow('Source path leaves its package: npm:plain/escape');
+      expect(existsSync(path.join(temp.root, 'out'))).toBe(false);
+    },
+  );
 });
 
 describe('checkCopies', () => {
@@ -389,6 +437,39 @@ describe('run', () => {
   it('rejects an unknown option', async () => {
     await expect(run(['--nope'], { cwd: temp.root })).rejects.toThrow(
       /Unknown option/u,
+    );
+  });
+
+  it('replaces a conflicting directory or file destination on --fix', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+
+    await write('src/item', 'file');
+    await write('out/item/inside.txt', 'dir');
+
+    expect(await run(['-f', 'src/item', '-t', 'out'], { cwd: temp.root })).toBe(
+      1,
+    );
+    expect(
+      await run(['--fix', '-f', 'src/item', '-t', 'out'], { cwd: temp.root }),
+    ).toBe(0);
+    expect(await read('out/item')).toBe('file');
+    expect(await run(['-f', 'src/item', '-t', 'out'], { cwd: temp.root })).toBe(
+      0,
+    );
+
+    await rm(path.join(temp.root, 'src'), { force: true, recursive: true });
+    await write('src/item/inside.txt', 'new-dir');
+
+    expect(await run(['-f', 'src/item', '-t', 'out'], { cwd: temp.root })).toBe(
+      1,
+    );
+    expect(
+      await run(['--fix', '-f', 'src/item', '-t', 'out'], { cwd: temp.root }),
+    ).toBe(0);
+    expect(await read('out/item/inside.txt')).toBe('new-dir');
+    expect(await run(['-f', 'src/item', '-t', 'out'], { cwd: temp.root })).toBe(
+      0,
     );
   });
 });

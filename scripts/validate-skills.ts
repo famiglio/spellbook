@@ -238,7 +238,20 @@ function parseSkill(content: string): SkillFile | Problem {
       rule: 'specification',
     };
   }
-  const fields: unknown = document.toJS();
+  let fields: unknown;
+  try {
+    fields = document.toJS();
+  } catch (conversionError: unknown) {
+    const rawMessage =
+      conversionError instanceof Error
+        ? conversionError.message
+        : String(conversionError);
+    const [reason] = rawMessage.split('\n', 1);
+    return {
+      message: `The frontmatter is not valid YAML: ${reason}`,
+      rule: 'specification',
+    };
+  }
   if (typeof fields !== 'object' || fields === null || Array.isArray(fields)) {
     return {
       message: 'The frontmatter must have fields, such as "name: review-code".',
@@ -560,7 +573,7 @@ function checkFiles(
   }
 
   const links = prose.matchAll(
-    /\]\(\s*<?(?<a>[^\s#)>]+)|^\[[^\]]+\]:\s*<?(?<b>[^\s#>]+)/gmu,
+    /\]\(\s*<?(?<a>[^\s#)>]+)|^[ ]{0,3}\[[^\]]+\]:\s*<?(?<b>[^\s#>]+)/gmu,
   );
   const linked = new Set(
     Array.from(links, ({ groups }) =>

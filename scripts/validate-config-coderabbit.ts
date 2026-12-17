@@ -71,6 +71,23 @@ export function resolveConfigArgs(
 }
 
 /**
+ * Normalizes path separators in custom configuration arguments on Windows so
+ * shell validation accepts nested relative paths.
+ *
+ * @param args - The arguments for `coderabbit`.
+ * @param platform - The system that runs the script.
+ * @returns The normalized arguments.
+ */
+export function normalizeValidatorArgs(
+  args: readonly string[],
+  platform: NodeJS.Platform = process.platform,
+): string[] {
+  return platform === 'win32'
+    ? args.map((argument) => argument.replaceAll('\\', '/'))
+    : [...args];
+}
+
+/**
  * Runs `coderabbit` in a folder, with its report shown in the terminal.
  *
  * @param args - The arguments for `coderabbit`.
@@ -78,7 +95,11 @@ export function resolveConfigArgs(
  * @returns The exit code of `coderabbit`, or 1 when a signal stopped it.
  */
 export function runCoderabbit(args: readonly string[], root: string): number {
-  const { args: callArgs, file, shell } = commandCall('coderabbit', args);
+  const {
+    args: callArgs,
+    file,
+    shell,
+  } = commandCall('coderabbit', normalizeValidatorArgs(args));
   const result = spawnSync(file, callArgs, {
     cwd: root,
     shell,

@@ -284,6 +284,7 @@ describe('validateSkill', () => {
     ['no frontmatter', body],
     ['empty frontmatter', `---\n---\n${body}`],
     ['broken YAML', `---\nname: a: b\n---\n${body}`],
+    ['an unresolved YAML alias', `---\nname: *missing\n---\n${body}`],
   ])('refuses %s', (_, content) => {
     expect(brokenRules(write('review-code/SKILL.md', content))).toEqual([
       'specification',
@@ -319,6 +320,29 @@ describe('validateSkill', () => {
     write('review-code/references/list.md');
 
     expect(brokenRules(file)).toEqual(['direct-references']);
+  });
+
+  it('accepts unindented and 0-3-space indented reference-link definitions', () => {
+    const unindented = writeSkill('one-skill', {
+      fields: `name: one-skill\ndescription: ${description}`,
+      text: `${body}\n[Guide][guide]\n\n[guide]: references/list.md\n`,
+    });
+    write('one-skill/references/list.md');
+    expect(validateSkill(unindented)).toEqual([]);
+
+    const indented = writeSkill('two-skill', {
+      fields: `name: two-skill\ndescription: ${description}`,
+      text: `${body}\n[Guide][guide]\n\n  [guide]: references/list.md\n`,
+    });
+    write('two-skill/references/list.md');
+    expect(validateSkill(indented)).toEqual([]);
+
+    const overIndented = writeSkill('three-skill', {
+      fields: `name: three-skill\ndescription: ${description}`,
+      text: `${body}\n[Guide][guide]\n\n    [guide]: references/list.md\n`,
+    });
+    write('three-skill/references/list.md');
+    expect(brokenRules(overIndented)).toEqual(['direct-references']);
   });
 
   it('refuses a file name with the wrong case', () => {

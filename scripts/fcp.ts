@@ -12,6 +12,7 @@ import {
   readdir,
   readFile,
   realpath,
+  rm,
   stat,
 } from 'node:fs/promises';
 import { findPackageJSON } from 'node:module';
@@ -194,6 +195,42 @@ async function locateSource(
 }
 
 /**
+ * Checks that a confined source path and its nested entries stay inside the
+ * resolved package folder after resolving symbolic links.
+ *
+ * @param base - The real path of the package folder.
+ * @param candidate - The candidate file or folder path to verify.
+ * @param pattern - The original source pattern for error reporting.
+ */
+async function assertConfinedRealpath(
+  base: string,
+  candidate: string,
+  pattern: string,
+): Promise<void> {
+  const real = await realpath(candidate);
+
+  if (!isInside(base, real)) {
+    throw new Error(`Source path leaves its package: ${pattern}`);
+  }
+
+  const realStats = await stat(real);
+
+  if (!realStats.isDirectory()) {
+    return;
+  }
+
+  const entries = await readdir(candidate, { withFileTypes: true });
+
+  for (const entry of entries) {
+    await assertConfinedRealpath(
+      base,
+      path.join(candidate, entry.name),
+      pattern,
+    );
+  }
+}
+
+/**
  * Resolves source paths, glob patterns, and `npm:` paths into existing paths.
  *
  * @param patterns - The source paths, glob patterns, or `npm:` paths.
@@ -217,8 +254,8 @@ async function resolveSources(
     const matches = await expand(inner, base);
 
     for (const match of matches) {
-      if (isConfined && !isInside(base, match)) {
-        throw new Error(`Source path leaves its package: ${pattern}`);
+      if (isConfined) {
+        await assertConfinedRealpath(base, match, pattern);
       }
 
       sources.add(match);
@@ -230,6 +267,10 @@ async function resolveSources(
 
     if ((await statIfExists(resolved)) === undefined) {
       throw new Error(`Source path does not exist: ${pattern}`);
+    }
+
+    if (isConfined) {
+      await assertConfinedRealpath(base, resolved, pattern);
     }
 
     sources.add(resolved);
@@ -252,6 +293,7 @@ async function resolveTargetFolders(
   const folders = new Set<string>();
 
   for (const pattern of patterns) {
+    const isGlob = GLOB_PATTERN_REGEX.test(pattern);
     const matches = await expand(pattern, cwd);
 
     for (const match of matches) {
@@ -259,14 +301,23 @@ async function resolveTargetFolders(
 
       if (stats?.isDirectory() === true) {
         folders.add(match);
+      } else if (!isGlob && stats !== undefined) {
+        throw new Error(`Target path is not a directory: ${pattern}`);
       }
     }
 
-    if (matches.length > 0 || GLOB_PATTERN_REGEX.test(pattern)) {
+    if (isGlob || matches.length > 0) {
       continue;
     }
 
-    folders.add(path.resolve(cwd, pattern));
+    const literal = path.resolve(cwd, pattern);
+    const literalStats = await statIfExists(literal);
+
+    if (literalStats !== undefined && !literalStats.isDirectory()) {
+      throw new Error(`Target path is not a directory: ${pattern}`);
+    }
+
+    folders.add(literal);
   }
 
   return [...folders];
@@ -307,22 +358,36 @@ export async function planCopies(
     }
   }
 
-  // Concurrent writes would race if two distinct sources targeted the same path.
-  const sourceByDestination = new Map<string, string>();
+  // Concurrent writes would race on exact collisions or overlapping trees.
+  const planned: CopyOperation[] = [];
 
-  for (const { destination, source } of operations) {
-    const previous = sourceByDestination.get(destination);
+  for (const operation of operations) {
+    const conflict = planned.find(
+      (existing) =>
+        isInside(existing.destination, operation.destination) ||
+        isInside(operation.destination, existing.destination),
+    );
 
-    if (previous !== undefined && previous !== source) {
+    if (conflict !== undefined) {
+      if (conflict.destination === operation.destination) {
+        if (conflict.source !== operation.source) {
+          throw new Error(
+            `Sources ${conflict.source} and ${operation.source} both copy to ${operation.destination}`,
+          );
+        }
+
+        continue;
+      }
+
       throw new Error(
-        `Sources ${previous} and ${source} both copy to ${destination}`,
+        `Destinations ${conflict.destination} and ${operation.destination} overlap`,
       );
     }
 
-    sourceByDestination.set(destination, source);
+    planned.push(operation);
   }
 
-  return operations;
+  return planned;
 }
 
 /**
@@ -403,6 +468,18 @@ async function applyCopies(
 ): Promise<void> {
   await Promise.all(
     operations.map(async ({ destination, source }) => {
+      const [sourceStats, destStats] = await Promise.all([
+        stat(source),
+        statIfExists(destination),
+      ]);
+
+      if (
+        destStats !== undefined &&
+        sourceStats.isDirectory() !== destStats.isDirectory()
+      ) {
+        await rm(destination, { force: true, recursive: true });
+      }
+
       await mkdir(path.dirname(destination), { recursive: true });
       await cp(source, destination, { force: true, recursive: true });
     }),
