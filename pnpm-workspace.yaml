@@ -32,7 +32,7 @@ catalog:
   '@next/eslint-plugin-next': ^16.5.2
   '@prettier/plugin-xml': ^3.4.2
   '@types/node': ^26.6.12
-  '@typescript/native': npm:typescript@7.1.0-beta
+  '@typescript/native': npm:typescript@^7.1.2
   '@vitest/coverage-v8': ^5.1.2
   cspell: ^10.7.0
   czg: ^1.14.1
@@ -64,6 +64,12 @@ catalog:
   typescript-eslint: ^8.76.0
   vitest: ^5.1.2
   yaml: ^2.9.1
+
+minimumReleaseAgeExclude:
+  # Stable TypeScript 7.1.2 and its platform binaries, published
+  # 2026-12-17T21:07Z. Remove after 2026-12-19.
+  - typescript@7.1.2
+  - '@typescript/typescript-*@7.1.2'
 
 publicHoistPattern:
   - '*prettier-plugin-*'
