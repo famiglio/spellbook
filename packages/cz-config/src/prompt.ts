@@ -78,9 +78,9 @@ export const prompt: CommitizenGitOptions = {
   allowCustomIssuePrefix: true,
   allowEmptyIssuePrefix: true,
   confirmColorize: true,
-  // Commitlint allows 72 characters. czg checks the length before it adds the
+  // Commitlint allows 100 characters. czg checks the length before it adds the
   // breaking-change `!`, so one character is kept free for it.
-  maxHeaderLength: 71,
+  maxHeaderLength: 99,
   maxSubjectLength: Infinity,
   minSubjectLength: 1,
   defaultBody: '',

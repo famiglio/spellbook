@@ -57,7 +57,7 @@ The configuration extends `@commitlint/config-conventional` and sets these rules
 | `scope-enum`             | `release` and the names of the workspace packages                                            |
 | `subject-empty`          | Never                                                                                        |
 | `subject-full-stop`      | Never ends with `.`                                                                          |
-| `header-max-length`      | 72                                                                                           |
+| `header-max-length`      | 100                                                                                          |
 | `body-max-line-length`   | 100                                                                                          |
 | `footer-max-line-length` | 100                                                                                          |
 

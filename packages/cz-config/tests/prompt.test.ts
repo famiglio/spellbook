@@ -62,14 +62,14 @@ describe('@famiglio/cz-config (prompt)', () => {
   });
 
   it('enforces Commitlint header, subject, and body length limits', () => {
-    expect(prompt.maxHeaderLength).toBe(71);
+    expect(prompt.maxHeaderLength).toBe(99);
     expect(prompt.minSubjectLength).toBe(1);
     expect(prompt.upperCaseSubject).toBe(false);
     expect(prompt.breaklineNumber).toBe(100);
   });
 
-  it('keeps headers within the Commitlint limit of 72, with or without !', () => {
-    const commitlintHeaderMax = 72;
+  it('keeps headers within the Commitlint limit of 100, with or without !', () => {
+    const commitlintHeaderMax = 100;
     const longest = prompt.maxHeaderLength ?? Infinity;
     const unmarked = `feat: ${'a'.repeat(longest - 'feat: '.length)}`;
     const marked = unmarked.replace('feat:', 'feat!:');

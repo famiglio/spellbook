@@ -1,6 +1,6 @@
 /**
- * @file Main entry point for `@famiglio/commitlint-config`.
- * Exports conventional commit configuration, rules, and prompt settings.
+ * @file Famiglio's recommended Commitlint configuration.
+ * @see {@link https://commitlint.js.org/reference/configuration.html | Commitlint configuration documentation}
  */
 
 import type { UserConfig } from '@commitlint/types';

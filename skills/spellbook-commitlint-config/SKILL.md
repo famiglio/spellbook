@@ -71,5 +71,5 @@ metadata:
 6. When writing or fixing commit messages, follow the rules enforced by `@famiglio/commitlint-config`:
    - Use `<type>(<scope>): <summary>` with an allowed type (`feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`).
    - Use a scope only when allowed: in a monorepo, use the changed package's `name` (or `release` for version bumps); in a single-package repo, omit the scope.
-   - Start the summary with a lowercase imperative verb with no trailing period, keep the header at most 72 characters, and wrap body and footer lines at 100 characters.
+   - Start the summary with a lowercase imperative verb with no trailing period, keep the header at most 100 characters, and wrap body and footer lines at 100 characters.
    - Include an emoji after `<type>:` only if `cz.config.mjs` enables `useEmoji: true`.

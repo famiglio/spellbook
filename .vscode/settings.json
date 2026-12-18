@@ -75,7 +75,7 @@
 
   // Git (matches @famiglio/commitlint-config line limits)
   "git.inputValidation": true,
-  "git.inputValidationSubjectLength": 72,
+  "git.inputValidationSubjectLength": 100,
   "git.inputValidationLength": 100,
 
   // Language Specific Formatters

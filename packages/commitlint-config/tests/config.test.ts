@@ -40,6 +40,7 @@ describe('@famiglio/commitlint-config (rules)', () => {
     'fix(@famiglio/shared-spells,@famiglio/eslint-plugin): fix groups',
     'chore(release): publish new versions',
     'feat(@famiglio/cz-config): ✨ add the prompt',
+    `feat: ${'a'.repeat(94)}`,
     'docs: update the readme\n\nExplain how to install the package.',
   ])('accepts %j', async (message) => {
     expect(await errorsFor(message)).toEqual([]);
@@ -50,7 +51,7 @@ describe('@famiglio/commitlint-config (rules)', () => {
     ['feat(unknown): add a page', 'scope-enum'],
     ['feat: add a page.', 'subject-full-stop'],
     ['feat:', 'subject-empty'],
-    [`feat: ${'a'.repeat(70)}`, 'header-max-length'],
+    [`feat: ${'a'.repeat(95)}`, 'header-max-length'],
     [`feat: add a page\n\n${'a'.repeat(101)}`, 'body-max-line-length'],
   ])('rejects %j (%s)', async (message, rule) => {
     expect(await errorsFor(message)).toContain(rule);

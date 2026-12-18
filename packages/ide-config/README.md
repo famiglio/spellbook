@@ -126,7 +126,7 @@ It also lists, commented out, optional extensions. Remove the `//` in front of t
 - **TypeScript:** uses `node_modules/@typescript/native` (TypeScript 7 with `typescriptteam.native-preview`). Projects that use TypeScript 6 without `@typescript/native` should change `js/ts.tsdk.path` to `node_modules/typescript/lib`. Auto-imports use the `.js` extension (needed by `NodeNext` modules), single quotes, and `import type` for types, and imports update when you move a file.
 - **CSpell:** spell checking with the project `.config/cspell.yaml`.
 - **pnpm:** the package manager for the npm scripts view.
-- **Git:** the commit message box warns when the subject is longer than 72 characters or a line is longer than 100, matching `@famiglio/commitlint-config`.
+- **Git:** the commit message box warns when the subject or a line is longer than 100 characters, matching `@famiglio/commitlint-config`.
 - **Markdown:** word wrap, and trailing spaces are kept because two trailing spaces make a line break.
 - **Rust:** `rust-analyzer` formats Rust files with `rustfmt` (4 spaces, ruler at 100 characters) and checks them with Clippy.
 - **Python:** Ruff formats Python files (4 spaces, ruler at 88 characters), fixes problems, and sorts imports on save. Pylance checks types in `standard` mode.
