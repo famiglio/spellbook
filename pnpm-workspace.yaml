@@ -29,7 +29,7 @@ catalog:
   '@eslint/markdown': ^9.0.0
   '@eslint/shell': ^0.2.0
   '@famiglio/rites': ^0.6.0
-  '@next/eslint-plugin-next': ^16.5.2
+  '@next/eslint-plugin-next': ^16.5.3
   '@prettier/plugin-xml': ^3.4.2
   '@types/node': ^26.6.12
   '@typescript/native': npm:typescript@^7.1.2
@@ -38,7 +38,7 @@ catalog:
   czg: ^1.14.1
   eslint: ^10.17.0
   eslint-config-prettier: ^10.2.0
-  eslint-plugin-jsdoc: ^65.8.5
+  eslint-plugin-jsdoc: ^65.8.6
   eslint-plugin-node-dependencies: ^2.4.0
   eslint-plugin-prettier: ^5.5.7
   eslint-plugin-simple-import-sort: ^14.0.0
@@ -66,10 +66,12 @@ catalog:
   yaml: ^2.9.1
 
 minimumReleaseAgeExclude:
-  # Stable TypeScript 7.1.2 and its platform binaries, published
-  # 2026-12-17T21:07Z. Remove after 2026-12-19.
-  - typescript@7.1.2
+  # Temporary exclusions for releases published on 2026-12-17. Remove after
+  # 2026-12-19 (tracked in #60).
+  - '@next/eslint-plugin-next@16.5.3'
   - '@typescript/typescript-*@7.1.2'
+  - eslint-plugin-jsdoc@65.8.6
+  - typescript@7.1.2
 
 publicHoistPattern:
   - '*prettier-plugin-*'
