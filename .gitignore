@@ -132,9 +132,8 @@ temp/
 *.tmp
 *.temp
 
-# CodeRabbit: ignore its folders, such as the backups of the CLI, except .coderabbit/
+# CodeRabbit: ignore its local folders, such as CLI backups
 .coderabbit*/
-!.coderabbit/
 
 # AI Agents plugin installed locally that should not be committed
 .agents/plugins/**

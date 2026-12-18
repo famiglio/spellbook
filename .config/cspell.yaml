@@ -18,4 +18,3 @@ ignorePaths:
   - '.claude/skills/**'
   - '.config/cspell/**'
   - 'docs/standards/**/!(*.local).md'
-  - '**/.coderabbit/instructions/**'
