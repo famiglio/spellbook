@@ -39,7 +39,7 @@
     ".gitignore"
   ],
   "scripts": {
-    "preview:pack": "npm pack --dry-run"
+    "preview:pack": "pnpm pack --dry-run"
   },
   "publishConfig": {
     "access": "public"

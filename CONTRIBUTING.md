@@ -153,7 +153,7 @@ Run a script with `pnpm <script>`:
 | `sync`                       | Runs all `sync:*` scripts                                                                         | Yes           |
 | `sync:gitattributes`         | Copies `packages/git-config/.gitattributes` to root `.gitattributes` using `scripts/fcp.ts`       | Yes           |
 | `sync:license`               | Copies root `LICENSE` into every folder under `packages/*` using `scripts/fcp.ts`                 | Yes           |
-| `preview:packs`              | Runs `npm pack --dry-run` in every workspace package via Turborepo                                | No            |
+| `preview:packs`              | Runs `pnpm pack --dry-run` in every workspace package via Turborepo                               | No            |
 | `commit`                     | Runs the interactive `czg` prompt and commits staged files                                        | No            |
 | `changeset`                  | Runs the interactive Changesets prompt and writes a changeset file in `.changeset/`               | Yes           |
 | `release:version`            | Applies pending changesets to package versions and changelogs, then formats with `fmt:fix`        | Yes           |
