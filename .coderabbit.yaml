@@ -69,11 +69,10 @@ reviews:
         - files: 'docs/standards/commit-messages.md'
           applyTo: 'commitlint.config.mjs,cz.config.mjs,packages/commitlint-config/**,packages/cz-config/**'
 
-  # Start when the pull request is marked as ready: see
-  # `pull-requests/draft-first`.
+  # Review pull requests automatically, including drafts.
   auto_review:
     enabled: true
-    drafts: false
+    drafts: true
 
   tools:
     # Secrets, GitHub Actions, shell, YAML and dependencies.
