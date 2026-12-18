@@ -37,6 +37,14 @@ Each configuration can also be imported on its own:
 ```ts
 import recommended from '@famiglio/eslint-plugin/configs/recommended';
 import nextjs from '@famiglio/eslint-plugin/configs/nextjs';
+import javascript from '@famiglio/eslint-plugin/configs/javascript';
+import json from '@famiglio/eslint-plugin/configs/json';
+import packageJson from '@famiglio/eslint-plugin/configs/package-json';
+import markdown from '@famiglio/eslint-plugin/configs/markdown';
+import css from '@famiglio/eslint-plugin/configs/css';
+import shellBash from '@famiglio/eslint-plugin/configs/shell-bash';
+import ignores from '@famiglio/eslint-plugin/configs/ignores';
+import prettier from '@famiglio/eslint-plugin/configs/prettier';
 ```
 
 ## VS Code
@@ -79,14 +87,18 @@ Then add these settings to `.vscode/settings.json`:
 
 ## Configurations
 
-| Name          | Files                          | Description                                                                                   |
-| ------------- | ------------------------------ | --------------------------------------------------------------------------------------------- |
-| `recommended` | All supported files            | Combines the JavaScript/TypeScript, JSON, Markdown, CSS and shell configs, then Prettier.     |
-| `nextjs`      | All supported files            | Everything in `recommended`, plus React, React Hooks and Next.js Core Web Vitals rules.       |
-| `json`        | `*.json`, `*.jsonc`, `*.json5` | `@eslint/json` rules. `tsconfig*.json` and `.vscode/*.json` are parsed as JSON with comments. |
-| `markdown`    | `*.md`                         | `@eslint/markdown` rules.                                                                     |
-| `css`         | `*.css`                        | `@eslint/css` rules.                                                                          |
-| `shell-bash`  | `*.sh`, `*.bash`               | `@eslint/shell` rules.                                                                        |
+| Name           | Files                           | Description                                                                                          |
+| -------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `recommended`  | All supported files             | Combines ignores, JavaScript/TypeScript, JSON, `package.json`, Markdown, CSS, shell, and Prettier.   |
+| `nextjs`       | All supported files             | Everything in `recommended`, plus React, React Hooks and Next.js Core Web Vitals rules.              |
+| `javascript`   | `*.{js,jsx,mjs,cjs,ts,tsx,...}` | ESLint, `typescript-eslint`, `unicorn`, `jsdoc` and `simple-import-sort` rules.                      |
+| `json`         | `*.json`, `*.jsonc`, `*.json5`  | `@eslint/json` rules. `tsconfig*.json` and `.vscode/*.json` are parsed as JSON with comments.        |
+| `package-json` | `**/package.json`               | `eslint-plugin-node-dependencies` checks for valid semver, duplicate dependencies and engine ranges. |
+| `markdown`     | `*.md`                          | `@eslint/markdown` rules.                                                                            |
+| `css`          | `*.css`                         | `@eslint/css` rules.                                                                                 |
+| `shell-bash`   | `*.sh`, `*.bash`                | `@eslint/shell` rules.                                                                               |
+| `ignores`      | Global ignores                  | Includes `.gitignore` from `process.cwd()` (when present) and the shared ignore list.                |
+| `prettier`     | Formatting                      | Runs `eslint-plugin-prettier/recommended` last to disable conflicting rules and enforce Prettier.    |
 
 Use either `recommended` or `nextjs`, not both: `nextjs` already includes everything in `recommended`.
 
@@ -96,9 +108,9 @@ Use either `recommended` or `nextjs`, not both: `nextjs` already includes everyt
 - **Imports:** sorted and grouped with `eslint-plugin-simple-import-sort`, using the import groups from [`@famiglio/shared-spells`](https://github.com/famiglio/spellbook/tree/main/packages/shared-spells): built-in modules, frameworks, third-party packages, monorepo packages, then assets, styles and relative imports.
 - **JSDoc:** `eslint-plugin-jsdoc` TypeScript-flavored rules. Functions, methods and classes must have a JSDoc comment with a description (reported as warnings).
 - **File names:** kebab-case (`__tests__` is allowed). The `nextjs` config also allows dynamic route segments such as `[slug].ts`.
-- **Dependencies:** `eslint-plugin-node-dependencies` checks the `package.json` dependencies against the supported Node.js versions.
-- **Formatting:** `eslint-plugin-prettier` runs Prettier as a rule and turns off the rules that conflict with it. It is applied last.
-- **Ignores:** build outputs, caches, lock files and tool folders from the shared ignore list are skipped.
+- **Dependencies:** `eslint-plugin-node-dependencies` checks `package.json` for valid semver ranges, duplicate dependencies and supported Node.js engines alongside strict `@eslint/json` rules.
+- **Formatting:** `eslint-plugin-prettier` runs Prettier as a rule and turns off the rules that conflict with it. It is applied once at the end.
+- **Ignores:** `.gitignore` in the current working directory (when present) plus build outputs, caches, lock files and tool folders from the shared ignore list are skipped.
 
 ## License
 

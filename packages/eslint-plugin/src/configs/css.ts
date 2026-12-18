@@ -3,33 +3,17 @@
  */
 
 import type { Linter } from 'eslint';
-import { defineConfig, globalIgnores } from 'eslint/config';
-import prettierRecommended from 'eslint-plugin-prettier/recommended';
-import cssPlugin from '@eslint/css';
-import { ignores } from '@famiglio/shared-spells';
+import { defineConfig } from 'eslint/config';
+
+import { cssBlock } from './blocks/css.js';
+import ignores from './ignores.js';
+import prettier from './prettier.js';
 
 /**
  * CSS flat ESLint configuration.
  * Lints `.css` files with the `@eslint/css` recommended rules and formats
  * them through Prettier.
  */
-export const css: Linter.Config[] = defineConfig([
-  // Skip dependencies, build output and generated files, using the shared
-  // list from @famiglio/shared-spells. An ignores-only object applies to the
-  // whole project, wherever it sits in the array.
-  globalIgnores([...ignores.all]),
-
-  // Parse CSS with @eslint/css and apply its recommended rules.
-  {
-    files: ['**/*.css'],
-    plugins: { css: cssPlugin },
-    language: 'css/css',
-    extends: ['css/recommended'],
-  },
-
-  // Keep this at the end: it reports Prettier differences as lint errors and
-  // turns off every earlier rule that would fight with Prettier.
-  prettierRecommended,
-]);
+export const css: Linter.Config[] = defineConfig([ignores, cssBlock, prettier]);
 
 export default css;

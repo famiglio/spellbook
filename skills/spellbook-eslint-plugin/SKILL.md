@@ -26,8 +26,10 @@ metadata:
    ```
 
 3. Choose one base configuration and write `eslint.config.mjs` in the project root:
-   - `famiglio.configs.recommended` for any JavaScript, TypeScript, JSON, Markdown, CSS, or shell project.
+   - `famiglio.configs.recommended` for any JavaScript, TypeScript, JSON, `package.json`, Markdown, CSS, or shell project.
    - `famiglio.configs.nextjs` for a Next.js app (`nextjs` already includes `recommended`; never include both).
+   - Standalone configs (`javascript`, `json`, `package-json`, `markdown`, `css`, `shell-bash`, `ignores`, `prettier`) are also exposed on `famiglio.configs` and via `@famiglio/eslint-plugin/configs/<name>`.
+   - `ignores` automatically loads `.gitignore` from `process.cwd()` when present alongside the shared ignore list.
 
    ```js
    /**

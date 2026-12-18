@@ -2,7 +2,7 @@
   "name": "@famiglio/eslint-plugin",
   "version": "5.1.1",
   "private": false,
-  "description": "A shareable ESlint plugin",
+  "description": "A shareable ESLint plugin",
   "keywords": [
     "eslint",
     "eslint-config",
@@ -37,15 +37,55 @@
       "import": "./dist/configs/index.js",
       "default": "./dist/configs/index.js"
     },
+    "./configs/css": {
+      "types": "./dist/configs/css.d.ts",
+      "import": "./dist/configs/css.js",
+      "default": "./dist/configs/css.js"
+    },
+    "./configs/ignores": {
+      "types": "./dist/configs/ignores.d.ts",
+      "import": "./dist/configs/ignores.js",
+      "default": "./dist/configs/ignores.js"
+    },
+    "./configs/javascript": {
+      "types": "./dist/configs/javascript.d.ts",
+      "import": "./dist/configs/javascript.js",
+      "default": "./dist/configs/javascript.js"
+    },
+    "./configs/json": {
+      "types": "./dist/configs/json.d.ts",
+      "import": "./dist/configs/json.js",
+      "default": "./dist/configs/json.js"
+    },
+    "./configs/markdown": {
+      "types": "./dist/configs/markdown.d.ts",
+      "import": "./dist/configs/markdown.js",
+      "default": "./dist/configs/markdown.js"
+    },
     "./configs/nextjs": {
       "types": "./dist/configs/nextjs.d.ts",
       "import": "./dist/configs/nextjs.js",
       "default": "./dist/configs/nextjs.js"
     },
+    "./configs/package-json": {
+      "types": "./dist/configs/package-json.d.ts",
+      "import": "./dist/configs/package-json.js",
+      "default": "./dist/configs/package-json.js"
+    },
+    "./configs/prettier": {
+      "types": "./dist/configs/prettier.d.ts",
+      "import": "./dist/configs/prettier.js",
+      "default": "./dist/configs/prettier.js"
+    },
     "./configs/recommended": {
       "types": "./dist/configs/recommended.d.ts",
       "import": "./dist/configs/recommended.js",
       "default": "./dist/configs/recommended.js"
+    },
+    "./configs/shell-bash": {
+      "types": "./dist/configs/shell-bash.d.ts",
+      "import": "./dist/configs/shell-bash.js",
+      "default": "./dist/configs/shell-bash.js"
     },
     "./package.json": "./package.json"
   },
