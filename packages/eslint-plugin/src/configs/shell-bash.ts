@@ -2,7 +2,7 @@
  * @file ESLint flat configuration for shell scripts using `@eslint/shell`.
  */
 
-import type { ESLint, Linter } from 'eslint';
+import type { Linter } from 'eslint';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import prettierRecommended from 'eslint-plugin-prettier/recommended';
 import shell from '@eslint/shell';
@@ -22,8 +22,7 @@ export const shellBash: Linter.Config[] = defineConfig([
   // Parse shell scripts as Bash and apply the @eslint/shell recommended rules.
   {
     files: ['**/*.sh', '**/*.bash'],
-    // The @eslint/shell types do not match ESLint.Plugin yet.
-    plugins: { shell: shell as unknown as ESLint.Plugin },
+    plugins: { shell },
     language: 'shell/bash',
     extends: ['shell/recommended'],
   },
