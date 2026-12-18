@@ -1,152 +1,196 @@
-# Contributing
+# Contribute to spellbook
 
-Thank you for helping improve spellbook. This guide explains how to propose a change and how to deliver it.
+Thank you for your help. You can report a bug, suggest an idea, improve the documentation, or change the code. Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
-## Ways to Contribute
+## Report a problem or suggest an idea
 
-- **Report a bug:** [open an issue](https://github.com/famiglio/spellbook/issues/new) with the package name and version, what you did, what you expected, and what happened. Include the smallest configuration that shows the problem.
-- **Suggest a feature:** open an issue that describes the problem you want to solve before you write the code, so that we can agree on the approach.
-- **Fix or improve something:** plan the change in issues and deliver it in one pull request, as described in [Work in Issues](#work-in-issues).
-- **Report a security problem:** do not open a public issue. Follow the [security policy](./SECURITY.md).
+Look in the [open issues](https://github.com/famiglio/spellbook/issues), or [open a new one](https://github.com/famiglio/spellbook/issues/new/choose) with one of the forms. Include the package name, version, and smallest configuration that reproduces a bug. [Work on an issue](docs/standards/work-on-issue.md) has the rules for writing, choosing, and claiming an issue, and explains the labels.
 
-## Set Up the Repository
+**Never open a public issue for a security problem.** [Report it privately](SECURITY.md).
 
-You need Node.js (the version in `.nvmrc`), pnpm (the version in the `packageManager` field of `package.json`), Git, and the [GitHub CLI](https://cli.github.com/) (`gh`), logged in with `gh auth login`.
+## Set up a development environment
 
-```bash
-git clone https://github.com/YOUR-USERNAME/spellbook.git
+These steps set up spellbook on your computer, so that you can change it and contribute back.
+
+### Step 1: Install the tools
+
+1. Install [Git](https://git-scm.com/downloads).
+2. Install Node.js in the version that [`.nvmrc`](.nvmrc) names. With [nvm](https://github.com/nvm-sh/nvm), you can do this after Step 2 by running `nvm install` in the repository.
+3. Install [pnpm](https://pnpm.io/installation). The version that spellbook uses is in the `packageManager` field of [`package.json`](package.json), and pnpm switches to it by itself.
+4. Install the [GitHub CLI](https://cli.github.com/) (`gh`), and sign in with `gh auth login`. You use it to open issues and pull requests from the terminal.
+
+### Step 2: Fork and clone the repository
+
+Go to <https://github.com/famiglio/spellbook> and click **Fork**. Then clone your fork, with your GitHub username in place of `YOUR_USERNAME`:
+
+```sh
+git clone https://github.com/YOUR_USERNAME/spellbook.git
 cd spellbook
+```
+
+If you can push to `famiglio/spellbook`, clone it directly and skip Step 3.
+
+### Step 3: Add the upstream remote
+
+The _upstream_ is the main repository. Add it so that you can pull the latest changes:
+
+```sh
+git remote add upstream https://github.com/famiglio/spellbook.git
+```
+
+To update your `main` branch later:
+
+```sh
+git switch main
+git pull --ff-only upstream main
+```
+
+### Step 4: Install the dependencies
+
+```sh
 pnpm install
+```
+
+This also installs the Git hooks via Lefthook. They reinstall dependencies for you when a merge or a change of branch updates `pnpm-lock.yaml`.
+
+### Step 5: Build the workspace packages
+
+```sh
 pnpm build
 ```
 
-Replace `YOUR-USERNAME` with your GitHub username if you work on a fork. `pnpm install` also installs the Git hooks with Lefthook. `pnpm build` is needed once after you clone: the repository lints and formats itself with its own packages, which are loaded from their `dist/` folders.
+Spellbook lints, formats, and spell-checks itself with its own workspace packages loaded from `dist/`. Run `pnpm build` once after cloning and again whenever you change files under `packages/`.
 
-## Work in Issues
+### Step 6: Run the checks
 
-Every change is planned as GitHub issues before any file is edited, and delivered issue by issue on one branch and one pull request. The issues hold the plan and the progress, so anyone can resume the work if it stops halfway.
-
-| Where        | What it holds                                              |
-| ------------ | ---------------------------------------------------------- |
-| Issues       | The plan: one issue for each change, with its verification |
-| Branch       | The commits, pushed after each issue                       |
-| Pull request | The whole plan: `Closes #N` for each issue, and the checks |
-
-An issue is closed when its change is committed and pushed. The pull request is merged later, by a maintainer.
-
-### 1. Check the State
-
-Before you plan anything, look for work in progress:
-
-```bash
-git status --short
-gh pr list --state open --json number,title,headRefName,isDraft
-gh issue list --state open --json number,title,labels
+```sh
+pnpm lint+fmt:check
+pnpm lint:types
+pnpm test
 ```
 
-Ignore issues labeled `blocked`, and issues that a tool manages, such as the Renovate dependency dashboard.
+On a fresh clone of `main`, every command ends without errors. If any check fails, confirm that `node --version` matches `.nvmrc`, then run `pnpm install` and `pnpm build` again.
 
-If open issues of your plan exist, finish them first: never start a new plan while one is in progress. Switch to the branch of their draft pull request, pull it, and continue with the lowest-numbered open issue at [step 4](#4-deliver-each-issue). Only a maintainer can drop an issue, by closing it or labeling it `blocked`.
+### Step 7: Set up your editor (optional)
 
-### 2. Split the Request Into Issues
+In Visual Studio Code, open the repository and accept the recommended extensions. The shared settings in `.vscode/` format files with Prettier on save and show ESLint, CSpell, and TypeScript diagnostics as you type. Every check also runs from the terminal, so any editor works.
 
-1. Split the request into atomic changes: each one can be reviewed and verified on its own. Group changes only when they cannot work apart. If a requirement is unclear, ask in an issue before you start.
-2. Create one issue for each change, in the order you will do them:
-   - **Title:** an imperative summary, such as `Add the theme colors`.
-   - **Body:** what to change, why, and how to verify it.
-   - **Labels:** reuse the existing ones (`gh label list`). Do not create labels or milestones.
+## Make a change
 
-### 3. Create the Branch
+1. [Set up a development environment](#set-up-a-development-environment).
+2. Check open work (`git status --short`, `gh issue list`, `gh pr list`) and claim or open an issue as [Work on an issue](docs/standards/work-on-issue.md) says. A small change does not need an issue.
+3. Create a branch from an up-to-date `main`, named `<type>/<issue>-<slug>`, such as `feat/14-dark-theme`, or `<type>/<slug>` without an issue.
+4. Make the change. [AGENTS.md](AGENTS.md#before-you-edit) lists the standard for each kind of file, for people too. Update tests, the package `README.md`, and the companion skill in `skills/` when a package's behavior or options change.
+5. Rebuild if you changed `packages/`, then run the checks:
 
-Create one branch for the whole plan from an up-to-date `main`. Name it `<type>/<slug>` with a [Conventional Commits](https://www.conventionalcommits.org/) type:
-
-```bash
-git switch main && git pull
-git switch -c feat/dark-theme
-```
-
-If your work depends on a pull request that is not merged yet, ask before you start.
-
-### 4. Deliver Each Issue
-
-Take the open issues from the lowest number, one at a time:
-
-1. Make only the change of that issue. Add or update the tests, and update the package README when the behavior of a package changes.
-2. Run the checks:
-
-   ```bash
+   ```sh
    pnpm build
+   pnpm lint+fmt:fix
    pnpm lint+fmt:check
+   pnpm lint:types
    pnpm test
    ```
 
-   `pnpm lint+fmt:fix` fixes most lint problems and formats every file for you.
+6. Stage explicit files, read `git diff --cached`, and commit with `pnpm commit`.
+7. Push the branch, and open a draft pull request with one `Closes #N` line for each issue it finishes. Tick completed step boxes in any plan issue, and let the pull request merge close the issues. Mark the pull request as ready when all checks pass.
 
-3. If users of a package will notice the change, add a changeset with `pnpm changeset`.
-4. Commit the change with a Conventional Commits message, and push it right away. The interactive prompt writes the message for you:
+[Pull requests](docs/standards/pull-requests.md) has the rules for the branch, the description, the review, and the merge.
 
-   ```bash
-   pnpm commit
-   git push -u origin HEAD
-   ```
+### Add a changeset
 
-5. After the first push, open a draft pull request for the whole plan. Its title becomes the commit message on `main`, so write it in the Conventional Commits format. List every issue of the plan in the body:
+When your change matters to users of a published package, add a changeset in the same pull request:
 
-   ```bash
-   gh pr create --draft --title "feat: ✨ add a dark theme" --body-file pr.md
-   ```
+```sh
+pnpm changeset
+```
 
-   ```markdown
-   Closes #12
-   Closes #13
-   ```
+Choose how much the version grows, as [Releases](docs/standards/releases.md#matching-version) says, and write what changes for users. All nine public packages share one version (`fixed` in [`.changeset/config.json`](.changeset/config.json)), so a bump of one package bumps them all. Commit the file that `pnpm changeset` creates in `.changeset/`.
 
-6. Close the issue with the commit that did it:
+### Release a new version
 
-   ```bash
-   gh issue close N --comment "Done in $(git rev-parse --short HEAD)."
-   ```
+A GitHub Actions workflow (`.github/workflows/release-packages.yml`) prepares and publishes each release after pushes to `main`, with a person approving each release:
 
-If you find more work, create a new issue for it, and add `Closes #N` for it to the pull request. Then continue with the next open issue of the plan.
+1. When `main` has changesets in `.changeset/`, the **Version packages** job uses the GitHub App token from the `release` environment (`RELEASE_APP_CLIENT_ID` and `RELEASE_APP_PRIVATE_KEY`) to run `pnpm release:version` and open or update the `chore(release): ♻️ version packages` pull request.
+2. A maintainer reviews the version bumps and changelogs, then merges the version pull request.
+3. On the next push to `main`, **Check release** confirms that every public package shares one version and checks whether `v<version>` is already tagged. Prerelease versions (such as `6.0.0-alpha.1`) publish to the `next` npm dist-tag; stable versions publish to `latest`.
+4. **Publish to npm** waits for a required reviewer to approve the `npm` environment. After approval, it builds the packages, prints each tarball preview with `pnpm preview:packs`, and publishes with `pnpm publish --recursive --provenance --access public` using OIDC trusted publishing.
+5. **Tag the release** creates the `v<version>` Git tag and GitHub release with generated notes.
 
-### 5. Finish the Plan
+## Scripts
 
-When every issue of the plan is closed:
+Run a script with `pnpm <script>`:
 
-1. Run all the checks again, and wait for them on GitHub:
+| Script                       | What it does                                                                                      | Changes files |
+| ---------------------------- | ------------------------------------------------------------------------------------------------- | ------------- |
+| `build`                      | Builds all compiled workspace packages with Turborepo                                             | Yes           |
+| `lint+fmt:check`             | Runs `lint`, then `fmt`                                                                           | No            |
+| `lint+fmt:fix`               | Runs `lint:fix`, then `fmt:fix`                                                                   | Yes           |
+| `lint`                       | Checks the repository with ESLint, then runs `lint:spelling`                                      | No            |
+| `lint:fix`                   | Fixes what ESLint can fix across the repository                                                   | Yes           |
+| `lint:spelling`              | Checks spelling across the repository with CSpell                                                 | No            |
+| `lint:types`                 | Type-checks root `scripts/` and every workspace package via Turborepo                             | No            |
+| `lint:commit`                | Checks commit messages from `origin/main` to `HEAD` with Commitlint                               | No            |
+| `fmt`                        | Checks formatting with Prettier                                                                   | No            |
+| `fmt:fix`                    | Formats every supported file with Prettier                                                        | Yes           |
+| `test`                       | Runs package tests and script tests                                                               | No            |
+| `test:packages`              | Runs Vitest tests across workspace packages via Turborepo                                         | No            |
+| `test:scripts`               | Runs Vitest tests for `scripts/`                                                                  | No            |
+| `test:coverage`              | Runs package tests and script tests with coverage                                                 | No            |
+| `test:coverage:packages`     | Runs workspace package tests with coverage via Turborepo                                          | No            |
+| `test:coverage:scripts`      | Runs `scripts/` tests with coverage                                                               | No            |
+| `audit:dependencies`         | Audits installed dependencies for high and critical advisories                                    | No            |
+| `validate:configs`           | Runs all `validate:config:*` checks                                                               | No            |
+| `validate:config:coderabbit` | Checks `.coderabbit.yaml` with the CodeRabbit CLI (`coderabbit` must be installed)                | No            |
+| `validate:config:lefthook`   | Checks `.config/lefthook.yml` with Lefthook                                                       | No            |
+| `validate:config:renovate`   | Checks `.github/renovate.json5` with `renovate-config-validator --strict`                         | No            |
+| `validate:skills`            | Checks every `SKILL.md` in `skills/` against the Agent Skills spec and `docs/standards/skills.md` | No            |
+| `version:check`              | Runs `version:check:node` and `version:check:pnpm`                                                | No            |
+| `version:check:node`         | Checks that `.nvmrc` and `engines.node` match the latest LTS release in their Node.js major       | No            |
+| `version:check:pnpm`         | Checks that `packageManager` matches the latest release in its pnpm major                         | No            |
+| `version:fix`                | Runs `version:fix:node`, then `version:fix:pnpm`                                                  | Yes           |
+| `version:fix:node`           | Updates `.nvmrc` and `engines.node` within the same LTS major                                     | Yes           |
+| `version:fix:pnpm`           | Updates `packageManager`, `pnpm-lock.yaml`, and local pnpm within the same major                  | Yes           |
+| `sync`                       | Runs all `sync:*` scripts                                                                         | Yes           |
+| `sync:gitattributes`         | Copies `packages/git-config/.gitattributes` to root `.gitattributes` using `scripts/fcp.ts`       | Yes           |
+| `sync:license`               | Copies root `LICENSE` into every folder under `packages/*` using `scripts/fcp.ts`                 | Yes           |
+| `preview:packs`              | Runs `npm pack --dry-run` in every workspace package via Turborepo                                | No            |
+| `commit`                     | Runs the interactive `czg` prompt and commits staged files                                        | No            |
+| `changeset`                  | Runs the interactive Changesets prompt and writes a changeset file in `.changeset/`               | Yes           |
+| `release:version`            | Applies pending changesets to package versions and changelogs, then formats with `fmt:fix`        | Yes           |
 
-   ```bash
-   gh pr checks --watch
-   ```
+- `lint:js`, `lint:json`, `lint:md`, and `lint:shell` check one file kind; put `fix` before the kind (such as `lint:fix:md`) to fix it. [package.json](docs/standards/packagejson.md) explains the naming pattern.
+- `validate:config:renovate` runs via `pnpm dlx` and allows install scripts for `core-js-pure`, `dtrace-provider`, `protobufjs`, and `re2` so Renovate validates regular expressions accurately.
+- `version:check:node` and `version:fix:node` check LTS releases in the current major. Pass `--allow-major` to move to a newer LTS major (`engines.node` holds the major range; `.nvmrc` holds the exact version).
+- `version:fix:pnpm` stays within the current major unless you pass `--allow-major` after reviewing release notes.
+- `release:version` queries GitHub for pull request links via `@changesets/changelog-github`, so it needs `GITHUB_TOKEN` when run locally.
 
-2. Mark the pull request as ready, then watch the checks again, because marking it ready can start more of them:
+## Git hooks
 
-   ```bash
-   gh pr ready
-   gh pr checks --watch
-   ```
+Defined in [`.config/lefthook.yml`](.config/lefthook.yml):
 
-3. Do not merge the pull request: a maintainer reviews it and squash-merges it.
-4. After the merge, update `main` and delete your branch:
+| Hook                             | What it does                                                                                                                                 |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pre-commit`                     | Rebuilds `dist/` when missing or when `packages/` files are staged, then runs ESLint `--fix`, Prettier `--write`, and CSpell on staged files |
+| `commit-msg`                     | Builds `@famiglio/commitlint-config` if missing, then checks the commit message with Commitlint                                              |
+| `post-merge` and `post-checkout` | Run `pnpm install` when `pnpm-lock.yaml` changed                                                                                             |
 
-   ```bash
-   git switch main && git pull
-   git branch -D feat/dark-theme
-   ```
+When a hook blocks a commit, fix the reported problem, stage the updated files, and commit again.
 
-The Git hooks check your work at each step: the staged files are linted, formatted, and spell-checked before each commit, and Commitlint checks the commit message. The full lint and the tests run in CI only, so run them before you push.
+## What we look for
 
-## Pull Request Checklist
+- **One topic per pull request.**
+- **A Conventional Commits title** (with the type emoji from `cz.config.mjs`, such as `feat(@famiglio/eslint-plugin): ✨ add a rule`), because squash merge uses the title as the commit message on `main`.
+- **Tests** for new behavior and bug fixes, as [Testing](docs/standards/testing.md) says.
+- **JSDoc comments** on new and changed public exports.
+- **Documentation and skills in the same pull request:** update the package `README.md`, companion skill in `skills/`, and [Architecture](ARCHITECTURE.md) when behavior or structure changes, and add a changeset when users will notice.
+- **Shared dependency versions** kept in the `catalog:` of `pnpm-workspace.yaml` when multiple packages use them.
 
-- [ ] Each change of the pull request has its own issue, and the body has `Closes #N` for each one.
-- [ ] `pnpm build`, `pnpm lint+fmt:check`, and `pnpm test` pass.
-- [ ] New features and bug fixes have tests.
-- [ ] Changes that users will notice have a changeset (`pnpm changeset`).
-- [ ] Each commit message and the pull request title follow the Conventional Commits format.
-- [ ] New and changed exports have JSDoc comments.
-- [ ] The package README describes any change to the package's behavior or options.
-- [ ] New dependencies use a version from the pnpm catalog (`catalog:`) when other packages share them.
+A maintainer reviews the pull request and merges it with a squash merge. CodeRabbit, an AI reviewer, may comment too: check its suggestions against the code, fix real issues, or explain why a suggestion does not apply.
+
+## Use AI tools
+
+You can use an AI agent. Agents read [`AGENTS.md`](AGENTS.md) for the rules of this repository. You are responsible for what you submit, so read and understand every line before you ask for a review.
 
 ## License
 
-By contributing, you agree that your contributions are licensed under the [MIT License](./LICENSE) of this repository.
+Your contributions are published under the [MIT License](LICENSE) of this repository.
