@@ -1,5 +1,6 @@
 /**
  * @file Vitest configuration for `@famiglio/cspell-config`.
+ * @see {@link https://vitest.dev/config/ | Vitest config documentation}
  */
 
 import { defineConfig } from 'vitest/config';
