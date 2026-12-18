@@ -4,39 +4,22 @@
  */
 
 import type { Linter } from 'eslint';
-import { defineConfig, globalIgnores } from 'eslint/config';
-import prettierRecommended from 'eslint-plugin-prettier/recommended';
-import { ignores } from '@famiglio/shared-spells';
+import { defineConfig } from 'eslint/config';
 
-import css from './css.js';
-import js from './javascript.js';
-import json from './json.js';
-import markdown from './markdown.js';
-import shellBash from './shell-bash.js';
+import { baseBlocks } from './blocks/index.js';
+import ignores from './ignores.js';
+import prettier from './prettier.js';
 
 /**
  * Recommended flat ESLint configuration.
- * Combines the JavaScript/TypeScript, JSON, Markdown, CSS and Shell configs,
- * ignores the shared spellbook paths and applies Prettier last. For Next.js
- * projects use `nextjs` instead.
+ * Combines the JavaScript/TypeScript, JSON, `package.json`, Markdown, CSS, and
+ * Shell rules, ignores `.gitignore` and the shared spellbook paths, and
+ * applies Prettier last. For Next.js projects use `nextjs` instead.
  */
 export const recommended: Linter.Config[] = defineConfig([
-  // Skip dependencies, build output and generated files, using the shared
-  // list from @famiglio/shared-spells. An ignores-only object applies to the
-  // whole project, wherever it sits in the array.
-  globalIgnores([...ignores.all]),
-
-  // One config per language. Each one also brings the ignores and
-  // Prettier so that it works on its own; ESLint merges the repeats.
-  js,
-  json,
-  markdown,
-  css,
-  shellBash,
-
-  // Keep this at the end: it reports Prettier differences as lint errors and
-  // turns off every earlier rule that would fight with Prettier.
-  prettierRecommended,
+  ignores,
+  baseBlocks,
+  prettier,
 ]);
 
 export default recommended;

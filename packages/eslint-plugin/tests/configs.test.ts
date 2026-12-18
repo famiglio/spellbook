@@ -2,13 +2,15 @@
  * @file Tests that lint code samples with the shareable configurations.
  */
 
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
 import { ESLint, type Linter } from 'eslint';
 
+import { createIgnores } from '../src/configs/blocks/ignores.js';
 import { configs } from '../src/configs/index.js';
 import plugin from '../src/index.js';
 
@@ -71,15 +73,37 @@ describe('@famiglio/eslint-plugin (plugin)', () => {
       Object.keys(plugin.configs).toSorted((a, b) => a.localeCompare(b)),
     ).toEqual([
       'css',
+      'ignores',
+      'javascript',
       'json',
       'markdown',
       'nextjs',
+      'package-json',
+      'prettier',
       'recommended',
       'shell-bash',
     ]);
     expect(plugin.configs).toBe(configs);
     for (const config of Object.values(configs)) {
       expect(config.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('names every config entry and avoids duplicate ignores or Prettier', () => {
+    for (const key of ['recommended', 'nextjs'] as const) {
+      const entries = plugin.configs[key];
+      const names = entries.map((entry) => entry.name);
+
+      expect(
+        names.every((name) => typeof name === 'string' && name.length > 0),
+      ).toBe(true);
+      expect(names.filter((name) => name === 'famiglio/ignores')).toHaveLength(
+        1,
+      );
+      expect(names.filter((name) => name === 'famiglio/prettier')).toHaveLength(
+        1,
+      );
+      expect(names.at(-1)).toBe('famiglio/prettier');
     }
   });
 });
@@ -156,6 +180,36 @@ describe('@famiglio/eslint-plugin (recommended)', () => {
       await ruleIdsFor(recommended, '{ "a": 1, "a": 2 }\n', 'data.json'),
     ).toEqual(['json/no-duplicate-keys']);
   });
+
+  it('lints package.json with both JSON and node-dependencies rules', async () => {
+    const code = [
+      '{',
+      '  "name": "example",',
+      '  "dependencies": {',
+      '    "foo": "1.2.3.4"',
+      '  },',
+      '  "devDependencies": {',
+      '    "foo": "^1.0.0"',
+      '  },',
+      '  "": 1',
+      '}',
+      '',
+    ].join('\n');
+
+    expect(await ruleIdsFor(recommended, code, 'package.json')).toEqual([
+      'json/no-empty-keys',
+      'node-dependencies/no-dupe-deps',
+      'node-dependencies/valid-semver',
+    ]);
+  });
+
+  it('rejects comments in package.json', async () => {
+    const code = '{\n  // illegal comment\n  "name": "example"\n}\n';
+
+    expect(await ruleIdsFor(recommended, code, 'package.json')).toEqual([
+      'fatal',
+    ]);
+  });
 });
 
 describe('@famiglio/eslint-plugin (nextjs)', () => {
@@ -175,20 +229,115 @@ describe('@famiglio/eslint-plugin (nextjs)', () => {
   });
 });
 
-describe('@famiglio/eslint-plugin (markdown)', () => {
-  const { markdown } = plugin.configs;
-
-  it('accepts the five GitHub alerts', async () => {
+describe('@famiglio/eslint-plugin (standalone configs)', () => {
+  it('lints Markdown files and accepts the five GitHub alerts', async () => {
+    const { markdown } = plugin.configs;
     const code = ['NOTE', 'TIP', 'IMPORTANT', 'WARNING', 'CAUTION']
       .map((type) => `> [!${type}]\n> Some text.\n`)
       .join('\n');
 
     expect(await ruleIdsFor(markdown, code, 'README.md')).toEqual([]);
-  });
-
-  it('reports other missing label references', async () => {
     expect(await ruleIdsFor(markdown, 'See [missing].\n', 'README.md')).toEqual(
       ['markdown/no-missing-label-refs'],
     );
+  });
+
+  it('lints package.json standalone with node-dependencies rules', async () => {
+    const code = [
+      '{',
+      '  "dependencies": {',
+      '    "foo": "1.2.3.4"',
+      '  },',
+      '  "devDependencies": {',
+      '    "foo": "^1.0.0"',
+      '  }',
+      '}',
+      '',
+    ].join('\n');
+
+    expect(
+      await ruleIdsFor(plugin.configs['package-json'], code, 'package.json'),
+    ).toEqual([
+      'node-dependencies/no-dupe-deps',
+      'node-dependencies/valid-semver',
+    ]);
+  });
+
+  it('lints CSS files standalone', async () => {
+    expect(
+      await ruleIdsFor(plugin.configs.css, 'body {\n}\n', 'styles.css'),
+    ).toEqual(['css/no-empty-blocks']);
+  });
+
+  it('lints shell scripts standalone', async () => {
+    expect(
+      await ruleIdsFor(
+        plugin.configs['shell-bash'],
+        'echo "hello"\n',
+        'script.sh',
+      ),
+    ).toEqual([]);
+  });
+
+  it('lints JavaScript/TypeScript files standalone', async () => {
+    expect(
+      await ruleIdsFor(
+        plugin.configs.javascript,
+        `${header}export const a = {b:1}\n`,
+        'src/a.ts',
+      ),
+    ).toEqual(['prettier/prettier']);
+  });
+
+  it('formats with prettier standalone', async () => {
+    expect(
+      await ruleIdsFor(
+        plugin.configs.prettier,
+        'export const a = {b:1}\n',
+        'src/a.js',
+      ),
+    ).toEqual(['prettier/prettier']);
+  });
+});
+
+describe('@famiglio/eslint-plugin (ignores)', () => {
+  it('omits famiglio/gitignore when no .gitignore exists in cwd', () => {
+    const root = mkdtempSync(path.join(tmpdir(), 'eslint-ignores-missing-'));
+
+    try {
+      const entries = createIgnores(root);
+      const names = entries.map((entry) => entry.name);
+
+      expect(names).toEqual(['famiglio/ignores']);
+    } finally {
+      rmSync(root, { force: true, recursive: true });
+    }
+  });
+
+  it('includes famiglio/gitignore when .gitignore exists in cwd', async () => {
+    const root = mkdtempSync(path.join(tmpdir(), 'eslint-ignores-present-'));
+
+    try {
+      writeFileSync(path.join(root, '.gitignore'), 'generated/\n', 'utf8');
+      const entries = createIgnores(root);
+      const names = entries.map((entry) => entry.name);
+
+      expect(names).toEqual(['famiglio/gitignore', 'famiglio/ignores']);
+
+      const eslint = new ESLint({
+        cwd: root,
+        overrideConfigFile: true,
+        overrideConfig: entries,
+      });
+
+      expect(
+        await eslint.isPathIgnored(path.join(root, 'generated/output.js')),
+      ).toBe(true);
+      expect(await eslint.isPathIgnored(path.join(root, 'src/index.js'))).toBe(
+        false,
+      );
+    } finally {
+      rmSync(root, { force: true, recursive: true });
+    }
   });
 });

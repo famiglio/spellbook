@@ -3,10 +3,11 @@
  */
 
 import type { Linter } from 'eslint';
-import { defineConfig, globalIgnores } from 'eslint/config';
-import prettierRecommended from 'eslint-plugin-prettier/recommended';
-import shell from '@eslint/shell';
-import { ignores } from '@famiglio/shared-spells';
+import { defineConfig } from 'eslint/config';
+
+import { shellBashBlock } from './blocks/shell-bash.js';
+import ignores from './ignores.js';
+import prettier from './prettier.js';
 
 /**
  * Shell (Bash) flat ESLint configuration.
@@ -14,22 +15,9 @@ import { ignores } from '@famiglio/shared-spells';
  * rules and formats them through Prettier.
  */
 export const shellBash: Linter.Config[] = defineConfig([
-  // Skip dependencies, build output and generated files, using the shared
-  // list from @famiglio/shared-spells. An ignores-only object applies to the
-  // whole project, wherever it sits in the array.
-  globalIgnores([...ignores.all]),
-
-  // Parse shell scripts as Bash and apply the @eslint/shell recommended rules.
-  {
-    files: ['**/*.sh', '**/*.bash'],
-    plugins: { shell },
-    language: 'shell/bash',
-    extends: ['shell/recommended'],
-  },
-
-  // Keep this at the end: it reports Prettier differences as lint errors and
-  // turns off every earlier rule that would fight with Prettier.
-  prettierRecommended,
+  ignores,
+  shellBashBlock,
+  prettier,
 ]);
 
 export default shellBash;
