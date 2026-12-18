@@ -235,8 +235,8 @@ catalogs:
       specifier: ^9.0.0
       version: 9.0.0
     '@eslint/shell':
-      specifier: ^0.1.2
-      version: 0.1.2
+      specifier: ^0.2.0
+      version: 0.2.0
     '@famiglio/rites':
       specifier: ^0.6.0
       version: 0.6.0
@@ -559,7 +559,7 @@ importers:
         version: 9.0.0
       '@eslint/shell':
         specifier: 'catalog:'
-        version: 0.1.2
+        version: 0.2.0
       '@famiglio/shared-spells':
         specifier: workspace:*
         version: link:../shared-spells
@@ -1561,8 +1561,8 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@eslint/shell@0.1.2':
-    resolution: {integrity: sha512-LmvpGgfc2APaeMtWDIW3OKNTs6D/oLEPPQNYyPYYsUOdpx+mTxeChdzifg37C0lKJibq/ZozDDXWs1kRBbPFtA==}
+  '@eslint/shell@0.2.0':
+    resolution: {integrity: sha512-uEOA78d6qBJWQQrhLNcHHIpT0fs0PvTHH0aFO3I7RkHERNIgNk23BExv6xELlrEiUqWbgX1JlzOPxZxywTs3wg==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
   '@famiglio/rites@0.6.0':
@@ -5066,7 +5066,7 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@eslint/shell@0.1.2':
+  '@eslint/shell@0.2.0':
     dependencies:
       '@eslint/core': 1.2.1
       '@eslint/plugin-kit': 0.7.3

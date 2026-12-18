@@ -26,7 +26,7 @@ catalog:
   '@eslint/js': ^10.0.1
   '@eslint/json': ^2.1.2
   '@eslint/markdown': ^9.0.0
-  '@eslint/shell': ^0.1.2
+  '@eslint/shell': ^0.2.0
   '@famiglio/rites': ^0.6.0
   '@next/eslint-plugin-next': ^16.5.2
   '@prettier/plugin-xml': ^3.4.2
