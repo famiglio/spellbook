@@ -2,6 +2,7 @@ packages:
   - 'packages/*'
 
 allowedDeprecatedVersions:
+  # Required by @eslint/shell; remove once @eslint/shell replaces mvdan-sh.
   mvdan-sh: 0.10.1
 
 allowBuilds:
