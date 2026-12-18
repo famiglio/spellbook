@@ -53,10 +53,10 @@
     "presets/**/*.json"
   ],
   "scripts": {
-    "preview:pack": "npm pack --dry-run",
-    "test": "vitest run",
-    "test:coverage": "vitest run --coverage",
-    "test:watch": "vitest"
+    ".cmd:vitest": "pnpm exec vitest",
+    "preview:pack": "pnpm pack --dry-run",
+    "test": "pnpm run .cmd:vitest run",
+    "test:coverage": "pnpm run .cmd:vitest run --coverage"
   },
   "devDependencies": {
     "@types/node": "catalog:",

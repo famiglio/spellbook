@@ -48,12 +48,13 @@
     "!**/*.tsbuildinfo"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "lint:types": "tsc -p tsconfig.json && tsc -p tests",
-    "preview:pack": "npm pack --dry-run",
-    "test": "vitest run",
-    "test:coverage": "vitest run --coverage",
-    "test:watch": "vitest"
+    ".cmd:tsc": "pnpm exec tsc",
+    ".cmd:vitest": "pnpm exec vitest",
+    "build": "pnpm run .cmd:tsc --project tsconfig.build.json",
+    "lint:types": "pnpm run .cmd:tsc --project tsconfig.json && pnpm run .cmd:tsc --project tests",
+    "preview:pack": "pnpm pack --dry-run",
+    "test": "pnpm run .cmd:vitest run",
+    "test:coverage": "pnpm run .cmd:vitest run --coverage"
   },
   "dependencies": {
     "@famiglio/shared-spells": "workspace:*"
