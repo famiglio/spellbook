@@ -1,5 +1,6 @@
 /**
  * @file Vitest configuration for `@famiglio/shared-spells`.
+ * @see {@link https://vitest.dev/config/ | Vitest config documentation}
  */
 
 import { defineConfig } from 'vitest/config';

@@ -1,5 +1,6 @@
 /**
  * @file Vitest configuration for `@famiglio/typescript-config`.
+ * @see {@link https://vitest.dev/config/ | Vitest config documentation}
  */
 
 import { defineProject } from 'vitest/config';
