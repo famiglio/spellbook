@@ -1,4 +1,4 @@
-# Releases the @famiglio packages after each push to main (docs/releasing.md).
+# Releases the @famiglio packages after each push to main (CONTRIBUTING.md#release-a-new-version).
 #
 # 1. With changesets in .changeset/, opens or updates the version pull request.
 #    A GitHub App opens it, so the required checks run on it.
