@@ -1,52 +1,53 @@
-# Security Policy
+# Security policy
 
 This policy applies to this repository and takes precedence over the [Famiglio organization policy](https://github.com/famiglio/.github/blob/main/SECURITY.md).
 
-## Supported versions
-
-We fix security issues on the `main` branch and in the latest release of each `@famiglio` package in this repository. Older releases do not get security updates, so upgrade to the latest release to receive fixes.
-
 ## Report a vulnerability
 
-**Do not open a public issue, discussion, or pull request for a security vulnerability.**
+**Do not open a public issue, pull request, or discussion for a vulnerability.** Report it privately in one of these ways:
 
-Report it privately in one of these ways:
+1. **On GitHub (preferred):** [report a vulnerability](https://github.com/famiglio/spellbook/security/advisories/new).
+2. **By email:** write to <info@dcdavidev.me> with the subject `[SECURITY] spellbook:` and a short summary.
 
-1. **GitHub private vulnerability reporting (preferred).** Open the [**Security** tab](https://github.com/famiglio/spellbook/security) of this repository and select **Report a vulnerability**.
-2. **Email.** Write to <info@dcdavidev.me> with the subject `[SECURITY] spellbook: <short summary>`.
+Include what you can of:
 
-Include as much of the following as you can:
+- the affected package, skill, script, or workflow, and the version or commit
+- the steps to reproduce the problem, or the smallest configuration that shows it
+- what an attacker could do with it, and under which conditions
+- a fix or mitigation, if you have one to suggest
 
-- The affected package and version, or the file and commit
-- The type of issue, for example arbitrary command execution or a dependency with a known vulnerability
-- Steps to reproduce it, or the configuration that shows it
-- The impact: what an attacker could do with it, and in which conditions
-- Any fix or mitigation you suggest
+Remove real passwords, tokens, and personal data from your examples.
 
 ## What happens next
 
 - We acknowledge your report within **3 business days**.
 - We confirm or reject the issue and share our assessment within **10 business days**.
 - We keep you updated while we work on a fix, and agree on a disclosure date with you.
-- We publish new versions of the affected packages and a GitHub security advisory. We credit you in the advisory unless you ask us not to.
+- We publish new versions of the affected packages and a GitHub security advisory. It credits you, unless you ask us not to.
 
-Please give us a reasonable time to release a fix before you disclose the issue publicly.
+Please give us a reasonable time to release the fix before you disclose the problem publicly.
+
+## Supported versions
+
+Only the `main` branch and the latest release of each `@famiglio/*` package receive security fixes. Older releases do not receive updates; upgrade to the latest release to get fixes.
 
 ## Scope
 
-These packages are development tools: linter, formatter, type-checker, editor, and commit configurations. They run on developer machines and in CI, not in production applications. Some of them run commands on your machine; for example, the workspace discovery of `@famiglio/shared-spells` runs your package manager (`pnpm`, `yarn`, `npm`) to list the workspace packages.
+Spellbook packages developer tools (linting, formatting, spell checking, TypeScript, editor, Git, and commit configurations) and companion agent skills. They run on developer computers and in CI, not in production applications. Some utilities run local commands—for example, workspace discovery in `@famiglio/shared-spells` runs your package manager (`pnpm`, `yarn`, or `npm`) to list workspace packages.
 
 In scope:
 
-- Code in these packages that runs unexpected commands, or reads or writes unexpected files
-- A dependency of these packages with a known vulnerability that affects how the packages use it
-- The configuration and the GitHub Actions workflows in this repository
+- code in a package, skill, or script that runs unexpected commands, or reads or writes unexpected files
+- a skill whose instructions cause an agent to leak secrets or run unrequested commands
+- a dependency with a known vulnerability that affects how these packages use it
+- a GitHub Actions workflow or repository configuration that exposes a token or runs untrusted code
+- a secret committed to this repository or its Git history
 
 Out of scope:
 
-- Problems in the tools that the packages configure (ESLint, Prettier, CSpell, Commitlint, czg, TypeScript). Report those to their projects.
-- Vulnerabilities in third-party dependencies that already have a public advisory. Report those upstream; we update dependencies regularly.
-- Issues that need a compromised machine or a malicious local configuration to exploit
+- problems in the upstream tools that these packages configure (ESLint, Prettier, CSpell, Commitlint, `czg`, TypeScript): report those to their projects
+- vulnerabilities in third-party dependencies that already have a public advisory and do not require a spellbook-specific fix: report those upstream
+- issues that require a compromised machine or a malicious local configuration to exploit
 
 ## Leaked secrets
 
