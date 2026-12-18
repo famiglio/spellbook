@@ -1,21 +1,28 @@
-# spellbook
+# Famiglio Spellbook
 
-🧙‍♂️ Your developer grimoire for effortless DX. Opinionated @famiglio CLIs, configs, plugins, and utilities to cast away boilerplate and ship fast.
+> Shared developer configurations, plugins, and utilities for Famiglio projects.
+
+## What spellbook is
+
+Spellbook is a pnpm and Turborepo monorepo of opinionated `@famiglio/*` packages for linting, formatting, spell checking, TypeScript presets, Git, editors, and Conventional Commits. It pairs with [Famiglio Rede](https://github.com/famiglio/rede): rede holds the standards and workflow skills, and spellbook holds the shareable tooling packages that projects install.
 
 ## Packages
 
-| Package                                                       | Description                                                                              |
-| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [`@famiglio/eslint-plugin`](./packages/eslint-plugin)         | ESLint flat configs for JavaScript, TypeScript, JSON, Markdown, CSS, shell and Next.js.  |
-| [`@famiglio/prettier-config`](./packages/prettier-config)     | Prettier rules and plugins, with configs for Astro, Svelte, Tailwind CSS, SQL and nginx. |
-| [`@famiglio/ide-config`](./packages/ide-config)               | EditorConfig file, VS Code settings and extension recommendations in one package.        |
-| [`@famiglio/typescript-config`](./packages/typescript-config) | `tsconfig` presets for building, type checking and testing Node.js, React and web apps.  |
-| [`@famiglio/cspell-config`](./packages/cspell-config)         | CSpell configuration for code and docs in five languages.                                |
-| [`@famiglio/commitlint-config`](./packages/commitlint-config) | Commitlint rules for Conventional Commits with workspace package scopes.                 |
-| [`@famiglio/cz-config`](./packages/cz-config)                 | czg prompt for writing Conventional Commits with workspace package scopes.               |
-| [`@famiglio/shared-spells`](./packages/shared-spells)         | Shared ignore patterns, import groups, commit types and workspace discovery.             |
+| Package                                                       | Description                                                                               |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [`@famiglio/eslint-plugin`](./packages/eslint-plugin)         | ESLint flat configs for JavaScript, TypeScript, JSON, Markdown, CSS, shell, and Next.js.  |
+| [`@famiglio/prettier-config`](./packages/prettier-config)     | Prettier rules and plugins, with configs for Astro, Svelte, Tailwind CSS, SQL, and nginx. |
+| [`@famiglio/typescript-config`](./packages/typescript-config) | `tsconfig` presets for building, type checking, and testing Node.js, React, and web apps. |
+| [`@famiglio/cspell-config`](./packages/cspell-config)         | CSpell configuration for code and docs in five languages.                                 |
+| [`@famiglio/commitlint-config`](./packages/commitlint-config) | Commitlint rules for Conventional Commits with workspace package scopes.                  |
+| [`@famiglio/cz-config`](./packages/cz-config)                 | `czg` prompt for writing Conventional Commits with workspace package scopes.              |
+| [`@famiglio/ide-config`](./packages/ide-config)               | EditorConfig file, VS Code settings, and extension recommendations in one package.        |
+| [`@famiglio/git-config`](./packages/git-config)               | Shared Git configuration, aliases, `.gitattributes`, and `.gitignore` templates.          |
+| [`@famiglio/shared-spells`](./packages/shared-spells)         | Shared ignore patterns, import groups, commit types, and workspace scope discovery.       |
 
-Each package README explains how to install and use it.
+Each package `README.md` explains how to install and use it.
+
+## Agent skills
 
 Coding agents can learn to set up and use these packages with the [spellbook agent skills](./skills/README.md):
 
@@ -23,36 +30,39 @@ Coding agents can learn to set up and use these packages with the [spellbook age
 npx skills add famiglio/spellbook
 ```
 
-## Development
+## Work on spellbook
 
-This repository is a pnpm workspace built with Turborepo. It uses its own packages to lint, format and spell-check itself.
+You need [Git](https://git-scm.com/downloads), [pnpm](https://pnpm.io/installation) (the version in the `packageManager` field of [`package.json`](./package.json)), and Node.js in the version that [`.nvmrc`](./.nvmrc) names.
 
-You need Node.js (the version in [`.nvmrc`](./.nvmrc)), pnpm (the version in the `packageManager` field of [`package.json`](./package.json)) and Git.
+1. Get the code, install dependencies and Git hooks, and build the workspace packages:
 
-```sh
-git clone https://github.com/famiglio/spellbook.git
-cd spellbook
-pnpm install        # install dependencies and the Git hooks
-pnpm build          # build every package
-pnpm lint+fmt:check # check the code, the types, the spelling and the formatting
-pnpm lint+fmt:fix   # fix the lint problems and format every file
-pnpm test           # run the tests of every package
-pnpm commit         # write a commit with the interactive prompt
-```
+   ```sh
+   git clone https://github.com/famiglio/spellbook.git
+   cd spellbook
+   pnpm install
+   pnpm build
+   ```
 
-Git hooks run ESLint, Prettier and CSpell on staged files and Commitlint on commit messages. CI runs the full lint and the tests on every pull request.
+   Spellbook lints, formats, and spell-checks itself using its own workspace packages from `dist/`, so build once before running the checks.
 
-Read the [documentation](./docs/README.md) for the conventions and the integrations of this repository.
+2. Check that everything works:
 
-Read the [contributing guide](./CONTRIBUTING.md) before you open a pull request, and follow the [code of conduct](./CODE_OF_CONDUCT.md). Report vulnerabilities privately, as described in the [security policy](./SECURITY.md).
+   ```sh
+   pnpm lint+fmt:check
+   pnpm lint:types
+   pnpm test
+   ```
 
----
+Then read:
+
+- [Architecture](ARCHITECTURE.md), to see how the packages, skills, scripts, and CI checks fit together.
+- [Contributing](CONTRIBUTING.md), to set up each step in detail, see all scripts and Git hooks, or send a change.
+- [Code of Conduct](CODE_OF_CONDUCT.md), for community expectations.
+- [Security](SECURITY.md), to report a vulnerability in private.
 
 ## License
 
-This project is open-source software licensed under the [MIT License](./LICENSE).
+This project is open-source software licensed under the [MIT License](LICENSE).
 
-- **Author & Creator**: [Davide Di Criscito](https://github.com/dcdavidev)
-- **Copyright**: © 2026 Davide Di Criscito and contributors.
-
-For full license details and permissions, see the [LICENSE](./LICENSE) file.
+- **Author & Creator:** [Davide Di Criscito](https://github.com/dcdavidev)
+- **Copyright:** © 2026 Davide Di Criscito and contributors.
