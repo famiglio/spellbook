@@ -17,7 +17,7 @@ export const rules: QualifiedRules = {
   'scope-enum': [2, 'always', { scopes: scopesArray, delimiters: [','] }],
   'subject-empty': [2, 'never'],
   'subject-full-stop': [2, 'never', '.'],
-  'header-max-length': [2, 'always', 72],
+  'header-max-length': [2, 'always', 100],
   'body-max-line-length': [2, 'always', 100],
   'footer-max-line-length': [2, 'always', 100],
 };

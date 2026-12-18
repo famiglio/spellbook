@@ -14,7 +14,7 @@
   labels: ['dependencies'],
 
   // Commit messages must pass @famiglio/commitlint-config: "deps" is not an
-  // allowed scope and the header is limited to 72 characters, so the commits
+  // allowed scope and the header is limited to 100 characters, so the commits
   // use the "build" type with no scope and a short topic, for example
   // "build: update eslint to v10.16.0".
   semanticCommits: 'enabled',
