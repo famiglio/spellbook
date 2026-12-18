@@ -10,41 +10,41 @@ allowBuilds:
 
 catalog:
   '@changesets/changelog-github': ^2.0.1
-  '@changesets/cli': ^3.1.0
+  '@changesets/cli': ^3.2.0
   '@commitlint/cli': ^21.3.0
   '@commitlint/config-conventional': ^21.3.0
   '@commitlint/lint': ^21.3.0
   '@commitlint/load': ^21.3.0
   '@commitlint/types': ^21.3.0
   '@cspell/cspell-types': ^10.7.0
-  '@cspell/dict-de-de': ^4.1.4
-  '@cspell/dict-es-es': ^3.0.9
-  '@cspell/dict-fr-fr': ^2.3.2
-  '@cspell/dict-it-it': ^3.1.7
-  '@eslint-react/eslint-plugin': ^5.30.8
+  '@cspell/dict-de-de': ^4.1.5
+  '@cspell/dict-es-es': ^3.0.10
+  '@cspell/dict-fr-fr': ^2.3.3
+  '@cspell/dict-it-it': ^3.1.8
+  '@eslint-react/eslint-plugin': ^5.30.9
   '@eslint/css': ^2.0.1
   '@eslint/js': ^10.0.1
   '@eslint/json': ^2.1.2
   '@eslint/markdown': ^9.0.0
   '@eslint/shell': ^0.1.2
-  '@famiglio/rites': ^0.3.0
-  '@next/eslint-plugin-next': ^16.5.1
+  '@famiglio/rites': ^0.6.0
+  '@next/eslint-plugin-next': ^16.5.2
   '@prettier/plugin-xml': ^3.4.2
-  '@types/node': ^26.6.11
+  '@types/node': ^26.6.12
   '@typescript/native': npm:typescript@7.1.0-beta
   '@vitest/coverage-v8': ^5.1.2
   cspell: ^10.7.0
   czg: ^1.14.1
-  eslint: ^10.16.0
+  eslint: ^10.17.0
   eslint-config-prettier: ^10.2.0
-  eslint-plugin-jsdoc: ^65.7.5
+  eslint-plugin-jsdoc: ^65.8.5
   eslint-plugin-node-dependencies: ^2.4.0
   eslint-plugin-prettier: ^5.5.7
   eslint-plugin-simple-import-sort: ^14.0.0
   eslint-plugin-unicorn: ^80.0.0
   globals: ^17.15.0
-  lefthook: ^2.3.2
-  prettier: 3.10.2
+  lefthook: ^2.3.3
+  prettier: 3.10.3
   prettier-plugin-astro: ^1.1.2
   prettier-plugin-ini: ^1.3.0
   prettier-plugin-multiline-arrays: ^4.1.11
@@ -56,33 +56,13 @@ catalog:
   prettier-plugin-svelte: ^4.2.0
   prettier-plugin-tailwindcss: ^0.8.1
   prettier-plugin-toml: ^4.1.0
-  svelte: ^5.60.2
-  tsx: ^4.23.15
-  turbo: ^2.11.14
+  svelte: ^5.61.1
+  tsx: ^4.23.16
+  turbo: ^2.11.16
   typescript: npm:@typescript/typescript6@^6.0.2
-  typescript-eslint: ^8.75.0
+  typescript-eslint: ^8.76.0
   vitest: ^5.1.2
   yaml: ^2.9.1
-
-minimumReleaseAgeExclude:
-  - '@changesets/apply-release-plan@8.2.0'
-  - '@changesets/assemble-release-plan@7.1.0'
-  - '@changesets/changelog-git@1.0.1'
-  - '@changesets/changelog-github@2.0.0'
-  - '@changesets/cli@3.1.0'
-  - '@changesets/config@4.1.0'
-  - '@changesets/get-dependents-graph@3.0.1'
-  - '@changesets/git@4.0.2'
-  - '@changesets/parse@1.1.0'
-  - '@changesets/pre@3.0.1'
-  - '@changesets/read@1.1.0'
-  - '@changesets/should-skip-package@1.0.1'
-  - '@changesets/types@7.1.0'
-  - '@changesets/write@1.1.0'
-  # Our own CLI, published on 2026-12-14. Remove once 0.3.0 is older than
-  # the release delay.
-  - '@famiglio/rites@0.3.0'
-  - eslint-plugin-jsdoc@65.6.1
 
 publicHoistPattern:
   - '*prettier-plugin-*'
