@@ -82,6 +82,8 @@ catalogs:
     prettier-plugin-sql: ^0.20.0
     prettier-plugin-svelte: ^4.0.0
     prettier-plugin-tailwindcss: ^0.8.0
+    # base.json of @famiglio/typescript-config sets erasableSyntaxOnly (5.8).
+    typescript: '>=5.8.0'
 
 minimumReleaseAgeExclude:
   # Temporary exclusions for releases published on 2026-12-17. Remove after

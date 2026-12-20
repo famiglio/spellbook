@@ -2,7 +2,7 @@
 name: spellbook-typescript-config
 description: Sets up tsconfig.json, tsconfig.build.json, and tests/tsconfig.json using @famiglio/typescript-config presets and fixes strict TypeScript errors across Node.js, React, Next.js, Astro, SvelteKit, Express, and Cloudflare Workers. Use when creating or editing tsconfig*.json, choosing presets, configuring test type checks, or resolving strict TS errors.
 license: MIT
-compatibility: Needs Node.js, pnpm, and TypeScript 5.5 or later (5.7+ for build/node-native.json).
+compatibility: Needs Node.js, pnpm, and TypeScript 5.8 or later.
 metadata:
   author: famiglio
   package: '@famiglio/typescript-config'
