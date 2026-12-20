@@ -1,5 +1,15 @@
 # @famiglio/ide-config
 
+## 5.2.0
+
+### Minor Changes
+
+- [#65](https://github.com/famiglio/spellbook/pull/65) [`ede8433`](https://github.com/famiglio/spellbook/commit/ede8433d0f2bb6363412f03453695f1cca8fe3cc) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Comment out the optional parts of the VS Code templates, so that each project turns on only what it uses: the CSpell, Rust, Python, and Go settings, and the Vitest extension. Recommend `jimeh.executable-on-save` and `rpinski.shebang-snippets`, and offer the Claude Code, Google Antigravity, and Aikido extensions, commented out.
+  
+  To keep the old behavior after you copy the files again, remove the `//` in front of those settings and extensions.
+
+- [#64](https://github.com/famiglio/spellbook/pull/64) [`68909f4`](https://github.com/famiglio/spellbook/commit/68909f4e482a1a233b07e7e0fe4e8da93e3e85d1) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Raise the commit message header length limit from 72 to 100 characters across Commitlint (`header-max-length: 100`), czg (`maxHeaderLength: 99`, leaving 1 character for `!`), and VS Code (`git.inputValidationSubjectLength: 100`).
+
 ## 5.1.1
 
 No changes in this release.

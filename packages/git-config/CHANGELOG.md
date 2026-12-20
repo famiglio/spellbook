@@ -1,5 +1,9 @@
 # @famiglio/git-config
 
+## 5.2.0
+
+No changes in this release.
+
 ## 5.1.1
 
 ### Patch Changes
