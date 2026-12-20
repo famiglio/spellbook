@@ -2,7 +2,11 @@
  * @file Tests for the czg prompt configuration.
  */
 
-import { describe, expect, it } from 'vitest';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
+import { afterEach, describe, expect, it } from 'vitest';
 
 import {
   COMMIT_TYPE_DEFINITIONS,
@@ -12,6 +16,7 @@ import { scopesArray } from '@famiglio/shared-spells/workspace-scopes';
 
 import configDefault, {
   config,
+  createConfig,
   prompt as rootPrompt,
   THEME_COLOR_CODE as rootThemeColorCode,
 } from '../src/index.js';
@@ -93,5 +98,73 @@ describe('@famiglio/cz-config (prompt)', () => {
       'Fixes',
       'Refs',
     ]);
+  });
+});
+
+/**
+ * Temporary folders created by {@link createFolder}.
+ */
+const folders: string[] = [];
+
+/**
+ * Creates a temporary folder with JSON files.
+ *
+ * @param files - File contents, keyed by their path relative to the folder.
+ * Objects are written as JSON.
+ * @returns The absolute path of the folder.
+ */
+function createFolder(files: Record<string, object | string>): string {
+  const root = mkdtempSync(path.join(tmpdir(), 'cz-config-'));
+  folders.push(root);
+  for (const [file, content] of Object.entries(files)) {
+    const target = path.join(root, file);
+    mkdirSync(path.dirname(target), { recursive: true });
+    writeFileSync(
+      target,
+      typeof content === 'string' ? content : JSON.stringify(content),
+    );
+  }
+  return root;
+}
+
+afterEach(() => {
+  for (const root of folders.splice(0)) {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+describe('@famiglio/cz-config (createConfig)', () => {
+  it('offers only the packages of a monorepo, and the extra scopes', () => {
+    const root = createFolder({
+      'package.json': {
+        name: 'acme',
+        private: true,
+        workspaces: ['packages/*'],
+      },
+      'bun.lock': '',
+      'packages/api/package.json': { name: '@acme/api' },
+    });
+    const options = createConfig({ cwd: root, scopes: ['docs'] });
+
+    expect(options.scopes).toEqual(['release', 'docs', '@acme/api']);
+    expect(options.allowCustomScopes).toBe(false);
+  });
+
+  it('lets a single-package repository type any scope', () => {
+    const root = createFolder({
+      'package.json': { name: 'app' },
+      'bun.lock': '',
+    });
+    const options = createConfig({ cwd: root });
+
+    expect(options.scopes).toEqual(['release']);
+    expect(options.allowCustomScopes).toBe(true);
+  });
+
+  it('keeps the rest of the prompt', () => {
+    const { scopes: _scopes, ...rest } = createConfig();
+    const { scopes: _defaultScopes, ...defaults } = prompt;
+
+    expect(rest).toEqual(defaults);
   });
 });

@@ -54,7 +54,7 @@ The configuration extends `@commitlint/config-conventional` and sets these rules
 | Rule                     | Value                                                                                        |
 | ------------------------ | -------------------------------------------------------------------------------------------- |
 | `type-enum`              | `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`, `build`, `revert` |
-| `scope-enum`             | `release` and the names of the workspace packages                                            |
+| `scope-enum`             | `release`, your extra scopes and the names of the workspace packages; off with no packages   |
 | `subject-empty`          | Never                                                                                        |
 | `subject-full-stop`      | Never ends with `.`                                                                          |
 | `header-max-length`      | 100                                                                                          |
@@ -65,7 +65,17 @@ The scope is optional. Separate several scopes with `,`, for example `fix(@acme/
 
 ### Workspace scopes
 
-The allowed scopes are read from the workspace when the configuration loads. The package manager (pnpm, Yarn, npm or Bun) is detected from the `packageManager` field of `package.json` or from the lock files, and asked for the workspace packages. The root package is left out. If no workspace is found, only `release` is allowed.
+The allowed scopes are read from the workspace when the configuration loads. The package manager (pnpm, Yarn, npm or Bun) is detected from the `packageManager` field of `package.json` or from the lock files, and asked for the workspace packages. The root package is left out.
+
+If no workspace package is found, `scope-enum` is turned off and any scope is accepted. That happens in a single-package repository, and when the package manager cannot run, for example from a Git client whose `PATH` has no `pnpm`.
+
+To allow more scopes, such as `docs` or `deps`, build the configuration with `createConfig`. The extra scopes are added to the rule and to the prompt. `cwd` sets the folder whose workspace is read, and defaults to the current folder:
+
+```js
+import { createConfig } from '@famiglio/commitlint-config';
+
+export default createConfig({ scopes: ['docs', 'deps'] });
+```
 
 ## Prompt
 

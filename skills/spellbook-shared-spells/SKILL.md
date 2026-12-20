@@ -22,7 +22,7 @@ metadata:
    - `@famiglio/shared-spells/ignores`: shared ignore glob patterns (`ignores`); copy read-only arrays before mutating, such as `[...ignores.all, 'fixtures/**']`.
    - `@famiglio/shared-spells/imports`: import groups for sorting.
    - `@famiglio/shared-spells/commit-types`: `COMMIT_TYPES`, `commitTypes`, `COMMIT_TYPE_DEFINITIONS` (subpath-only; not exported from root).
-   - `@famiglio/shared-spells/workspace-scopes`: workspace commit scope list (subpath-only; not exported from root).
+   - `@famiglio/shared-spells/workspace-scopes`: workspace commit scope list, `hasWorkspaceScopes`, and `createWorkspaceScopes({ cwd, extraScopes })` (subpath-only; not exported from root).
    - `@famiglio/shared-spells`: `listWorkspacePackages`, `discoverWorkspaceScopes`, `detectPackageManager`.
 
 4. Call workspace discovery helpers only in config files or one-off scripts, never in hot runtime paths, because they invoke the package manager (`pnpm`/`npm`/`yarn`).

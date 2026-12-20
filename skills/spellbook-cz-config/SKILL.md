@@ -45,7 +45,7 @@ metadata:
    });
    ```
 
-   Uncomment `useEmoji: true` only when the project wants emoji in commit messages. Keep `types`, `scopes`, and `maxHeaderLength` from `config` so messages continue to pass `@famiglio/commitlint-config`.
+   Uncomment `useEmoji: true` only when the project wants emoji in commit messages. Keep `types`, `scopes`, and `maxHeaderLength` from `config` so messages continue to pass `@famiglio/commitlint-config`. If `commitlint.config.*` uses `createConfig({ scopes })`, spread `createConfig({ scopes })` from `@famiglio/cz-config` with the same scopes instead of `config`.
 
 4. Add the hidden and public commit scripts to `package.json`:
 
