@@ -74,7 +74,7 @@ Two layers run tasks across the repository:
 | `skills/`                                      | The nine companion agent skills and their [overview](skills/README.md)                                                       |
 | `scripts/`                                     | Native-TypeScript maintenance and validation scripts, their tests, and shared helpers in `scripts/lib/`                      |
 | `docs/standards/`                              | Adopted Famiglio standards from `famiglio/rede`                                                                              |
-| `.github/workflows/`                           | CI check workflows and the automated release workflow                                                                        |
+| `.github/workflows/`                           | CI check workflows, and the release and publish workflows                                                                    |
 | `.github/ISSUE_TEMPLATE/`                      | Plan, task, bug report, and feature request issue forms; the pull request template sits beside this folder                   |
 | `.github/rulesets/`                            | Branch protection ruleset for `main`, applied to GitHub by a maintainer                                                      |
 | `.github/renovate.json5`                       | Weekly Renovate configuration for dependencies and pinned GitHub Actions                                                     |
@@ -105,7 +105,7 @@ The same tools run locally before each commit and in CI on GitHub:
 | On GitHub   | Each `validate:config:*` script (CodeRabbit, Lefthook, and Renovate configs)                                 | `.github/workflows/validate-configs.yml`   |
 | On GitHub   | `pnpm validate:skills` on `skills/**`                                                                        | `.github/workflows/validate-skills.yml`    |
 
-After each push to `main`, `.github/workflows/release-packages.yml` opens or updates the version pull request when changesets exist, or publishes and tags a newly merged version after maintainer approval in the `npm` environment. [Contributing](CONTRIBUTING.md#release-a-new-version) describes the full release flow.
+Two more workflows make the releases. Every Wednesday, or with `pnpm start:release`, `.github/workflows/release-packages.yml` opens the version pull request when changesets exist. After its merge, the same workflow creates the tag and the GitHub release. The tag starts `.github/workflows/publish-npm.yml`, which publishes the packages after a maintainer approves the `npm` environment. [Contributing](CONTRIBUTING.md#release-a-new-version) describes the full release flow.
 
 - **ESLint** checks JavaScript, TypeScript, JSON, Markdown, CSS, and shell files, and reports Prettier mismatches.
 - **Prettier** formats those files and additional formats such as YAML, TOML, XML, INI, and `.properties`.

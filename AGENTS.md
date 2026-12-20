@@ -145,7 +145,7 @@ Read [Work on an issue](docs/standards/work-on-issue.md) before you plan, and [P
 
 ## Ask a person first
 
-- Merging or approving a pull request, or publishing a release (approving the `npm` environment or merging the version pull request).
+- Merging or approving a pull request, or publishing a release (running `pnpm start:release`, merging the version pull request, or approving the `npm` environment).
 - Changing the settings of the repository on GitHub (such as applying `.github/rulesets/protect-default-branch.json`).
 - Force-pushing, or skipping the Git hooks.
 - Adding a dependency, or allowing a package to run install scripts in `pnpm-workspace.yaml`.
