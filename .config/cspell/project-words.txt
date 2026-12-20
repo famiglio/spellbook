@@ -14,12 +14,14 @@ gofmt
 goimports
 golangci
 govulncheck
+jimeh
 joshbolduc
 mrmlnc
 netrwhist
 nolint
 pylock
 rerere
+rpinski
 tamasfe
 usernamehw
 vivaxy

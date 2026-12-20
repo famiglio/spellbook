@@ -1,6 +1,6 @@
 {
   "recommendations": [
-    // Uncomment the optional language extensions that your project needs.
+    // Uncomment the optional extensions that your project needs.
 
     // Repository & Monorepo
     // "vercel.turbo",
@@ -13,7 +13,7 @@
     "streetsidesoftware.code-spell-checker-cspell-bundled-dictionaries",
 
     // Testing
-    "vitest.explorer",
+    // "vitest.explorer",
 
     // TypeScript & Diagnostics
     "typescriptteam.native-preview",
@@ -32,12 +32,21 @@
     // Code Review
     // "coderabbit.coderabbit-vscode",
 
+    // AI Assistants
+    // "Anthropic.claude-code",
+    // "google.google-antigravity",
+
+    // Security
+    // "AikidoSecurity.aikido",
+
     // Markdown & Diagrams
     "bierner.markdown-mermaid",
 
     // Config & Script Formats
     "tamasfe.even-better-toml",
     "timonwong.shellcheck",
+    "jimeh.executable-on-save",
+    "rpinski.shebang-snippets",
     "mrmlnc.vscode-json5",
     "redhat.vscode-yaml",
 

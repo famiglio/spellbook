@@ -38,7 +38,7 @@ metadata:
    git diff .editorconfig .vscode/
    ```
 
-   In `.vscode/extensions.json`, uncomment any extensions the project uses (such as Turborepo, CodeRabbit, Python, Rust, or Go). Keep settings for unused languages unless the user asks to remove them: they stay idle without matching files.
+   In `.vscode/extensions.json`, uncomment any extensions the project uses (such as Vitest, Turborepo, CodeRabbit, Python, Rust, or Go). In `.vscode/settings.json`, uncomment the matching optional settings: CSpell when the project has `.config/cspell.yaml`, and Rust, Python, or Go when it uses the language.
 
 5. Keep `.editorconfig` and `.vscode/settings.json` indentation, line length, and line endings (`tabWidth`, `printWidth`, `endOfLine`, `editor.rulers`) aligned with `@famiglio/prettier-config`, or the editor and Prettier will disagree.
 
