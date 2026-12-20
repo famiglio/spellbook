@@ -27,6 +27,7 @@
     "email": "info@dcdavidev.me",
     "url": "https://dcdavidev.me"
   },
+  "type": "module",
   "exports": {
     "./editorconfig": "./.editorconfig",
     "./package.json": "./package.json",
@@ -38,7 +39,19 @@
     "vscode"
   ],
   "scripts": {
-    "preview:pack": "pnpm pack --dry-run"
+    ".cmd:tsc": "pnpm exec tsc",
+    ".cmd:vitest": "pnpm exec vitest",
+    "lint:types": "pnpm run .cmd:tsc --project tests",
+    "preview:pack": "pnpm pack --dry-run",
+    "test": "pnpm run .cmd:vitest run"
+  },
+  "devDependencies": {
+    "@famiglio/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "@typescript/native": "catalog:",
+    "prettier": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   },
   "publishConfig": {
     "access": "public"
