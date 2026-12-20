@@ -8,7 +8,7 @@ Shareable `tsconfig.json` presets for Node.js libraries and apps, React librarie
 pnpm add -D @famiglio/typescript-config typescript
 ```
 
-The presets use `${configDir}` and a list in `extends`, so they need TypeScript 5.5 or later. `build/node-native.json` needs TypeScript 5.7 or later.
+Every preset extends `base.json`, which turns on `erasableSyntaxOnly`, so they need TypeScript 5.8 or later. The package declares `typescript` as an optional peer, so a project on `@typescript/native` alone gets no warning.
 
 ## Usage
 
