@@ -353,4 +353,27 @@ describe('@famiglio/eslint-plugin (ignores)', () => {
       rmSync(root, { force: true, recursive: true });
     }
   });
+
+  it.each([
+    ['src/env/index.js', false],
+    ['src/build/index.js', false],
+    ['src/out/index.js', false],
+    ['.venv/lib/site.js', true],
+    ['node_modules/pkg/index.js', true],
+    ['vendor/github.com/pkg/index.js', true],
+  ])('decides that %s is ignored: %s', async (file, ignored) => {
+    const root = mkdtempSync(path.join(tmpdir(), 'eslint-ignores-folders-'));
+
+    try {
+      const eslint = new ESLint({
+        cwd: root,
+        overrideConfigFile: true,
+        overrideConfig: createIgnores(root),
+      });
+
+      expect(await eslint.isPathIgnored(path.join(root, file))).toBe(ignored);
+    } finally {
+      rmSync(root, { force: true, recursive: true });
+    }
+  });
 });

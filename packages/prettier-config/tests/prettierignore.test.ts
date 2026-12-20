@@ -88,6 +88,8 @@ describe('@famiglio/prettier-config (assets/.prettierignore)', () => {
     'pnpm-lock.yaml',
     'Cargo.lock',
     'target/debug/build.rs',
+    '.venv/lib/site.py',
+    'vendor/github.com/pkg/main.go',
     'LICENSE',
     'packages/ui/CHANGELOG.md',
     'types/index.d.ts',
@@ -101,6 +103,9 @@ describe('@famiglio/prettier-config (assets/.prettierignore)', () => {
 
   it.each([
     'src/index.ts',
+    'src/env/index.ts',
+    'src/build/index.ts',
+    'src/out/index.ts',
     'README.md',
     'AGENTS.md',
     'packages/ui/CLAUDE.md',

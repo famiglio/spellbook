@@ -55,6 +55,8 @@ import { ignores } from '@famiglio/shared-spells';
 export default defineConfig([globalIgnores([...ignores.all])]);
 ```
 
+Generic folder names that are also common names of source folders, such as `build`, `out` and `env`, are not in the list, so `src/env/index.ts` is still linted, formatted and spell-checked. List your real outputs in `.gitignore`: ESLint, CSpell and Prettier read it too.
+
 Each group is also exported on its own (`core`, `node`, ...) and as an uppercase alias (`CORE_IGNORE_PATHS`, `ALL_IGNORE_PATHS`, ...). `ignorePaths` is a mutable `string[]` copy of `all`.
 
 ## Imports
