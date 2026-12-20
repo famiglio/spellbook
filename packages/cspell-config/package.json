@@ -113,6 +113,9 @@
   "peerDependencies": {
     "cspell": "catalog:peers"
   },
+  "engines": {
+    "node": ">=26"
+  },
   "publishConfig": {
     "access": "public"
   }

@@ -156,6 +156,9 @@
       "optional": true
     }
   },
+  "engines": {
+    "node": ">=26"
+  },
   "publishConfig": {
     "access": "public"
   }
