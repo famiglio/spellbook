@@ -134,6 +134,7 @@
   },
   "peerDependencies": {
     "eslint": "catalog:peers",
+    "prettier": "catalog:peers",
     "typescript": ">=4.8.4 <6.1.0"
   },
   "publishConfig": {
