@@ -1,5 +1,16 @@
 # @famiglio/commitlint-config
 
+## 5.2.0
+
+### Minor Changes
+
+- [#64](https://github.com/famiglio/spellbook/pull/64) [`68909f4`](https://github.com/famiglio/spellbook/commit/68909f4e482a1a233b07e7e0fe4e8da93e3e85d1) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Raise the commit message header length limit from 72 to 100 characters across Commitlint (`header-max-length: 100`), czg (`maxHeaderLength: 99`, leaving 1 character for `!`), and VS Code (`git.inputValidationSubjectLength: 100`).
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @famiglio/shared-spells@5.2.0
+
 ## 5.1.1
 
 ### Patch Changes

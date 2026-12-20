@@ -1,5 +1,13 @@
 # @famiglio/cspell-config
 
+## 5.2.0
+
+### Patch Changes
+
+- [#56](https://github.com/famiglio/spellbook/pull/56) [`d8a5e91`](https://github.com/famiglio/spellbook/commit/d8a5e9151fc3379d87ba3a3c010ebe9ca375bad7) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Update non-major runtime and peer dependency ranges in the workspace catalog (`@cspell/dict-*`, `@eslint-react/eslint-plugin`, `@next/eslint-plugin-next`, `eslint`, `eslint-plugin-jsdoc`, `prettier`, and `typescript-eslint`).
+- Updated dependencies []:
+  - @famiglio/shared-spells@5.2.0
+
 ## 5.1.1
 
 ### Patch Changes

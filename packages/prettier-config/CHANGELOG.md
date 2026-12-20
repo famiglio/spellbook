@@ -1,5 +1,19 @@
 # @famiglio/prettier-config
 
+## 5.2.0
+
+### Minor Changes
+
+- [#65](https://github.com/famiglio/spellbook/pull/65) [`ede8433`](https://github.com/famiglio/spellbook/commit/ede8433d0f2bb6363412f03453695f1cca8fe3cc) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Stop ignoring `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` in `prettierIgnore` and `prettierIgnoreFile`, so that Prettier formats them, as the shipped `assets/.prettierignore` already does. That file is now generated from the same patterns, and `prettierIgnoreFile` has a comment above each group.
+  
+  To keep ignoring these files, add their names to your `.prettierignore`.
+
+### Patch Changes
+
+- [#56](https://github.com/famiglio/spellbook/pull/56) [`d8a5e91`](https://github.com/famiglio/spellbook/commit/d8a5e9151fc3379d87ba3a3c010ebe9ca375bad7) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Update non-major runtime and peer dependency ranges in the workspace catalog (`@cspell/dict-*`, `@eslint-react/eslint-plugin`, `@next/eslint-plugin-next`, `eslint`, `eslint-plugin-jsdoc`, `prettier`, and `typescript-eslint`).
+- Updated dependencies []:
+  - @famiglio/shared-spells@5.2.0
+
 ## 5.1.1
 
 ### Patch Changes

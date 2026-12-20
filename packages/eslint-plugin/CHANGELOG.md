@@ -1,5 +1,28 @@
 # @famiglio/eslint-plugin
 
+## 5.2.0
+
+### Minor Changes
+
+- [#63](https://github.com/famiglio/spellbook/pull/63) [`951ae20`](https://github.com/famiglio/spellbook/commit/951ae206c2e25e2da0ebfdccfd69606b7954b9a0) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Improve the ESLint flat configurations, fix `package.json` dependency linting, and expose all standalone configs:
+  
+  - Fix `eslint-plugin-node-dependencies` so it runs on `**/package.json` alongside `@eslint/json`, exposed as the new `package-json` configuration.
+  - Add `ignores` (automatically loading `.gitignore` from `process.cwd()` when present plus the shared ignore list), `prettier`, and `javascript` configurations to `plugin.configs` and `package.json` exports.
+  - Expose all individual configuration subpaths (`@famiglio/eslint-plugin/configs/<name>`).
+  - Deduplicate global ignores and Prettier inside `recommended` and `nextjs`, compose `nextjs` from the shared base rules, remove stale rule overrides, and add `famiglio/*` names to every flat config block.
+
+- [#58](https://github.com/famiglio/spellbook/pull/58) [`1765549`](https://github.com/famiglio/spellbook/commit/1765549910f54938630a6d0e0b1a0af4d5418003) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Upgrade `eslint-plugin-unicorn` from `^80.0.0` to `^81.0.2`, enabling its new recommended rules (`no-two-element-array-literal-loop`, `no-caught-error-message-rewrite`, `prefer-map-get`, `prefer-named-character-references`, `prefer-string-coercion`, `no-adjacent-block-comments`, and `no-magic-escape-sequences`). The v81 breaking change in `unicorn/no-null` does not affect consumers because `unicorn/no-null` is already disabled.
+
+### Patch Changes
+
+- [#61](https://github.com/famiglio/spellbook/pull/61) [`ac3bc87`](https://github.com/famiglio/spellbook/commit/ac3bc877dcfae16745cb8363ff4c775293443241) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Update `@next/eslint-plugin-next` to `^16.5.3` and `eslint-plugin-jsdoc` to `^65.8.6`.
+
+- [#57](https://github.com/famiglio/spellbook/pull/57) [`52619a5`](https://github.com/famiglio/spellbook/commit/52619a532fcd6de0cf9f3fe3f96555e55d8803e0) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Update `@eslint/shell` to `^0.2.0` and remove the `ESLint.Plugin` type cast workaround in `shell-bash` config.
+
+- [#56](https://github.com/famiglio/spellbook/pull/56) [`d8a5e91`](https://github.com/famiglio/spellbook/commit/d8a5e9151fc3379d87ba3a3c010ebe9ca375bad7) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Update non-major runtime and peer dependency ranges in the workspace catalog (`@cspell/dict-*`, `@eslint-react/eslint-plugin`, `@next/eslint-plugin-next`, `eslint`, `eslint-plugin-jsdoc`, `prettier`, and `typescript-eslint`).
+- Updated dependencies []:
+  - @famiglio/shared-spells@5.2.0
+
 ## 5.1.1
 
 ### Patch Changes
