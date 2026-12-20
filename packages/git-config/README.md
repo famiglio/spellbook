@@ -202,7 +202,7 @@ Comprehensive patterns covering:
 
 ## Related Standards
 
-This package implements the [repository-baseline](https://github.com/famiglio/spellbook/tree/main/docs/standards/repository-baseline.md) standard (RB-8) for `.gitattributes` and follows the [dependencies](https://github.com/famiglio/spellbook/tree/main/docs/standards/dependencies.md) standard (DP-11) for lock file handling.
+`.gitattributes` follows the rule [`same-line-endings`](https://github.com/famiglio/spellbook/tree/main/docs/standards/repository.md#same-line-endings) of the repository standard, and `.gitignore` the rule [`complete-gitignore`](https://github.com/famiglio/spellbook/tree/main/docs/standards/repository.md#complete-gitignore). Lock files stay in Git, as [`committed-lock-file`](https://github.com/famiglio/spellbook/tree/main/docs/standards/dependencies.md#committed-lock-file) says.
 
 ## License
 

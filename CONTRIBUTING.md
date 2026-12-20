@@ -65,6 +65,7 @@ Spellbook lints, formats, and spell-checks itself with its own workspace package
 
 ```sh
 pnpm lint+fmt:check
+pnpm lint:spelling
 pnpm lint:types
 pnpm test
 ```
@@ -87,6 +88,7 @@ In Visual Studio Code, open the repository and accept the recommended extensions
    pnpm build
    pnpm lint+fmt:fix
    pnpm lint+fmt:check
+   pnpm lint:spelling
    pnpm lint:types
    pnpm test
    ```
@@ -101,68 +103,91 @@ In Visual Studio Code, open the repository and accept the recommended extensions
 When your change matters to users of a published package, add a changeset in the same pull request:
 
 ```sh
-pnpm changeset
+pnpm note:change
 ```
 
-Choose how much the version grows, as [Releases](docs/standards/releases.md#matching-version) says, and write what changes for users. All nine public packages share one version (`fixed` in [`.changeset/config.json`](.changeset/config.json)), so a bump of one package bumps them all. Commit the file that `pnpm changeset` creates in `.changeset/`.
+Choose how much the version grows, as [Releases](docs/standards/releases.md#matching-version) says, and write what changes for users. All nine public packages share one version (`fixed` in [`.changeset/config.json`](.changeset/config.json)), so a bump of one package bumps them all. Commit the file that `pnpm note:change` creates in `.changeset/`.
 
 ### Release a new version
 
-A GitHub Actions workflow (`.github/workflows/release-packages.yml`) prepares and publishes each release after pushes to `main`, with a person approving each release:
+Two workflows make each release, and a person approves it:
 
-1. When `main` has changesets in `.changeset/`, the **Version packages** job uses the GitHub App token from the `release` environment (`RELEASE_APP_CLIENT_ID` and `RELEASE_APP_PRIVATE_KEY`) to run `pnpm release:version` and open or update the `chore(release): ♻️ version packages` pull request.
-2. A maintainer reviews the version bumps and changelogs, then merges the version pull request.
-3. On the next push to `main`, **Check release** confirms that every public package shares one version and checks whether `v<version>` is already tagged. Prerelease versions (such as `6.0.0-alpha.1`) publish to the `next` npm dist-tag; stable versions publish to `latest`.
-4. **Publish to npm** waits for a required reviewer to approve the `npm` environment. After approval, it builds the packages, prints each tarball preview with `pnpm preview:packs`, and publishes with `pnpm publish --recursive --provenance --access public` using OIDC trusted publishing.
-5. **Tag the release** creates the `v<version>` Git tag and GitHub release with generated notes.
+1. Every Wednesday at 4:00, Italian time, `release-packages.yml` opens the `chore(release): ♻️ version packages` pull request with the new version and the changelogs, if `main` has changesets. GitHub can start it later. While the pull request is open, each push to `main` updates it. To have it on another day, [start the release by hand](#start-a-release-by-hand).
+2. Review the versions and the changelogs, then merge the pull request.
+3. After the merge, the **Tag and release** job creates the `v<version>` tag and the GitHub release. If it fails, run it again.
+4. The tag starts `publish-npm.yml`. Read the files of the packages in its **Check the packages** job, then approve the **Publish to npm** job. It publishes every package with its provenance: stable versions to `latest`, and prereleases (such as `6.0.0-alpha.1`) to `next`. If it fails halfway, run the job again: it publishes only the missing packages.
+
+The first workflow needs a `release` environment on GitHub, which only `main` can use, with the client ID of the `famiglio-herald` app in the variable `RELEASE_APP_CLIENT_ID` and its private key in the secret `RELEASE_APP_PRIVATE_KEY`.
+
+The second workflow needs an `npm` environment on GitHub, which only tags with the form `v*` can use, with a person who approves. It stores no token: on npm, each of the nine packages has a trusted publisher with the repository `famiglio/spellbook`, the workflow `publish-npm.yml`, and the environment `npm`.
+
+### Start a release by hand
+
+When a release cannot wait until Wednesday, start the workflow yourself. You need write access to the repository, and the [GitHub CLI](https://cli.github.com/), signed in with `gh auth login`.
+
+1. Run this command, from any branch:
+
+   ```sh
+   pnpm start:release
+   ```
+
+   It lists the changesets of `main` on GitHub, and stops if there are none, because the workflow would open no pull request. Then it starts the workflow, waits until it ends, and prints the link of the pull request.
+
+2. Continue from step 2 of [Release a new version](#release-a-new-version): the merge, the tag, and the approval for npm are the same.
+
+You can also start it on GitHub: in the **Actions** tab, choose **Release Packages**, then **Run workflow**, on `main`.
+
+Only the start is by hand. Do not change the version, create the tag, or run `pnpm publish` yourself: [Releases](docs/standards/releases.md) says why.
 
 ## Scripts
 
 Run a script with `pnpm <script>`:
 
-| Script                       | What it does                                                                                      | Changes files |
-| ---------------------------- | ------------------------------------------------------------------------------------------------- | ------------- |
-| `build`                      | Builds all compiled workspace packages with Turborepo                                             | Yes           |
-| `lint+fmt:check`             | Runs `lint`, then `fmt`                                                                           | No            |
-| `lint+fmt:fix`               | Runs `lint:fix`, then `fmt:fix`                                                                   | Yes           |
-| `lint`                       | Checks the repository with ESLint, then runs `lint:spelling`                                      | No            |
-| `lint:fix`                   | Fixes what ESLint can fix across the repository                                                   | Yes           |
-| `lint:spelling`              | Checks spelling across the repository with CSpell                                                 | No            |
-| `lint:types`                 | Type-checks root `scripts/` and every workspace package via Turborepo                             | No            |
-| `lint:commit`                | Checks commit messages from `origin/main` to `HEAD` with Commitlint                               | No            |
-| `fmt`                        | Checks formatting with Prettier                                                                   | No            |
-| `fmt:fix`                    | Formats every supported file with Prettier                                                        | Yes           |
-| `test`                       | Runs package tests and script tests                                                               | No            |
-| `test:packages`              | Runs Vitest tests across workspace packages via Turborepo                                         | No            |
-| `test:scripts`               | Runs Vitest tests for `scripts/`                                                                  | No            |
-| `test:coverage`              | Runs package tests and script tests with coverage                                                 | No            |
-| `test:coverage:packages`     | Runs workspace package tests with coverage via Turborepo                                          | No            |
-| `test:coverage:scripts`      | Runs `scripts/` tests with coverage                                                               | No            |
-| `audit:dependencies`         | Audits installed dependencies for high and critical advisories                                    | No            |
-| `validate:configs`           | Runs all `validate:config:*` checks                                                               | No            |
-| `validate:config:coderabbit` | Checks `.coderabbit.yaml` with the CodeRabbit CLI (`coderabbit` must be installed)                | No            |
-| `validate:config:lefthook`   | Checks `.config/lefthook.yml` with Lefthook                                                       | No            |
-| `validate:config:renovate`   | Checks `.github/renovate.json5` with `renovate-config-validator --strict`                         | No            |
-| `validate:skills`            | Checks every `SKILL.md` in `skills/` against the Agent Skills spec and `docs/standards/skills.md` | No            |
-| `version:check`              | Runs `version:check:node` and `version:check:pnpm`                                                | No            |
-| `version:check:node`         | Checks that `.nvmrc` and `engines.node` match the latest LTS release in their Node.js major       | No            |
-| `version:check:pnpm`         | Checks that `packageManager` matches the latest release in its pnpm major                         | No            |
-| `version:fix`                | Runs `version:fix:node`, then `version:fix:pnpm`                                                  | Yes           |
-| `version:fix:node`           | Updates `.nvmrc` and `engines.node` within the same LTS major                                     | Yes           |
-| `version:fix:pnpm`           | Updates `packageManager`, `pnpm-lock.yaml`, and local pnpm within the same major                  | Yes           |
-| `sync`                       | Runs all `sync:*` scripts                                                                         | Yes           |
-| `sync:gitattributes`         | Copies `packages/git-config/.gitattributes` to root `.gitattributes` using `scripts/fcp.ts`       | Yes           |
-| `sync:license`               | Copies root `LICENSE` into every folder under `packages/*` using `scripts/fcp.ts`                 | Yes           |
-| `preview:packs`              | Runs `pnpm pack --dry-run` in every workspace package via Turborepo                               | No            |
-| `commit`                     | Runs the interactive `czg` prompt and commits staged files                                        | No            |
-| `changeset`                  | Runs the interactive Changesets prompt and writes a changeset file in `.changeset/`               | Yes           |
-| `release:version`            | Applies pending changesets to package versions and changelogs, then formats with `fmt:fix`        | Yes           |
+| Script                       | What it does                                                                                                                                        | Changes files |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| `build`                      | Builds all compiled workspace packages with Turborepo, and writes `packages/prettier-config/assets/.prettierignore`                                 | Yes           |
+| `lint+fmt:check`             | Runs `lint`, then `fmt`                                                                                                                             | No            |
+| `lint+fmt:fix`               | Runs `lint:fix`, then `fmt:fix`                                                                                                                     | Yes           |
+| `lint`                       | Checks the repository with ESLint                                                                                                                   | No            |
+| `lint:fix`                   | Fixes what ESLint can fix across the repository                                                                                                     | Yes           |
+| `lint:spelling`              | Checks spelling across the repository with CSpell                                                                                                   | No            |
+| `lint:types`                 | Type-checks root `scripts/` and every workspace package via Turborepo                                                                               | No            |
+| `lint:commit`                | Checks commit messages from `origin/main` to `HEAD` with Commitlint                                                                                 | No            |
+| `fmt`                        | Checks formatting with Prettier                                                                                                                     | No            |
+| `fmt:fix`                    | Formats every supported file with Prettier                                                                                                          | Yes           |
+| `test`                       | Runs package tests and script tests                                                                                                                 | No            |
+| `test:packages`              | Runs Vitest tests across workspace packages via Turborepo                                                                                           | No            |
+| `test:scripts`               | Runs Vitest tests for `scripts/`                                                                                                                    | No            |
+| `test:coverage`              | Runs package tests and script tests with coverage                                                                                                   | No            |
+| `test:coverage:packages`     | Runs workspace package tests with coverage via Turborepo                                                                                            | No            |
+| `test:coverage:scripts`      | Runs `scripts/` tests with coverage                                                                                                                 | No            |
+| `validate:configs`           | Runs all `validate:config:*` checks                                                                                                                 | No            |
+| `validate:config:coderabbit` | Checks `.coderabbit.yaml` with the CodeRabbit CLI (`coderabbit` must be installed)                                                                  | No            |
+| `validate:config:lefthook`   | Checks `.config/lefthook.yml` with Lefthook                                                                                                         | No            |
+| `validate:config:renovate`   | Checks `.github/renovate.json5` with `renovate-config-validator --strict`                                                                           | No            |
+| `validate:skills`            | Checks every `SKILL.md` in `skills/` against the Agent Skills spec and `docs/standards/skills.md`                                                   | No            |
+| `sync`                       | Runs `sync:gitattributes`, `sync:license`, and `sync:prettierignore`                                                                                | No            |
+| `sync:gitattributes`         | Checks that root `.gitattributes` matches `packages/git-config/.gitattributes`                                                                      | No            |
+| `sync:license`               | Checks that the `LICENSE` of every package matches root `LICENSE`                                                                                   | No            |
+| `sync:prettierignore`        | Checks that root `.prettierignore` matches `packages/prettier-config/assets/.prettierignore`                                                        | No            |
+| `sync:fix`                   | Copies the files that `sync` checks                                                                                                                 | Yes           |
+| `sync:version`               | Runs `sync:version:node` and `sync:version:pnpm`                                                                                                    | No            |
+| `sync:version:node`          | Checks that `.nvmrc` and `engines.node` match the latest LTS release in their Node.js major                                                         | No            |
+| `sync:version:pnpm`          | Checks that `packageManager` matches the latest release in its pnpm major                                                                           | No            |
+| `sync:fix:version`           | Runs `sync:fix:version:node`, then `sync:fix:version:pnpm`                                                                                          | Yes           |
+| `sync:fix:version:node`      | Updates `.nvmrc` and `engines.node` within the same LTS major                                                                                       | Yes           |
+| `sync:fix:version:pnpm`      | Updates `packageManager`, `pnpm-lock.yaml`, and local pnpm within the same major                                                                    | Yes           |
+| `preview:packs`              | Runs `pnpm pack --dry-run` in every workspace package via Turborepo                                                                                 | No            |
+| `commit`                     | Runs the interactive `czg` prompt and commits staged files                                                                                          | No            |
+| `note:change`                | Runs the interactive Changesets prompt and writes a changeset file in `.changeset/`                                                                 | Yes           |
+| `bump:version`               | Applies pending changesets to package versions and changelogs, then formats with `fmt:fix`                                                          | Yes           |
+| `start:release`              | Starts the workflow that opens the version pull request, waits for it, and prints the link. See [Start a release by hand](#start-a-release-by-hand) | No            |
 
 - `lint:js`, `lint:json`, `lint:md`, and `lint:shell` check one file kind; put `fix` before the kind (such as `lint:fix:md`) to fix it. [package.json](docs/standards/packagejson.md) explains the naming pattern.
 - `validate:config:renovate` runs via `pnpm dlx` and allows install scripts for `core-js-pure`, `dtrace-provider`, `protobufjs`, and `re2` so Renovate validates regular expressions accurately.
-- `version:check:node` and `version:fix:node` check LTS releases in the current major. Pass `--allow-major` to move to a newer LTS major (`engines.node` holds the major range; `.nvmrc` holds the exact version).
-- `version:fix:pnpm` stays within the current major unless you pass `--allow-major` after reviewing release notes.
-- `release:version` queries GitHub for pull request links via `@changesets/changelog-github`, so it needs `GITHUB_TOKEN` when run locally.
+- `sync:version:node` and `sync:fix:version:node` check LTS releases in the current major. Pass `--allow-major` to move to a newer LTS major (`engines.node` holds the major range; `.nvmrc` holds the exact version).
+- `sync:fix:version:pnpm` stays within the current major unless you pass `--allow-major` after reviewing release notes.
+- `bump:version` queries GitHub for pull request links via `@changesets/changelog-github`, so it needs `GITHUB_TOKEN` when run locally.
 
 ## Git hooks
 

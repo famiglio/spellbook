@@ -8,6 +8,9 @@
     ':maintainLockFilesWeekly',
     // Pin the GitHub Actions to a commit SHA, with the version in a comment.
     'helpers:pinGitHubActionDigests',
+    // Update the *_VERSION variables of the workflows that have a "# renovate:"
+    // comment above them.
+    'customManagers:githubActionsVersions',
   ],
   // Times are in UTC.
   schedule: ['before 6am on monday'],
@@ -36,7 +39,21 @@
   // as they are written and only bump them.
   rangeStrategy: 'bump',
 
+  // Track CodeRabbit CLI releases from its official release metadata endpoint.
+  customDatasources: {
+    'coderabbit-cli': {
+      defaultRegistryUrlTemplate: 'https://cli.coderabbit.ai/releases/latest/bundle.json',
+      format: 'json',
+      transformTemplates: ['{"releases": [{"version": version}]}'],
+    },
+  },
+
   packageRules: [
+    {
+      description: 'The CodeRabbit CLI feed has no release timestamps, so minimumReleaseAge cannot check it.',
+      matchDatasources: ['custom.coderabbit-cli'],
+      minimumReleaseAge: null,
+    },
     {
       description: 'Override the "chore" and "fix(deps)" types that config:recommended sets.',
       matchPackageNames: ['*'],
@@ -44,14 +61,21 @@
       semanticCommitScope: null,
     },
     {
-      description: 'Keep the engines ranges: raise them by hand when a package needs it.',
+      description: 'Keep the engines ranges: pnpm sync:fix:version:node updates engines.node of the root, and people raise the others by hand.',
       matchDepTypes: ['engines'],
       enabled: false,
     },
     {
-      description: 'Keep the major-only Node.js version of .nvmrc.',
+      description: 'Move to a new Node.js major by hand, with pnpm sync:fix:version:node --allow-major, which also changes engines.node.',
       matchManagers: ['nvm'],
-      rangeStrategy: 'replace',
+      matchUpdateTypes: ['major'],
+      enabled: false,
+    },
+    {
+      description: 'Keep the major of @types/node equal to the major of .nvmrc.',
+      matchPackageNames: ['@types/node'],
+      matchUpdateTypes: ['major'],
+      enabled: false,
     },
     {
       description: 'Skip the nightly builds of TypeScript 7: only take betas, RCs and stable releases. Remove once TypeScript 7 is stable and replaces @typescript/native.',
@@ -61,7 +85,7 @@
     },
     {
       description: 'Workflow updates use the "ci" commit type.',
-      matchManagers: ['github-actions'],
+      matchFileNames: ['.github/workflows/**'],
       semanticCommitType: 'ci',
     },
     {

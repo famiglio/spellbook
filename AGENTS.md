@@ -24,21 +24,22 @@ Spellbook is a pnpm and Turborepo monorepo of shared Famiglio configurations, pl
 
 ## Commands
 
-| Task                    | Command                   | Changes files |
-| ----------------------- | ------------------------- | ------------- |
-| Install                 | `pnpm install`            | Yes           |
-| Build packages          | `pnpm build`              | Yes           |
-| Check lint and format   | `pnpm lint+fmt:check`     | No            |
-| Fix lint and format     | `pnpm lint+fmt:fix`       | Yes           |
-| Check types             | `pnpm lint:types`         | No            |
-| Run all the tests       | `pnpm test`               | No            |
-| Run tests with coverage | `pnpm test:coverage`      | No            |
-| Audit dependencies      | `pnpm audit:dependencies` | No            |
-| Check tool settings     | `pnpm validate:configs`   | No            |
-| Check the skills        | `pnpm validate:skills`    | No            |
-| Check commit messages   | `pnpm lint:commit`        | No            |
-| Sync shared files       | `pnpm sync`               | Yes           |
-| Record a release change | `pnpm changeset`          | Yes           |
+| Task                    | Command                 | Changes files |
+| ----------------------- | ----------------------- | ------------- |
+| Install                 | `pnpm install`          | Yes           |
+| Build packages          | `pnpm build`            | Yes           |
+| Check lint and format   | `pnpm lint+fmt:check`   | No            |
+| Fix lint and format     | `pnpm lint+fmt:fix`     | Yes           |
+| Check spelling          | `pnpm lint:spelling`    | No            |
+| Check types             | `pnpm lint:types`       | No            |
+| Run all the tests       | `pnpm test`             | No            |
+| Run tests with coverage | `pnpm test:coverage`    | No            |
+| Check tool settings     | `pnpm validate:configs` | No            |
+| Check the skills        | `pnpm validate:skills`  | No            |
+| Check commit messages   | `pnpm lint:commit`      | No            |
+| Check shared files      | `pnpm sync`             | No            |
+| Sync shared files       | `pnpm sync:fix`         | Yes           |
+| Record a release change | `pnpm note:change`      | Yes           |
 
 - Use pnpm, never npm or yarn.
 - Run `pnpm build` once after cloning or after changing workspace packages: the repository lints, formats, and spell-checks itself using its own packages from `dist/`.
@@ -91,45 +92,45 @@ When you change the structure, the checks, or the public scripts, update [Archit
 
 Read the standard that covers your work. If `docs/standards/` also has a `<standard>.local.md` file, read it too: it has the changes of this project, and wins.
 
-- [Work on an issue](docs/standards/work-on-issue.md), from rede 0.21.0
-- [Git commits](docs/standards/git-commits.md), from rede 0.21.0
-- [Commit messages](docs/standards/commit-messages.md), from rede 0.21.0
-- [Pull requests](docs/standards/pull-requests.md), from rede 0.21.0
-- [Documentation](docs/standards/documentation.md), from rede 0.21.0
-- [AI agents](docs/standards/ai-agents.md), from rede 0.21.0
-- [Repository](docs/standards/repository.md), from rede 0.21.0
-- [Development environment](docs/standards/development-environment.md), from rede 0.21.0
-- [Branch protection](docs/standards/branch-protection.md), from rede 0.21.0
-- [Workflows](docs/standards/workflows.md), from rede 0.21.0
-- [Quality checks](docs/standards/quality-checks.md), from rede 0.21.0
-- [Dependencies](docs/standards/dependencies.md), from rede 0.21.0
-- [package.json](docs/standards/packagejson.md), from rede 0.21.0
-- [Scripts](docs/standards/scripts.md), from rede 0.21.0
-- [Skills](docs/standards/skills.md), from rede 0.21.0
-- [Monorepos](docs/standards/monorepos.md), from rede 0.21.0
-- [Releases](docs/standards/releases.md), from rede 0.21.0
-- [File names](docs/standards/filenames.md), from rede 0.21.0
-- [JavaScript](docs/standards/javascript.md), from rede 0.21.0
-- [TypeScript](docs/standards/typescript.md), from rede 0.21.0
-- [Testing](docs/standards/testing.md), from rede 0.21.0
-- [Error handling](docs/standards/error-handling.md), from rede 0.21.0
-- [Input validation](docs/standards/input-validation.md), from rede 0.21.0
-- [Logging](docs/standards/logging.md), from rede 0.21.0
-- [Accessibility](docs/standards/accessibility.md), from rede 0.21.0
-- [Node.js](docs/standards/nodejs.md), from rede 0.21.0
-- [Python](docs/standards/python.md), from rede 0.21.0
-- [Go](docs/standards/go.md), from rede 0.21.0
-- [Rust](docs/standards/rust.md), from rede 0.21.0
-- [Containers](docs/standards/containers.md), from rede 0.21.0
-- [Secrets](docs/standards/secrets.md), from rede 0.21.0
-- [Vulnerabilities](docs/standards/vulnerabilities.md), from rede 0.21.0
-- [Runtime configuration](docs/standards/runtime-configuration.md), from rede 0.21.0
+- [Work on an issue](docs/standards/work-on-issue.md), from rede 0.33.1
+- [Git commits](docs/standards/git-commits.md), from rede 0.33.1
+- [Commit messages](docs/standards/commit-messages.md), from rede 0.33.1
+- [Pull requests](docs/standards/pull-requests.md), from rede 0.33.1
+- [Documentation](docs/standards/documentation.md), from rede 0.33.1
+- [AI agents](docs/standards/ai-agents.md), from rede 0.33.1
+- [Repository](docs/standards/repository.md), from rede 0.33.1
+- [Development environment](docs/standards/development-environment.md), from rede 0.33.1
+- [Branch protection](docs/standards/branch-protection.md), from rede 0.33.1
+- [Workflows](docs/standards/workflows.md), from rede 0.33.1
+- [Quality checks](docs/standards/quality-checks.md), from rede 0.33.1
+- [Dependencies](docs/standards/dependencies.md), from rede 0.33.1
+- [package.json](docs/standards/packagejson.md), from rede 0.33.1
+- [Scripts](docs/standards/scripts.md), from rede 0.33.1
+- [Skills](docs/standards/skills.md), from rede 0.33.1
+- [Monorepos](docs/standards/monorepos.md), from rede 0.33.1
+- [Releases](docs/standards/releases.md), from rede 0.33.1
+- [File names](docs/standards/filenames.md), from rede 0.33.1
+- [JavaScript](docs/standards/javascript.md), from rede 0.33.1
+- [TypeScript](docs/standards/typescript.md), from rede 0.33.1
+- [Testing](docs/standards/testing.md), from rede 0.33.1
+- [Error handling](docs/standards/error-handling.md), from rede 0.33.1
+- [Input validation](docs/standards/input-validation.md), from rede 0.33.1
+- [Logging](docs/standards/logging.md), from rede 0.33.1
+- [Accessibility](docs/standards/accessibility.md), from rede 0.33.1
+- [Node.js](docs/standards/nodejs.md), from rede 0.33.1
+- [Python](docs/standards/python.md), from rede 0.33.1
+- [Go](docs/standards/go.md), from rede 0.33.1
+- [Rust](docs/standards/rust.md), from rede 0.33.1
+- [Containers](docs/standards/containers.md), from rede 0.33.1
+- [Secrets](docs/standards/secrets.md), from rede 0.33.1
+- [Vulnerabilities](docs/standards/vulnerabilities.md), from rede 0.33.1
+- [Runtime configuration](docs/standards/runtime-configuration.md), from rede 0.33.1
 
 ## Before you finish
 
 1. Run `pnpm build` if you changed any package in `packages/`.
 2. Run `pnpm lint+fmt:fix`, and read the diff: it can change files that you did not edit.
-3. Run `pnpm lint+fmt:check`, `pnpm lint:types`, and `pnpm test`. Run `pnpm validate:configs` too if you changed `.coderabbit.yaml`, `.config/lefthook.yml`, or `.github/renovate.json5`, and `pnpm validate:skills` if you changed `skills/`.
+3. Run `pnpm lint+fmt:check`, `pnpm lint:spelling`, `pnpm lint:types`, and `pnpm test`. Run `pnpm validate:configs` too if you changed `.coderabbit.yaml`, `.config/lefthook.yml`, or `.github/renovate.json5`, and `pnpm validate:skills` if you changed `skills/`.
 4. Fix each failure at its cause. Do not turn off a rule, or change a test, only to make a check pass.
 5. Report what you ran and what failed. Never say that a check passed if you did not run it.
 
@@ -144,7 +145,7 @@ Read [Work on an issue](docs/standards/work-on-issue.md) before you plan, and [P
 
 ## Ask a person first
 
-- Merging or approving a pull request, or publishing a release (approving the `npm` environment or merging the version pull request).
+- Merging or approving a pull request, or publishing a release (running `pnpm start:release`, merging the version pull request, or approving the `npm` environment).
 - Changing the settings of the repository on GitHub (such as applying `.github/rulesets/protect-default-branch.json`).
 - Force-pushing, or skipping the Git hooks.
 - Adding a dependency, or allowing a package to run install scripts in `pnpm-workspace.yaml`.

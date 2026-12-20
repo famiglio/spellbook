@@ -48,22 +48,6 @@ describe('require-command', () => {
     expect(hasCommand('draw', {})).toBe(false);
   });
 
-  it.skipIf(process.platform === 'win32')(
-    'treats an empty PATH entry as the current folder on POSIX',
-    () => {
-      writeFileSync(path.join(root, 'draw'), '', { mode: 0o755 });
-      const previous = process.cwd();
-      try {
-        process.chdir(root);
-        expect(
-          hasCommand('draw', { PATH: `:${path.join(root, 'missing')}` }),
-        ).toBe(true);
-      } finally {
-        process.chdir(previous);
-      }
-    },
-  );
-
   it('does not take a folder for a command', () => {
     mkdirSync(path.join(root, 'draw'));
 

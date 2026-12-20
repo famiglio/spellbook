@@ -1,23 +1,26 @@
-# Releases the @famiglio packages after each push to main (CONTRIBUTING.md#release-a-new-version).
-#
-# 1. With changesets in .changeset/, opens or updates the version pull request.
-#    A GitHub App opens it, so the required checks run on it.
-# 2. When the packages' version has no v<version> tag yet, that is, after the
-#    version pull request is merged, waits for a person's approval in the `npm`
-#    environment (RL-15). It then publishes with trusted publishing and
-#    provenance (RL-11), and tags the release (RL-9).
 name: Release Packages
+
+# 1. Every Wednesday, or when a person starts it, famiglio-herald opens the
+#    version pull request, if .changeset/ has changesets.
+# 2. After each push to main, it updates that pull request, if it is open. An
+#    old one would leave changesets behind, and step 3 would not run.
+# 3. After a push to main without changesets, that is, after a person merges
+#    that pull request, it tags the version and creates the GitHub release.
+#
+# It publishes nothing: the tag starts publish-npm.yml, where a person approves
+# the publish to npm. CONTRIBUTING.md#release-a-new-version has the whole flow.
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '0 4 * * 3'
+      timezone: Europe/Rome
+  # For a release that cannot wait until Wednesday.
+  workflow_dispatch:
 
-permissions: {}
-
-concurrency:
-  # One release at a time; never cancel a release that has started.
-  group: ${{ github.workflow }}
-  cancel-in-progress: false
+permissions:
+  contents: read
 
 env:
   # The Git hooks are not needed in CI.
@@ -25,14 +28,40 @@ env:
   TURBO_TELEMETRY_DISABLED: 1
 
 jobs:
+  find:
+    name: Find the version pull request
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      open: ${{ steps.find.outputs.open }}
+    steps:
+      # A fork can have a branch with the same name, so it does not count.
+      - name: Look for an open version pull request
+        id: find
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh pr list --state open --base main --head changeset-release/main --json isCrossRepository --jq 'any(.[]; .isCrossRepository | not)')
+          echo "Is it open? ${open}"
+          echo "open=${open}" >> "$GITHUB_OUTPUT"
+
   version:
     name: Version packages
+    needs: find
+    # A push only updates the pull request. It does not open one.
+    if: github.event_name != 'push' || needs.find.outputs.open == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Holds the GitHub App's client ID and private key.
+    # Has the client ID and the private key of famiglio-herald.
     environment: release
-    permissions:
-      contents: read
+    # Two runs must not write the same branch. The newest one has every
+    # changeset, so it can take the place of one that waits.
+    concurrency:
+      group: ${{ github.workflow }}-version
+      cancel-in-progress: false
 
     steps:
       - name: Checkout repository
@@ -40,6 +69,7 @@ jobs:
         with:
           persist-credentials: false
 
+      # Installs the pnpm version of packageManager in package.json.
       - name: Setup pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
@@ -47,18 +77,21 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          # This job has the key of the app, so it uses no file that another
+          # workflow has saved.
+          package-manager-cache: false
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Prettier loads the configuration from the built packages.
+      # Prettier formats the changelogs, and loads its configuration from the
+      # built packages.
       - name: Build packages
         run: pnpm build
 
-      # Pull requests opened with GITHUB_TOKEN do not start workflows, so the
-      # required checks would never run on the version pull request.
-      - name: Create GitHub App token
+      # A pull request opened with GITHUB_TOKEN starts no workflow, so its
+      # required checks would wait forever.
+      - name: Create the token of famiglio-herald
         id: app-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
@@ -67,149 +100,92 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
 
-      # Without changesets, the action does nothing. It pushes through the
-      # GitHub API with the App token, so the checkout keeps no credentials.
+      # Does nothing without changesets. It pushes with the GitHub API, so the
+      # checkout does not need credentials.
       - name: Open or update the version pull request
         uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           github-token: ${{ steps.app-token.outputs.token }}
-          version-script: pnpm release:version
+          version-script: pnpm bump:version
           commit-message: 'chore(release): ♻️ version packages'
           pr-title: 'chore(release): ♻️ version packages'
           create-github-releases: false
           push-git-tags: false
         env:
-          # @changesets/changelog-github reads pull requests and authors.
+          # The changelog names the pull request and the author of each change.
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
 
-  check:
-    name: Check release
+  release:
+    name: Tag and release
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    permissions:
-      contents: read
-    outputs:
-      version: ${{ steps.version.outputs.version }}
-      dist-tag: ${{ steps.version.outputs.dist-tag }}
-      should-publish: ${{ steps.version.outputs.should-publish }}
-
+    # Has the client ID and the private key of famiglio-herald.
+    environment: release
+    # One release at a time, so two pushes cannot race to tag the same version.
+    concurrency:
+      group: ${{ github.workflow }}-release
+      cancel-in-progress: false
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      # The packages share one version (fixed versioning in .changeset/config.json).
-      - name: Read the version of the public packages
-        id: version
+      # A tag created with GITHUB_TOKEN starts no workflow, so publish-npm.yml
+      # would never run.
+      - name: Create the token of famiglio-herald
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Tag the version and create the release
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
-          version=$(node --input-type=module -e "
-            import { existsSync, readdirSync, readFileSync } from 'node:fs';
-            const versions = new Set();
-            const repositoryUrl = 'git+https://github.com/' + process.env.GITHUB_REPOSITORY + '.git';
-            for (const dir of readdirSync('packages')) {
-              const manifest = JSON.parse(readFileSync('packages/' + dir + '/package.json', 'utf8'));
-              if (manifest.private === true) continue;
-              versions.add(manifest.version);
-              // npm rejects provenance when repository.url does not match this repository.
-              const repository = manifest.repository ?? {};
-              if (repository.url !== repositoryUrl || !existsSync(repository.directory ?? '')) {
-                console.error(manifest.name + ': set repository.url to ' + repositoryUrl + ' and repository.directory to packages/' + dir);
-                process.exit(1);
-              }
-            }
-            if (versions.size !== 1) {
-              console.error('The public packages have different versions: ' + [...versions].join(', '));
-              process.exit(1);
-            }
-            console.log([...versions][0]);
-          ")
-          if git ls-remote --exit-code --tags origin "refs/tags/v${version}" > /dev/null; then
-            should_publish=false
-            echo "v${version} is already tagged: nothing to publish."
-          else
-            should_publish=true
-            echo "v${version} has no tag: publish it."
+          pending=$(find .changeset -name '*.md' ! -name README.md | wc -l)
+          if [ "$pending" -gt 0 ]; then
+            echo "Nothing to release: ${pending} changesets wait for the version pull request."
+            exit 0
           fi
-          # A prerelease, such as 5.0.0-alpha.1, never goes to `latest` (RL-12).
-          case "$version" in
-            *-*) dist_tag=next ;;
-            *) dist_tag=latest ;;
-          esac
-          {
-            echo "version=${version}"
-            echo "dist-tag=${dist_tag}"
-            echo "should-publish=${should_publish}"
-          } >> "$GITHUB_OUTPUT"
 
-  publish:
-    name: Publish to npm
-    needs: check
-    if: needs.check.outputs.should-publish == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    # Required reviewers approve each publish (CI-14, RL-15).
-    environment:
-      name: npm
-      url: https://www.npmjs.com/org/famiglio
-    permissions:
-      contents: read
-      # Trusted publishing and provenance (RL-11, CI-13).
-      id-token: write
+          # The public packages share one version (.changeset/config.json).
+          version=$(jq --raw-output --slurp '
+            map(select(.private != true).version) | unique
+            | if length == 1 then .[0] else error("The public packages have different versions: \(.)") end
+          ' packages/*/package.json)
+          if gh release view "v${version}" > /dev/null 2>&1; then
+            echo "Nothing to release: v${version} has a release already."
+            exit 0
+          fi
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+          # npm refuses the provenance of a package that names another
+          # repository. A tag never moves, so look before it exists.
+          wrong=$(jq --raw-output --arg url "git+https://github.com/${GITHUB_REPOSITORY}.git" '
+            select(.private != true)
+            | (input_filename | rtrimstr("/package.json")) as $dir
+            | select(.repository.url != $url or .repository.directory != $dir)
+            | "::error file=\(input_filename)::Set repository.url to \($url) and repository.directory to \($dir)."
+          ' packages/*/package.json)
+          if [ -n "$wrong" ]; then
+            echo "$wrong"
+            exit 1
+          fi
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-
-      - name: Setup Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Build packages
-        run: pnpm build
-
-      # The log shows the contents of each tarball (RL-10).
-      - name: Preview the package contents
-        run: pnpm preview:packs
-
-      # pnpm skips the versions that are already on npm, so a rerun publishes
-      # only what is missing, and replaces the workspace: and catalog: versions (RL-13).
-      - name: Publish the packages
-        run: pnpm publish --recursive --provenance --access public --no-git-checks --tag "$DIST_TAG"
-        env:
-          DIST_TAG: ${{ needs.check.outputs.dist-tag }}
-
-  tag:
-    name: Tag the release
-    needs: [check, publish]
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      # Creates the tag and the GitHub release.
-      contents: write
-
-    steps:
-      - name: Create the tag and the GitHub release
-        run: |
+          # A version such as 6.0.0-alpha.1 is a prerelease.
           prerelease=()
-          if [ "$DIST_TAG" != latest ]; then prerelease=(--prerelease); fi
-          gh release create "v${VERSION}" \
-            --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" \
-            --title "v${VERSION}" \
-            --generate-notes \
-            "${prerelease[@]}"
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.check.outputs.version }}
-          DIST_TAG: ${{ needs.check.outputs.dist-tag }}
+          case "$version" in
+            *-*) prerelease=(--prerelease) ;;
+          esac
+          err="${RUNNER_TEMP}/release.err"
+          if ! gh release create "v${version}" --target "$GITHUB_SHA" --title "v${version}" --generate-notes "${prerelease[@]}" 2> "$err"; then
+            if grep -qiE 'already[_ ]exists' "$err"; then
+              echo "Nothing to release: v${version} has a release already."
+              exit 0
+            fi
+            cat "$err" >&2
+            exit 1
+          fi
