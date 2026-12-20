@@ -110,7 +110,7 @@ All three accept an options object with `cwd` (where to start looking) and `pack
 
 `getWorkspaceScopesDescription(scopes)` returns the descriptions of several scopes at once.
 
-The `workspace-scopes` subpath computes the commit scopes when it is imported: `scopesArray` lists `release` and the workspace package names, and `scopesEnum` maps each scope to its description. `@famiglio/commitlint-config` uses them.
+The `workspace-scopes` subpath computes the commit scopes when it is imported: `scopesArray` lists `release` and the workspace package names, `scopesEnum` maps each scope to its description, and `hasWorkspaceScopes` says whether any workspace package was found. `createWorkspaceScopes({ cwd, extraScopes })` computes the same three values for another folder, with extra scopes after `release`. `@famiglio/commitlint-config` and `@famiglio/cz-config` use them.
 
 ## License
 

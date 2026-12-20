@@ -43,6 +43,8 @@ metadata:
    };
    ```
 
+   If the project needs scopes that are not package names, such as `docs` or `deps`, use `export default createConfig({ scopes: ['docs', 'deps'] });` with `import { createConfig } from '@famiglio/commitlint-config';` instead, and pass the same scopes to `createConfig` of `@famiglio/cz-config`.
+
 4. Check every commit message in Lefthook (under `commit-msg` in `.config/lefthook.yml` or `lefthook.yml`) and add scripts to `package.json`:
 
    ```yaml
@@ -70,6 +72,6 @@ metadata:
 
 6. When writing or fixing commit messages, follow the rules enforced by `@famiglio/commitlint-config`:
    - Use `<type>(<scope>): <summary>` with an allowed type (`feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`).
-   - Use a scope only when allowed: in a monorepo, use the changed package's `name` (or `release` for version bumps); in a single-package repo, omit the scope.
+   - Use a scope only when allowed: in a monorepo, use the changed package's `name`, `release` for version bumps, or an extra scope that `createConfig({ scopes })` adds; in a single-package repo, where any scope passes, use one only if the project already does.
    - Start the summary with a lowercase imperative verb with no trailing period, keep the header at most 100 characters, and wrap body and footer lines at 100 characters.
    - Include an emoji after `<type>:` only if `cz.config.mjs` enables `useEmoji: true`.

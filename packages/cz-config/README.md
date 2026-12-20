@@ -38,12 +38,20 @@ export default definePrompt({
 });
 ```
 
+To offer more scopes, such as `docs` or `deps`, build the configuration with `createConfig`, and pass the same scopes to `createConfig` of `@famiglio/commitlint-config`:
+
+```js
+import { createConfig } from '@famiglio/cz-config';
+
+export default createConfig({ scopes: ['docs', 'deps'] });
+```
+
 See the [czg configuration reference](https://cz-git.qbb.sh/config/) for every option.
 
 ## What's included
 
 - **Types:** `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`, `build` and `revert`, each listed with its emoji and description. The emoji is shown in the list but left out of the message unless you set `useEmoji: true`.
-- **Scopes:** `release` and the names of the workspace packages, found by asking the package manager (pnpm, Yarn, npm or Bun). You can select several scopes, which are joined with `,`, or leave the scope empty; custom scopes are disallowed by default (`allowCustomScopes: false`) so messages match `@famiglio/commitlint-config`.
+- **Scopes:** `release` and the names of the workspace packages, found by asking the package manager (pnpm, Yarn, npm or Bun). You can select several scopes, which are joined with `,`, or leave the scope empty. Custom scopes are disallowed (`allowCustomScopes: false`) so messages match `@famiglio/commitlint-config`, unless no workspace package is found, as in a single-package repository: then you can type any scope, which Commitlint accepts too.
 - **Header and subject:** at most 99 characters, so the header stays within Commitlint's 100 after czg adds a breaking-change `!`, non-empty (`minSubjectLength: 1`), with a lowercase first letter (`upperCaseSubject: false`).
 - **Body and breaking changes:** wraps lines at 100 characters (`breaklineNumber: 100`); use `|` to start a new line. Breaking changes mark `!` before the colon (`markBreakingChangeMode: true`) and are asked for `feat` and `fix` commits.
 - **Issues:** an optional footer with `Closes`, `Fixes`, or `Refs`, such as `Closes #31, #34`.
