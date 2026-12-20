@@ -6,7 +6,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 
 import { ESLint, type Linter } from 'eslint';
 
@@ -108,8 +108,21 @@ describe('@famiglio/eslint-plugin (plugin)', () => {
   });
 });
 
+/**
+ * Time limit of the warm-up lint, in milliseconds: the first lint of the file
+ * loads every plugin and parser, which takes several seconds on a busy CI
+ * runner that also collects coverage.
+ */
+const WARM_UP_TIMEOUT = 30_000;
+
 describe('@famiglio/eslint-plugin (recommended)', () => {
   const { recommended } = plugin.configs;
+
+  // Pay the one-time cost of loading the plugins here, so that each test
+  // below measures only its own lint.
+  beforeAll(async () => {
+    await ruleIdsFor(recommended, header, 'src/warm-up.ts');
+  }, WARM_UP_TIMEOUT);
 
   it('accepts code that follows the rules', async () => {
     const code = [
