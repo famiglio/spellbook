@@ -137,6 +137,9 @@
     "prettier": "catalog:peers",
     "typescript": ">=4.8.4 <6.1.0"
   },
+  "engines": {
+    "node": ">=26"
+  },
   "publishConfig": {
     "access": "public"
   }

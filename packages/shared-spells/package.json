@@ -86,6 +86,9 @@
     "@vitest/coverage-v8": "catalog:",
     "vitest": "catalog:"
   },
+  "engines": {
+    "node": ">=26"
+  },
   "publishConfig": {
     "access": "public"
   }
