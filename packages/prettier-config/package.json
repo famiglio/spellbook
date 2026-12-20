@@ -128,13 +128,13 @@
     "vitest": "catalog:"
   },
   "peerDependencies": {
-    "prettier": "catalog:",
-    "prettier-plugin-astro": "catalog:",
-    "prettier-plugin-multiline-arrays": "catalog:",
-    "prettier-plugin-nginx": "catalog:",
-    "prettier-plugin-sql": "catalog:",
-    "prettier-plugin-svelte": "catalog:",
-    "prettier-plugin-tailwindcss": "catalog:"
+    "prettier": "catalog:peers",
+    "prettier-plugin-astro": "catalog:peers",
+    "prettier-plugin-multiline-arrays": "catalog:peers",
+    "prettier-plugin-nginx": "catalog:peers",
+    "prettier-plugin-sql": "catalog:peers",
+    "prettier-plugin-svelte": "catalog:peers",
+    "prettier-plugin-tailwindcss": "catalog:peers"
   },
   "peerDependenciesMeta": {
     "prettier-plugin-astro": {

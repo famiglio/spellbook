@@ -345,6 +345,10 @@ catalogs:
     yaml:
       specifier: ^2.9.1
       version: 2.9.1
+  peers:
+    '@commitlint/cli':
+      specifier: ^21.0.0
+      version: 21.3.0
 
 importers:
 
@@ -441,7 +445,7 @@ importers:
   packages/commitlint-config:
     dependencies:
       '@commitlint/cli':
-        specifier: 'catalog:'
+        specifier: catalog:peers
         version: 21.3.0(conventional-commits-parser@7.1.5)(typescript@7.1.2)
       '@commitlint/config-conventional':
         specifier: 'catalog:'

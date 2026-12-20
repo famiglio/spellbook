@@ -10,7 +10,7 @@ A shareable Prettier configuration with formatting rules and plugins for `packag
 pnpm add -D @famiglio/prettier-config prettier
 ```
 
-Peer dependency: `prettier` 3. The plugins used by the recommended configuration are installed with the package. The other [configurations](#configurations) need one more plugin, which you install yourself.
+Peer dependency: `prettier` 3.6 or later. The plugins used by the recommended configuration are installed with the package. The other [configurations](#configurations) need one more plugin, which you install yourself.
 
 ### pnpm
 

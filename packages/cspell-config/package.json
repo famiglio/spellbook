@@ -111,7 +111,7 @@
     "vitest": "catalog:"
   },
   "peerDependencies": {
-    "cspell": "catalog:"
+    "cspell": "catalog:peers"
   },
   "publishConfig": {
     "access": "public"
