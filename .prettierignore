@@ -14,8 +14,6 @@
 # Node.js dependencies, build outputs, and caches
 **/node_modules/**
 **/dist/**
-**/build/**
-**/out/**
 **/out-tsc/**
 **/coverage/**
 **/.next/**
@@ -68,7 +66,6 @@
 **/.ruff_cache/**
 **/.venv/**
 **/venv/**
-**/env/**
 **/.ipynb_checkpoints/**
 
 # AI coding agents

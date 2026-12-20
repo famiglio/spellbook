@@ -21,12 +21,14 @@ export const core = [
 
 /**
  * Node.js, JavaScript, and TypeScript build outputs and caches.
+ *
+ * Generic names such as `build` and `out` are left out: they are also common
+ * names of source folders, and the tools read `.gitignore` for the real
+ * outputs.
  */
 export const node = [
   '**/node_modules/**',
   '**/dist/**',
-  '**/build/**',
-  '**/out/**',
   '**/out-tsc/**',
   '**/coverage/**',
   '**/.next/**',
@@ -80,6 +82,9 @@ export const go = [
 
 /**
  * Python toolchain caches, bytecode, and virtual environments.
+ *
+ * `env` is left out: `src/env/` is a common home for the settings module, and
+ * the tools read `.gitignore` for a virtual environment with that name.
  */
 export const python = [
   '**/__pycache__/**',
@@ -91,7 +96,6 @@ export const python = [
   '**/.ruff_cache/**',
   '**/.venv/**',
   '**/venv/**',
-  '**/env/**',
   '**/.ipynb_checkpoints/**',
 ] as const;
 

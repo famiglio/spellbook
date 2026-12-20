@@ -14,7 +14,6 @@ import { ignores } from '@famiglio/shared-spells/ignores';
 export const prettierOnlyIgnores = [
   // Build outputs and TypeScript artifacts
   '**/dist/**',
-  '**/build/**',
   '**/coverage/**',
   '**/*.tsbuildinfo',
   '**/*.d.ts',
