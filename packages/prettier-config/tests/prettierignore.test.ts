@@ -2,11 +2,10 @@
  * @file Tests for the Prettier ignore patterns.
  */
 
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import os from 'node:os';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { getFileInfo } from 'prettier';
 import { ignores } from '@famiglio/shared-spells/ignores';
@@ -19,10 +18,14 @@ import {
 } from '../src/prettierignore.js';
 
 describe('@famiglio/prettier-config (prettierignore)', () => {
-  it('includes the shared ignores and the Prettier-only ignores', () => {
-    expect(prettierIgnore).toEqual(expect.arrayContaining([...ignores.all]));
-    expect(prettierIgnore).toEqual(
-      expect.arrayContaining([...prettierOnlyIgnores]),
+  it('includes the shared and the Prettier-only ignores, except the instructions of AI agents', () => {
+    const formatted = new Set(['**/AGENTS.md', '**/CLAUDE.md', '**/GEMINI.md']);
+    const expected = [...ignores.all, ...prettierOnlyIgnores].filter(
+      (pattern) => !formatted.has(pattern),
+    );
+
+    expect(new Set(prettierIgnore)).toEqual(
+      new Set([...expected, ...prettierExceptions]),
     );
   });
 
@@ -41,46 +44,57 @@ describe('@famiglio/prettier-config (prettierignore)', () => {
     ).toBe(false);
   });
 
-  it('writes one pattern per line, with a final newline', () => {
-    expect(prettierIgnoreFile).toBe(`${prettierIgnore.join('\n')}\n`);
+  it('writes one pattern per line, in order, with a final newline', () => {
+    const lines = prettierIgnoreFile.split('\n');
+
+    expect(
+      lines.filter((line) => line !== '' && !line.startsWith('#')),
+    ).toEqual(prettierIgnore);
+    expect(prettierIgnoreFile).toMatch(/[^\n]\n$/);
   });
 });
 
-describe('@famiglio/prettier-config (prettierignore file)', () => {
+describe('@famiglio/prettier-config (assets/.prettierignore)', () => {
   /**
-   * Temporary folder that holds the generated `.prettierignore`.
+   * The ignore file that projects copy.
    */
-  let root: string;
-
-  beforeAll(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'prettier-config-'));
-    writeFileSync(path.join(root, '.prettierignore'), prettierIgnoreFile);
-  });
-
-  afterAll(() => {
-    rmSync(root, { recursive: true, force: true });
-  });
+  const asset = path.join(
+    import.meta.dirname,
+    '..',
+    'assets',
+    '.prettierignore',
+  );
 
   /**
-   * Returns whether Prettier ignores a file with the generated ignore file.
+   * Returns whether Prettier ignores a file with the asset.
    *
-   * @param file - File path, relative to the temporary folder.
+   * @param file - File path, relative to the folder of the asset.
    * @returns `true` when Prettier skips the file.
    */
   async function isIgnored(file: string): Promise<boolean> {
-    const info = await getFileInfo(path.join(root, file), {
-      ignorePath: path.join(root, '.prettierignore'),
+    const info = await getFileInfo(path.join(path.dirname(asset), file), {
+      ignorePath: asset,
     });
     return info.ignored;
   }
+
+  it('has the content that the source generates', () => {
+    expect(readFileSync(asset, 'utf8')).toBe(prettierIgnoreFile);
+  });
 
   it.each([
     'dist/index.js',
     'packages/ui/node_modules/react/index.js',
     'pnpm-lock.yaml',
-    'AGENTS.md',
-    'LICENSE',
+    'Cargo.lock',
     'target/debug/build.rs',
+    'LICENSE',
+    'packages/ui/CHANGELOG.md',
+    'types/index.d.ts',
+    '.changeset/new-rule.md',
+    '.claude/settings.json',
+    '.github/instructions/rules.instructions.md',
+    'README.md:Zone.Identifier',
   ])('ignores %s', async (file) => {
     expect(await isIgnored(file)).toBe(true);
   });
@@ -88,6 +102,10 @@ describe('@famiglio/prettier-config (prettierignore file)', () => {
   it.each([
     'src/index.ts',
     'README.md',
+    'AGENTS.md',
+    'packages/ui/CLAUDE.md',
+    'GEMINI.md',
+    '.github/workflows/check.yml',
     '.vscode/settings.json',
     'packages/ui/.vscode/extensions.json',
     '.prettierrc.json',
