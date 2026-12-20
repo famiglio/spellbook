@@ -1,5 +1,6 @@
 {
   "enabledPlugins": {
+    "aikido@claude-plugins-official": true,
     "rede@famiglio": true
   },
   "extraKnownMarketplaces": {
