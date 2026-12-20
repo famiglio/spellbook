@@ -7,10 +7,10 @@ A shareable ESLint plugin that ships opinionated flat configurations for JavaScr
 ## Install
 
 ```sh
-pnpm add -D @famiglio/eslint-plugin eslint typescript
+pnpm add -D @famiglio/eslint-plugin eslint prettier typescript
 ```
 
-Peer dependencies: `eslint` 10 and `typescript` (`>=4.8.4 <6.1.0`). To write the configuration in TypeScript (`eslint.config.ts`), also install `jiti`.
+Peer dependencies: `eslint` 10, `prettier` 3.6 or later, and `typescript` (`>=4.8.4 <6.1.0`). Every configuration runs Prettier through `eslint-plugin-prettier`, so `prettier` is needed even if you never run it on its own. To write the configuration in TypeScript (`eslint.config.ts`), also install `jiti`.
 
 ## Usage
 
