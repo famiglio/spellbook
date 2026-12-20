@@ -6,6 +6,7 @@ import type { Config } from 'prettier';
 
 import { mergeConfigs } from '../merge.js';
 import { plugins } from '../plugins.js';
+import { resolvePlugin } from '../resolve-plugin.js';
 import { recommended } from './recommended.js';
 
 /**
@@ -13,7 +14,7 @@ import { recommended } from './recommended.js';
  * `.sql` files. Install `prettier-plugin-sql` next to this package.
  */
 export const sql: Config = mergeConfigs(recommended, {
-  plugins: [plugins.sql],
+  plugins: [resolvePlugin(plugins.sql)],
 });
 
 export default sql;

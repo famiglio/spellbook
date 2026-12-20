@@ -22,7 +22,7 @@ metadata:
 2. Install the package, Commitlint, and its types as dev dependencies:
 
    ```sh
-   pnpm add -D @famiglio/commitlint-config @commitlint/cli @commitlint/config-conventional @commitlint/types
+   pnpm add -D @famiglio/commitlint-config @commitlint/cli @commitlint/types
    ```
 
 3. Write `commitlint.config.mjs` in the project root:

@@ -6,11 +6,21 @@ import type { Config } from 'prettier';
 
 import type { OverrideEntry } from './overrides.js';
 import { plugins as pluginNames } from './plugins.js';
+import { resolvePlugin } from './resolve-plugin.js';
 
 /**
  * A plugin entry of a Prettier configuration.
  */
 type PluginEntry = NonNullable<Config['plugins']>[number];
+
+/**
+ * The Tailwind CSS plugin, as a package name and as the path that the
+ * configurations use.
+ */
+const TAILWIND_PLUGINS: ReadonlySet<PluginEntry> = new Set([
+  pluginNames.tailwindcss,
+  resolvePlugin(pluginNames.tailwindcss),
+]);
 
 /**
  * Whether a plugin is the Tailwind CSS plugin, which must come after every
@@ -22,7 +32,7 @@ type PluginEntry = NonNullable<Config['plugins']>[number];
  * @returns `true` for the Tailwind CSS plugin.
  */
 function isTailwindPlugin(plugin: PluginEntry): boolean {
-  return plugin === pluginNames.tailwindcss;
+  return TAILWIND_PLUGINS.has(plugin);
 }
 
 /**

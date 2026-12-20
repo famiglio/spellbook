@@ -1,6 +1,6 @@
 ---
 name: spellbook-prettier-config
-description: Sets up, extends, and troubleshoots Prettier with @famiglio/prettier-config, including pnpm plugin hoisting, framework configs, and .prettierignore generation. Use when the user creates or changes prettier.config.*, adds a Prettier plugin, updates .prettierignore, or fixes formatting mismatches in a project using spellbook configs.
+description: Sets up, extends, and troubleshoots Prettier with @famiglio/prettier-config, including plugin resolution, framework configs, and .prettierignore generation. Use when the user creates or changes prettier.config.*, adds a Prettier plugin, updates .prettierignore, or fixes formatting mismatches in a project using spellbook configs.
 license: MIT
 compatibility: Needs Node.js and pnpm.
 metadata:
@@ -25,13 +25,7 @@ metadata:
    pnpm add -D @famiglio/prettier-config prettier
    ```
 
-3. If the project uses pnpm, add `publicHoistPattern` to the root `pnpm-workspace.yaml` and run `pnpm install` so Prettier can find the plugins shipped by `@famiglio/prettier-config`:
-
-   ```yaml
-   publicHoistPattern:
-     - '*prettier-plugin-*'
-     - '@prettier/plugin-*'
-   ```
+3. Do not add `publicHoistPattern` for the plugins: the configurations list them by absolute path, so Prettier finds them with every package manager. If an old setup added it only for these plugins, it can go.
 
 4. Write `prettier.config.mjs` in the project root. When combining framework configs (`astro`, `svelte`, `tailwind`, `sql`, `nginx`, `multiline-arrays`), use `mergeConfigs` rather than spreading `plugins` arrays, and keep `prettier-plugin-tailwindcss` last:
 

@@ -156,3 +156,16 @@ describe('@famiglio/commitlint-config (createConfig)', () => {
     ).toEqual(['release', 'docs', '@acme/api']);
   });
 });
+
+describe('@famiglio/commitlint-config (extends)', () => {
+  it('extends config-conventional by its absolute path', () => {
+    for (const userConfig of [config, createConfig()]) {
+      expect(userConfig.extends).toEqual([
+        expect.stringMatching(
+          /[/\\]@commitlint[/\\]config-conventional[/\\].+\.js$/,
+        ),
+      ]);
+      expect(path.isAbsolute(String(userConfig.extends?.[0]))).toBe(true);
+    }
+  });
+});

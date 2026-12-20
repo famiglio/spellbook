@@ -7,6 +7,7 @@ import type { Config } from 'prettier';
 import { mergeConfigs } from '../merge.js';
 import { astroOverride } from '../overrides.js';
 import { plugins } from '../plugins.js';
+import { resolvePlugin } from '../resolve-plugin.js';
 import { recommended } from './recommended.js';
 
 /**
@@ -14,7 +15,7 @@ import { recommended } from './recommended.js';
  * `.astro` files. Install `prettier-plugin-astro` next to this package.
  */
 export const astro: Config = mergeConfigs(recommended, {
-  plugins: [plugins.astro],
+  plugins: [resolvePlugin(plugins.astro)],
   overrides: [astroOverride],
 });
 

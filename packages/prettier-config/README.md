@@ -12,17 +12,7 @@ pnpm add -D @famiglio/prettier-config prettier
 
 Peer dependency: `prettier` 3.6 or later. The plugins used by the recommended configuration are installed with the package. The other [configurations](#configurations) need one more plugin, which you install yourself.
 
-### pnpm
-
-pnpm does not hoist the dependencies of a package, so Prettier cannot find the plugins that this package installs. Add these lines to the `pnpm-workspace.yaml` in the project root (create the file if the project has none), then run `pnpm install` again:
-
-```yaml
-publicHoistPattern:
-  - '*prettier-plugin-*'
-  - '@prettier/plugin-*'
-```
-
-npm, Yarn and Bun hoist the plugins by default and need no change.
+The configurations list each plugin by its absolute path, resolved from this package, so Prettier finds the plugins with every package manager, including pnpm and Yarn Plug'n'Play, without hoisting them. An optional plugin is resolved when your project installs it, and keeps its name otherwise, so Prettier reports it as missing.
 
 ## Usage
 

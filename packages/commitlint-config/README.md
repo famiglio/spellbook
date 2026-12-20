@@ -7,7 +7,7 @@ A shareable Commitlint configuration that enforces [Conventional Commits](https:
 ## Install
 
 ```sh
-pnpm add -D @famiglio/commitlint-config @commitlint/cli @commitlint/config-conventional
+pnpm add -D @famiglio/commitlint-config @commitlint/cli
 ```
 
 Peer dependency: `@commitlint/cli` 21.
@@ -49,7 +49,7 @@ The extension needs no settings: it reads your `commitlint.config.*` and checks 
 
 ## Rules
 
-The configuration extends `@commitlint/config-conventional` and sets these rules:
+The configuration extends `@commitlint/config-conventional`, which is installed with the package and loaded by its absolute path, so you do not install it yourself. It sets these rules:
 
 | Rule                     | Value                                                                                        |
 | ------------------------ | -------------------------------------------------------------------------------------------- |

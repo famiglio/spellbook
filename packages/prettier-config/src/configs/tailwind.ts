@@ -6,6 +6,7 @@ import type { Config } from 'prettier';
 
 import { mergeConfigs } from '../merge.js';
 import { plugins } from '../plugins.js';
+import { resolvePlugin } from '../resolve-plugin.js';
 import { recommended } from './recommended.js';
 
 /**
@@ -15,7 +16,7 @@ import { recommended } from './recommended.js';
  * which keeps this plugin last.
  */
 export const tailwind: Config = mergeConfigs(recommended, {
-  plugins: [plugins.tailwindcss],
+  plugins: [resolvePlugin(plugins.tailwindcss)],
 });
 
 export default tailwind;
