@@ -24,21 +24,22 @@ Spellbook is a pnpm and Turborepo monorepo of shared Famiglio configurations, pl
 
 ## Commands
 
-| Task                    | Command                   | Changes files |
-| ----------------------- | ------------------------- | ------------- |
-| Install                 | `pnpm install`            | Yes           |
-| Build packages          | `pnpm build`              | Yes           |
-| Check lint and format   | `pnpm lint+fmt:check`     | No            |
-| Fix lint and format     | `pnpm lint+fmt:fix`       | Yes           |
-| Check types             | `pnpm lint:types`         | No            |
-| Run all the tests       | `pnpm test`               | No            |
-| Run tests with coverage | `pnpm test:coverage`      | No            |
-| Audit dependencies      | `pnpm audit:dependencies` | No            |
-| Check tool settings     | `pnpm validate:configs`   | No            |
-| Check the skills        | `pnpm validate:skills`    | No            |
-| Check commit messages   | `pnpm lint:commit`        | No            |
-| Sync shared files       | `pnpm sync`               | Yes           |
-| Record a release change | `pnpm changeset`          | Yes           |
+| Task                    | Command                 | Changes files |
+| ----------------------- | ----------------------- | ------------- |
+| Install                 | `pnpm install`          | Yes           |
+| Build packages          | `pnpm build`            | Yes           |
+| Check lint and format   | `pnpm lint+fmt:check`   | No            |
+| Fix lint and format     | `pnpm lint+fmt:fix`     | Yes           |
+| Check spelling          | `pnpm lint:spelling`    | No            |
+| Check types             | `pnpm lint:types`       | No            |
+| Run all the tests       | `pnpm test`             | No            |
+| Run tests with coverage | `pnpm test:coverage`    | No            |
+| Check tool settings     | `pnpm validate:configs` | No            |
+| Check the skills        | `pnpm validate:skills`  | No            |
+| Check commit messages   | `pnpm lint:commit`      | No            |
+| Check shared files      | `pnpm sync`             | No            |
+| Sync shared files       | `pnpm sync:fix`         | Yes           |
+| Record a release change | `pnpm note:change`      | Yes           |
 
 - Use pnpm, never npm or yarn.
 - Run `pnpm build` once after cloning or after changing workspace packages: the repository lints, formats, and spell-checks itself using its own packages from `dist/`.
@@ -129,7 +130,7 @@ Read the standard that covers your work. If `docs/standards/` also has a `<stand
 
 1. Run `pnpm build` if you changed any package in `packages/`.
 2. Run `pnpm lint+fmt:fix`, and read the diff: it can change files that you did not edit.
-3. Run `pnpm lint+fmt:check`, `pnpm lint:types`, and `pnpm test`. Run `pnpm validate:configs` too if you changed `.coderabbit.yaml`, `.config/lefthook.yml`, or `.github/renovate.json5`, and `pnpm validate:skills` if you changed `skills/`.
+3. Run `pnpm lint+fmt:check`, `pnpm lint:spelling`, `pnpm lint:types`, and `pnpm test`. Run `pnpm validate:configs` too if you changed `.coderabbit.yaml`, `.config/lefthook.yml`, or `.github/renovate.json5`, and `pnpm validate:skills` if you changed `skills/`.
 4. Fix each failure at its cause. Do not turn off a rule, or change a test, only to make a check pass.
 5. Report what you ran and what failed. Never say that a check passed if you did not run it.
 

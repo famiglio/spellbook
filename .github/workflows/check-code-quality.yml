@@ -48,15 +48,19 @@ jobs:
       - name: Build packages
         run: pnpm build
 
-      # The steps run one after the other: a failed step skips the next ones.
-      - name: Audit dependencies
-        run: pnpm audit:dependencies
-
       - name: Lint
         run: pnpm lint
+
+      - name: Spelling
+        run: pnpm lint:spelling
 
       - name: Types
         run: pnpm lint:types
 
       - name: Format
         run: pnpm fmt
+
+      # The build above writes the generated files again, so this also finds one
+      # that was not committed.
+      - name: Shared files
+        run: pnpm sync

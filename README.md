@@ -49,6 +49,7 @@ You need [Git](https://git-scm.com/downloads), [pnpm](https://pnpm.io/installati
 
    ```sh
    pnpm lint+fmt:check
+   pnpm lint:spelling
    pnpm lint:types
    pnpm test
    ```

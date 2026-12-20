@@ -51,6 +51,7 @@ These rules keep the monorepo predictable across changes:
 - **One-way package dependencies.** Workspace runtime dependencies only point to `@famiglio/shared-spells`, and dev-time TypeScript presets only point to `@famiglio/typescript-config`. Packages never form cycles.
 - **One shared dependency catalog.** Shared dependency versions live in `pnpm-workspace.yaml` under `catalog:`, workspace references use `workspace:*`, build scripts are restricted with `allowBuilds`, and `publicHoistPattern` hoists Prettier plugins so Prettier resolves them across the workspace.
 - **Lockstep versioning.** `.changeset/config.json` places all nine public packages in one `fixed` group. Every release shares a single version number and one Git tag (`v<version>`).
+- **One source for the Prettier ignores.** `packages/prettier-config/src/prettierignore.ts` is the source of `assets/.prettierignore`, which `pnpm build` writes, and `pnpm sync:fix` copies that file to the root. Never edit either copy by hand.
 - **One companion skill per package.** Each package in `packages/<name>` has a matching skill in `skills/spellbook-<name>/SKILL.md`. Update the skill and the package `README.md` in the same pull request when package behavior changes.
 - **Read-only adopted standards.** Files in `docs/standards/*.md` are unchanged copies from `famiglio/rede` and are excluded from ESLint and CSpell. Record any project-specific departure in `docs/standards/<standard>.local.md`.
 
@@ -59,36 +60,36 @@ These rules keep the monorepo predictable across changes:
 Two layers run tasks across the repository:
 
 - **Turborepo (`turbo.json`)** schedules package-level tasks in dependency order: `build` (`dependsOn: ["^build"]`, outputs `dist/**`), `lint:types`, `test`, `test:coverage` (outputs `coverage/**`), and `preview:pack`.
-- **Root `package.json`** runs cross-repository checks (`eslint`, `cspell`, `prettier`, root `tsc`, Vitest for `scripts/`, config validators, and skill validation) and file synchronization via `scripts/fcp.ts` (`pnpm sync` copies root `LICENSE` into `packages/*` and `packages/git-config/.gitattributes` to root `.gitattributes`).
+- **Root `package.json`** runs cross-repository checks (`eslint`, `cspell`, `prettier`, root `tsc`, Vitest for `scripts/`, config validators, and skill validation) and file synchronization via `scripts/fcp.ts` (`pnpm sync` checks, and `pnpm sync:fix` copies, root `LICENSE` into `packages/*`, and `packages/git-config/.gitattributes` and `packages/prettier-config/assets/.prettierignore` to the root).
 
 ## Repository layout
 
-| Path                                           | What it holds                                                                                                           |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `README.md`                                    | Project overview, list of packages, agent skills install, and quick start                                               |
-| `CONTRIBUTING.md`                              | Full setup guide, workflow, release process, scripts table, and Git hooks                                               |
-| `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`          | Instructions for AI agents and the list of adopted standards with their `rede` version                                  |
-| `CODE_OF_CONDUCT.md`, `SECURITY.md`, `LICENSE` | Community code of conduct, private vulnerability policy, and MIT license                                                |
-| `packages/`                                    | The nine published `@famiglio/*` workspace packages                                                                     |
-| `skills/`                                      | The nine companion agent skills and their [overview](skills/README.md)                                                  |
-| `scripts/`                                     | Native-TypeScript maintenance and validation scripts, their tests, and shared helpers in `scripts/lib/`                 |
-| `docs/standards/`                              | Adopted Famiglio standards from `famiglio/rede`                                                                         |
-| `.github/workflows/`                           | CI check workflows and the automated release workflow                                                                   |
-| `.github/ISSUE_TEMPLATE/`                      | Plan, task, bug report, and feature request issue forms; the pull request template sits beside this folder              |
-| `.github/rulesets/`                            | Branch protection ruleset for `main`, applied to GitHub by a maintainer                                                 |
-| `.github/renovate.json5`                       | Weekly Renovate configuration for dependencies and pinned GitHub Actions                                                |
-| `.coderabbit.yaml`                             | CodeRabbit v3 configuration mapping repository files to `ARCHITECTURE.md` and `docs/standards/`                         |
-| `.changeset/`                                  | Changesets configuration (fixed versioning) and pending release notes                                                   |
-| `.config/`                                     | Lefthook Git hooks (`lefthook.yml`), CSpell config (`cspell.yaml`), and project dictionary (`cspell/project-words.txt`) |
-| `.vscode/`                                     | Shared editor settings and recommended extensions                                                                       |
-| `.claude/settings.json`                        | Claude Code marketplace and `rede@famiglio` plugin registration                                                         |
-| `package.json`                                 | Root scripts, workspace dev dependencies, `engines.node`, and pinned `packageManager` (updated with `version:fix:pnpm`) |
-| `pnpm-workspace.yaml`                          | Workspace glob, shared dependency catalog, `allowBuilds`, release delay exclusions, and Prettier plugin hoisting        |
-| `turbo.json`                                   | Turborepo task graph and cache outputs                                                                                  |
-| `.nvmrc`                                       | Exact Node.js version for local development and CI (updated with `version:fix:node`)                                    |
-| `eslint.config.mjs`, `prettier.config.mjs`     | Root ESLint flat config and Prettier config (dogfooded from workspace packages)                                         |
-| `commitlint.config.mjs`, `cz.config.mjs`       | Commit message rules and interactive commit prompt (dogfooded from workspace packages)                                  |
-| `tsconfig.json`, `vitest.config.ts`            | TypeScript and Vitest configuration for root `scripts/`                                                                 |
+| Path                                           | What it holds                                                                                                                |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `README.md`                                    | Project overview, list of packages, agent skills install, and quick start                                                    |
+| `CONTRIBUTING.md`                              | Full setup guide, workflow, release process, scripts table, and Git hooks                                                    |
+| `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`          | Instructions for AI agents and the list of adopted standards with their `rede` version                                       |
+| `CODE_OF_CONDUCT.md`, `SECURITY.md`, `LICENSE` | Community code of conduct, private vulnerability policy, and MIT license                                                     |
+| `packages/`                                    | The nine published `@famiglio/*` workspace packages                                                                          |
+| `skills/`                                      | The nine companion agent skills and their [overview](skills/README.md)                                                       |
+| `scripts/`                                     | Native-TypeScript maintenance and validation scripts, their tests, and shared helpers in `scripts/lib/`                      |
+| `docs/standards/`                              | Adopted Famiglio standards from `famiglio/rede`                                                                              |
+| `.github/workflows/`                           | CI check workflows and the automated release workflow                                                                        |
+| `.github/ISSUE_TEMPLATE/`                      | Plan, task, bug report, and feature request issue forms; the pull request template sits beside this folder                   |
+| `.github/rulesets/`                            | Branch protection ruleset for `main`, applied to GitHub by a maintainer                                                      |
+| `.github/renovate.json5`                       | Weekly Renovate configuration for dependencies and pinned GitHub Actions                                                     |
+| `.coderabbit.yaml`                             | CodeRabbit v3 configuration mapping repository files to `ARCHITECTURE.md` and `docs/standards/`                              |
+| `.changeset/`                                  | Changesets configuration (fixed versioning) and pending release notes                                                        |
+| `.config/`                                     | Lefthook Git hooks (`lefthook.yml`), CSpell config (`cspell.yaml`), and project dictionary (`cspell/project-words.txt`)      |
+| `.vscode/`                                     | Shared editor settings and recommended extensions                                                                            |
+| `.claude/settings.json`                        | Claude Code marketplace and `rede@famiglio` plugin registration                                                              |
+| `package.json`                                 | Root scripts, workspace dev dependencies, `engines.node`, and pinned `packageManager` (updated with `sync:fix:version:pnpm`) |
+| `pnpm-workspace.yaml`                          | Workspace glob, shared dependency catalog, `allowBuilds`, release delay exclusions, and Prettier plugin hoisting             |
+| `turbo.json`                                   | Turborepo task graph and cache outputs                                                                                       |
+| `.nvmrc`                                       | Exact Node.js version for local development and CI (updated with `sync:fix:version:node`)                                    |
+| `eslint.config.mjs`, `prettier.config.mjs`     | Root ESLint flat config and Prettier config (dogfooded from workspace packages)                                              |
+| `commitlint.config.mjs`, `cz.config.mjs`       | Commit message rules and interactive commit prompt (dogfooded from workspace packages)                                       |
+| `tsconfig.json`, `vitest.config.ts`            | TypeScript and Vitest configuration for root `scripts/`                                                                      |
 
 ## Checks
 
@@ -97,11 +98,11 @@ The same tools run locally before each commit and in CI on GitHub:
 | When        | What runs                                                                                                    | Defined in                                 |
 | ----------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
 | On a commit | Rebuilds `dist/` when needed; ESLint, Prettier, and CSpell check staged files; Commitlint checks the message | `.config/lefthook.yml`                     |
-| On GitHub   | `pnpm build`, `pnpm audit:dependencies`, `pnpm lint`, `pnpm lint:types`, then `pnpm fmt`                     | `.github/workflows/check-code-quality.yml` |
+| On GitHub   | `pnpm build`, `pnpm lint`, `pnpm lint:spelling`, `pnpm lint:types`, `pnpm fmt`, then `pnpm sync`             | `.github/workflows/check-code-quality.yml` |
 | On GitHub   | `pnpm build`, then `pnpm test:coverage` (packages and `scripts/`)                                            | `.github/workflows/test-coverage.yml`      |
 | On GitHub   | Commitlint on the pull request title and every commit in the pull request                                    | `.github/workflows/check-pr-title.yml`     |
 | On GitHub   | `actionlint` and `zizmor` on the workflow files                                                              | `.github/workflows/check-workflows.yml`    |
-| On GitHub   | `pnpm validate:configs` (CodeRabbit, Lefthook, and Renovate configs)                                         | `.github/workflows/validate-configs.yml`   |
+| On GitHub   | Each `validate:config:*` script (CodeRabbit, Lefthook, and Renovate configs)                                 | `.github/workflows/validate-configs.yml`   |
 | On GitHub   | `pnpm validate:skills` on `skills/**`                                                                        | `.github/workflows/validate-skills.yml`    |
 
 After each push to `main`, `.github/workflows/release-packages.yml` opens or updates the version pull request when changesets exist, or publishes and tags a newly merged version after maintainer approval in the `npm` environment. [Contributing](CONTRIBUTING.md#release-a-new-version) describes the full release flow.
@@ -112,4 +113,4 @@ After each push to `main`, `.github/workflows/release-packages.yml` opens or upd
 
 The [ruleset of `main`](.github/rulesets/protect-default-branch.json) requires the six pull request jobs by their exact names: **Code quality**, **Test coverage**, **Configs**, **Validate Skills**, **PR title**, and **Workflows**. When you rename a job, update the ruleset file and GitHub settings together. Renovate updates pinned action SHAs and their version comments automatically.
 
-To run the full lint, spelling, and format checks locally, use `pnpm lint+fmt:check`, or `pnpm lint+fmt:fix` to apply automatic fixes.
+To run the lint and format checks locally, use `pnpm lint+fmt:check` (and `pnpm lint:spelling` for the spelling), or `pnpm lint+fmt:fix` to apply automatic fixes.

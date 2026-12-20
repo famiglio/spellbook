@@ -5,7 +5,7 @@ This folder holds the [changesets](https://github.com/changesets/changesets) of 
 Add one with every change that users of a package should know about:
 
 ```sh
-pnpm changeset
+pnpm note:change
 ```
 
 All the published packages share one version (`fixed` in [`config.json`](./config.json)), so a bump of one package bumps them all.

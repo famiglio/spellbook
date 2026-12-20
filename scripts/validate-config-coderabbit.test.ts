@@ -8,7 +8,9 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  realpathSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -16,150 +18,239 @@ import path from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { commandCall } from './lib/command-call.ts';
 import {
   CODERABBIT_FILE,
-  normalizeValidatorArgs,
+  prepareCoderabbitCall,
   resolveConfigArgs,
   run,
 } from './validate-config-coderabbit.ts';
 
+const originalCwd = process.cwd();
 const script = path.join(import.meta.dirname, 'validate-config-coderabbit.ts');
 const configContent = 'version: 3\nlanguage: en-US\n';
-
-/**
- * Writes a fake `coderabbit` executable in a folder.
- *
- * @param binDir - The folder for the fake command.
- * @param exitCode - The exit code the fake command returns.
- * @param argsFile - Optional file where the fake command records its arguments.
- */
-function writeFakeCoderabbit(
-  binDir: string,
-  exitCode: number,
-  argsFile?: string,
-): void {
-  const recordPosix =
-    argsFile === undefined ? '' : `printf '%s\\n' "$*" > "${argsFile}"\n`;
-  writeFileSync(
-    path.join(binDir, 'coderabbit'),
-    `#!/bin/sh\n${recordPosix}exit ${exitCode}\n`,
-    { mode: 0o755 },
-  );
-  const recordWin = argsFile === undefined ? '' : `echo %* > "${argsFile}"\r\n`;
-  writeFileSync(
-    path.join(binDir, 'coderabbit.cmd'),
-    `@echo off\r\n${recordWin}exit /b ${exitCode}\r\n`,
-  );
-}
-
-/**
- * Runs the script from the command line in a folder.
- *
- * @param root - The working folder.
- * @param args - The command-line arguments.
- * @param envPath - The `PATH` environment variable.
- * @returns The spawn result.
- */
-function runCli(
-  root: string,
-  args: readonly string[],
-  envPath: string,
-): SpawnSyncReturns<string> {
-  return spawnSync(process.execPath, [script, ...args], {
-    cwd: root,
-    encoding: 'utf8',
-    env: { ...process.env, PATH: envPath },
-  });
-}
 
 describe('validate-config-coderabbit', () => {
   let tempDir: string;
   let root: string;
   let binDir: string;
+  let outsideDir: string;
 
   beforeEach(() => {
-    tempDir = mkdtempSync(path.join(tmpdir(), 'validate-config-coderabbit-'));
+    const created = mkdtempSync(
+      path.join(tmpdir(), 'validate-config-coderabbit-'),
+    );
+    tempDir = realpathSync(created);
     root = path.join(tempDir, 'project');
     binDir = path.join(tempDir, 'bin');
+    outsideDir = path.join(tempDir, 'outside');
     mkdirSync(root);
     mkdirSync(binDir);
+    mkdirSync(outsideDir);
+    process.chdir(root);
   });
 
   afterEach(() => {
-    rmSync(tempDir, { recursive: true });
+    process.chdir(originalCwd);
+    rmSync(tempDir, { force: true, recursive: true });
   });
 
+  /**
+   * Installs a fake `coderabbit` executable in `binDir` that prints its
+   * arguments and exits with the given code.
+   *
+   * @param exitCode - The exit code the fake command returns.
+   */
+  const installFakeCoderabbit = (exitCode: number): void => {
+    const posixBin = path.join(binDir, 'coderabbit');
+    writeFileSync(
+      posixBin,
+      `#!/bin/sh\nprintf 'ran coderabbit'\nfor arg in "$@"; do printf ' [%s]' "$arg"; done\nprintf '\\n'\nexit ${exitCode}\n`,
+      { mode: 0o755 },
+    );
+    const winBin = path.join(binDir, 'coderabbit.cmd');
+    writeFileSync(
+      winBin,
+      `@echo off\r\nsetlocal enabledelayedexpansion\r\nset "out=ran coderabbit"\r\nfor %%A in (%*) do set "out=!out! [%%~A]"\r\necho !out!\r\nexit /b ${exitCode}\r\n`,
+    );
+  };
+
+  /**
+   * Runs the script from the command line in `root`.
+   *
+   * @param args - The command-line arguments.
+   * @param envPath - The `PATH` environment variable.
+   * @returns The spawn result.
+   */
+  const runCli = (
+    args: readonly string[],
+    envPath: string,
+  ): SpawnSyncReturns<string> =>
+    spawnSync(process.execPath, [script, ...args], {
+      cwd: root,
+      encoding: 'utf8',
+      env: { ...process.env, PATH: envPath },
+    });
+
   describe('resolveConfigArgs', () => {
-    it('uses the default config validate arguments for .coderabbit.yaml', () => {
+    it('passes the path of .coderabbit.yaml by default', () => {
       writeFileSync(path.join(root, CODERABBIT_FILE), configContent);
 
-      expect(resolveConfigArgs([], root)).toEqual(['config', 'validate']);
+      expect(resolveConfigArgs([])).toEqual([
+        'config',
+        'validate',
+        CODERABBIT_FILE,
+      ]);
     });
 
     it('passes a custom configuration file path', () => {
       writeFileSync(path.join(root, '.coderabbit.yml'), configContent);
 
-      expect(resolveConfigArgs(['.coderabbit.yml'], root)).toEqual([
+      expect(resolveConfigArgs(['.coderabbit.yml'])).toEqual([
         'config',
         'validate',
         '.coderabbit.yml',
       ]);
     });
 
+    it('passes a nested custom configuration file path', () => {
+      mkdirSync(path.join(root, 'config'));
+      writeFileSync(path.join(root, 'config/coderabbit.yml'), configContent);
+
+      expect(resolveConfigArgs(['config/coderabbit.yml'])).toEqual([
+        'config',
+        'validate',
+        'config/coderabbit.yml',
+      ]);
+    });
+
+    it('normalizes an absolute configuration file path inside the current folder', () => {
+      mkdirSync(path.join(root, 'config'));
+      const nested = path.join(root, 'config', 'coderabbit.yml');
+      writeFileSync(nested, configContent);
+
+      expect(resolveConfigArgs([nested])).toEqual([
+        'config',
+        'validate',
+        'config/coderabbit.yml',
+      ]);
+    });
+
+    // Backslashes are literal filename characters only on POSIX systems.
+    it.skipIf(process.platform === 'win32')(
+      'preserves literal backslashes in POSIX filenames',
+      () => {
+        const backslashFile = String.raw`config\coderabbit.yaml`;
+        writeFileSync(path.join(root, backslashFile), configContent);
+
+        expect(resolveConfigArgs([backslashFile], 'linux')).toEqual([
+          'config',
+          'validate',
+          backslashFile,
+        ]);
+      },
+    );
+
+    // Backslashes are path separators on Windows and must normalize to `/`.
+    it.skipIf(process.platform === 'win32')(
+      'normalizes backslashes to forward slashes when targeting win32',
+      () => {
+        const backslashFile = String.raw`config\coderabbit.yaml`;
+        writeFileSync(path.join(root, backslashFile), configContent);
+
+        expect(resolveConfigArgs([backslashFile], 'win32')).toEqual([
+          'config',
+          'validate',
+          'config/coderabbit.yaml',
+        ]);
+      },
+    );
+
     it('refuses when .coderabbit.yaml is missing', () => {
-      expect(() => resolveConfigArgs([], root)).toThrow(
+      expect(() => resolveConfigArgs([])).toThrow(
         '".coderabbit.yaml" is not a file that exists.',
       );
     });
 
     it('refuses when a custom configuration file is missing', () => {
-      expect(() => resolveConfigArgs(['missing.yaml'], root)).toThrow(
+      expect(() => resolveConfigArgs(['missing.yaml'])).toThrow(
         '"missing.yaml" is not a file that exists.',
+      );
+    });
+
+    it('refuses an empty file path', () => {
+      expect(() => resolveConfigArgs([''])).toThrow(
+        '"" is not a file that exists.',
       );
     });
 
     it('refuses a directory path', () => {
       mkdirSync(path.join(root, 'config-dir'));
 
-      expect(() => resolveConfigArgs(['config-dir'], root)).toThrow(
+      expect(() => resolveConfigArgs(['config-dir'])).toThrow(
         '"config-dir" is not a file that exists.',
       );
     });
 
-    it('passes a nested custom configuration file path', () => {
-      mkdirSync(path.join(root, 'config'));
-      writeFileSync(path.join(root, 'config/coderabbit.yml'), configContent);
+    it('refuses a path outside the current folder', () => {
+      writeFileSync(path.join(outsideDir, 'coderabbit.yaml'), configContent);
 
-      expect(resolveConfigArgs(['config/coderabbit.yml'], root)).toEqual([
-        'config',
-        'validate',
-        'config/coderabbit.yml',
-      ]);
+      expect(() => resolveConfigArgs(['../outside/coderabbit.yaml'])).toThrow(
+        'must stay inside the current folder',
+      );
     });
 
-    it('normalizes Windows backslashes for nested configuration paths', () => {
-      const normalized = normalizeValidatorArgs(
-        ['config', 'validate', String.raw`config\coderabbit.yml`],
-        'win32',
-      );
+    it('refuses a symlink pointing outside the current folder', () => {
+      const outsideFile = path.join(outsideDir, 'coderabbit.yaml');
+      writeFileSync(outsideFile, configContent);
+      symlinkSync(outsideFile, path.join(root, 'escape.yaml'));
 
-      expect(normalized).toEqual([
+      expect(() => resolveConfigArgs(['escape.yaml'])).toThrow(
+        'must stay inside the current folder',
+      );
+    });
+
+    it('refuses more than one configuration file', () => {
+      expect(() => resolveConfigArgs(['a.yaml', 'b.yaml'])).toThrow(
+        'Pass at most one configuration file to validate.',
+      );
+    });
+  });
+
+  describe('prepareCoderabbitCall', () => {
+    it('passes spaces, Unicode, and literal backslashes directly on POSIX without a shell', () => {
+      const args = [
         'config',
         'validate',
-        'config/coderabbit.yml',
-      ]);
-      expect(commandCall('coderabbit', normalized, 'win32')).toEqual({
+        String.raw`custom config/règles\v3.yaml`,
+      ];
+
+      expect(prepareCoderabbitCall(args, 'linux')).toEqual({
+        args,
+        file: 'coderabbit',
+        shell: false,
+      });
+    });
+
+    it('uses commandCall shell execution on Windows for safe arguments', () => {
+      expect(
+        prepareCoderabbitCall(
+          ['config', 'validate', 'config/coderabbit.yml'],
+          'win32',
+        ),
+      ).toEqual({
         args: [],
         file: 'coderabbit config validate config/coderabbit.yml',
         shell: true,
       });
     });
 
-    it('refuses more than one configuration file', () => {
-      expect(() => resolveConfigArgs(['a.yaml', 'b.yaml'], root)).toThrow(
-        'Pass at most one configuration file to validate.',
-      );
+    it('rejects shell-unsafe characters on Windows', () => {
+      expect(() =>
+        prepareCoderabbitCall(
+          ['config', 'validate', 'custom config.yaml'],
+          'win32',
+        ),
+      ).toThrow('is not safe in a shell');
     });
   });
 
@@ -169,8 +260,12 @@ describe('validate-config-coderabbit', () => {
       writeFileSync(configPath, configContent);
       const runValidator = vi.fn().mockReturnValue(0);
 
-      expect(run({ args: [], root, runValidator })).toBe(0);
-      expect(runValidator).toHaveBeenCalledWith(['config', 'validate'], root);
+      expect(run({ args: [], runValidator })).toBe(0);
+      expect(runValidator).toHaveBeenCalledWith([
+        'config',
+        'validate',
+        CODERABBIT_FILE,
+      ]);
       expect(readFileSync(configPath, 'utf8')).toBe(configContent);
     });
 
@@ -178,11 +273,12 @@ describe('validate-config-coderabbit', () => {
       writeFileSync(path.join(root, 'custom.yaml'), configContent);
       const runValidator = vi.fn().mockReturnValue(0);
 
-      expect(run({ args: ['custom.yaml'], root, runValidator })).toBe(0);
-      expect(runValidator).toHaveBeenCalledWith(
-        ['config', 'validate', 'custom.yaml'],
-        root,
-      );
+      expect(run({ args: ['custom.yaml'], runValidator })).toBe(0);
+      expect(runValidator).toHaveBeenCalledWith([
+        'config',
+        'validate',
+        'custom.yaml',
+      ]);
     });
 
     it('forwards a non-zero exit code and changes nothing', () => {
@@ -190,7 +286,7 @@ describe('validate-config-coderabbit', () => {
       writeFileSync(configPath, configContent);
       const runValidator = vi.fn().mockReturnValue(1);
 
-      expect(run({ args: [], root, runValidator })).toBe(1);
+      expect(run({ args: [], runValidator })).toBe(1);
       expect(readFileSync(configPath, 'utf8')).toBe(configContent);
     });
 
@@ -198,9 +294,7 @@ describe('validate-config-coderabbit', () => {
       writeFileSync(path.join(root, CODERABBIT_FILE), configContent);
       const runValidator = vi.fn().mockReturnValue(0);
 
-      expect(() => run({ args: ['--fix'], root, runValidator })).toThrow(
-        '--fix',
-      );
+      expect(() => run({ args: ['--fix'], runValidator })).toThrow('--fix');
       expect(runValidator).not.toHaveBeenCalled();
     });
   });
@@ -208,7 +302,7 @@ describe('validate-config-coderabbit', () => {
   describe('command line', () => {
     it('asks to install coderabbit when it is missing from PATH', () => {
       writeFileSync(path.join(root, CODERABBIT_FILE), configContent);
-      const { status, stderr } = runCli(root, [], root);
+      const { status, stderr } = runCli([], root);
 
       expect(status).toBe(1);
       expect(stderr).toMatch(/^The command "coderabbit" is not installed/u);
@@ -217,41 +311,81 @@ describe('validate-config-coderabbit', () => {
 
     it('exits with 0 when coderabbit passes and leaves .coderabbit.yaml unchanged', () => {
       const configPath = path.join(root, CODERABBIT_FILE);
-      const argsFile = path.join(tempDir, 'args.txt');
       writeFileSync(configPath, configContent);
-      writeFakeCoderabbit(binDir, 0, argsFile);
+      installFakeCoderabbit(0);
 
-      const { status } = runCli(
-        root,
+      const { status, stdout } = runCli(
         [],
         `${binDir}${path.delimiter}${process.env['PATH'] ?? ''}`,
       );
 
       expect(status).toBe(0);
-      expect(readFileSync(argsFile, 'utf8').trim()).toBe('config validate');
+      expect(stdout.trim()).toBe(
+        'ran coderabbit [config] [validate] [.coderabbit.yaml]',
+      );
       expect(readFileSync(configPath, 'utf8')).toBe(configContent);
     });
+
+    it('passes a custom configuration file on the command line', () => {
+      mkdirSync(path.join(root, 'config'));
+      const configPath = path.join(root, 'config', 'coderabbit.yml');
+      writeFileSync(configPath, configContent);
+      installFakeCoderabbit(0);
+
+      const { status, stdout } = runCli(
+        ['config/coderabbit.yml'],
+        `${binDir}${path.delimiter}${process.env['PATH'] ?? ''}`,
+      );
+
+      expect(status).toBe(0);
+      expect(stdout.trim()).toBe(
+        'ran coderabbit [config] [validate] [config/coderabbit.yml]',
+      );
+      expect(readFileSync(configPath, 'utf8')).toBe(configContent);
+    });
+
+    // Windows uses shell execution via commandCall, which rejects spaces.
+    it.skipIf(process.platform === 'win32')(
+      'passes a POSIX configuration file path containing a space as one argument',
+      () => {
+        const configPath = path.join(root, 'custom config.yaml');
+        writeFileSync(configPath, configContent);
+        installFakeCoderabbit(0);
+
+        const { status, stdout } = runCli(
+          ['custom config.yaml'],
+          `${binDir}${path.delimiter}${process.env['PATH'] ?? ''}`,
+        );
+
+        expect(status).toBe(0);
+        expect(stdout.trim()).toBe(
+          'ran coderabbit [config] [validate] [custom config.yaml]',
+        );
+        expect(readFileSync(configPath, 'utf8')).toBe(configContent);
+      },
+    );
 
     it('exits with 1 when coderabbit fails and leaves .coderabbit.yaml unchanged', () => {
       const configPath = path.join(root, CODERABBIT_FILE);
       writeFileSync(configPath, configContent);
-      writeFakeCoderabbit(binDir, 1);
+      installFakeCoderabbit(1);
 
-      const { status } = runCli(
-        root,
+      const { status, stderr } = runCli(
         [],
         `${binDir}${path.delimiter}${process.env['PATH'] ?? ''}`,
       );
 
       expect(status).toBe(1);
+      expect(stderr).toContain(
+        'The CodeRabbit configuration is not valid. Fix the errors above, then run this script again.',
+      );
       expect(readFileSync(configPath, 'utf8')).toBe(configContent);
     });
 
     it('prints only the single-line error message when .coderabbit.yaml is missing', () => {
-      writeFakeCoderabbit(binDir, 0);
+      installFakeCoderabbit(0);
 
       const { status, stderr } = runCli(
-        root,
         [],
         `${binDir}${path.delimiter}${process.env['PATH'] ?? ''}`,
       );
