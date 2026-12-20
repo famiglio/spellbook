@@ -65,6 +65,24 @@ catalog:
   vitest: ^5.1.2
   yaml: ^2.9.1
 
+catalogs:
+  # Peer ranges that the published packages accept, used as `catalog:peers`.
+  # Keep them as wide as the code supports: `catalog:` above pins the versions
+  # that the tests run against.
+  peers:
+    '@commitlint/cli': ^21.0.0
+    cspell: ^10.0.0
+    czg: ^1.0.0
+    eslint: ^10.0.0
+    # prettier-plugin-sh, a dependency of @famiglio/prettier-config, needs 3.6.
+    prettier: ^3.6.0
+    prettier-plugin-astro: ^1.0.0
+    prettier-plugin-multiline-arrays: ^4.0.0
+    prettier-plugin-nginx: ^2.0.0
+    prettier-plugin-sql: ^0.20.0
+    prettier-plugin-svelte: ^4.0.0
+    prettier-plugin-tailwindcss: ^0.8.0
+
 minimumReleaseAgeExclude:
   # Temporary exclusions for releases published on 2026-12-17. Remove after
   # 2026-12-19 (tracked in #60).

@@ -68,7 +68,7 @@
     "vitest": "catalog:"
   },
   "peerDependencies": {
-    "czg": "catalog:"
+    "czg": "catalog:peers"
   },
   "publishConfig": {
     "access": "public"

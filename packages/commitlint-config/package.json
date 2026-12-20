@@ -75,7 +75,7 @@
     "vitest": "catalog:"
   },
   "peerDependencies": {
-    "@commitlint/cli": "catalog:"
+    "@commitlint/cli": "catalog:peers"
   },
   "publishConfig": {
     "access": "public"

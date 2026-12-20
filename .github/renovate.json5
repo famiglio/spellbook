@@ -66,6 +66,11 @@
       enabled: false,
     },
     {
+      description: 'Keep the peer ranges of catalogs.peers as wide as the code supports: people raise them by hand, when the code needs a newer version.',
+      matchDepTypes: ['pnpm.catalog.peers'],
+      enabled: false,
+    },
+    {
       description: 'Move to a new Node.js major by hand, with pnpm sync:fix:version:node --allow-major, which also changes engines.node.',
       matchManagers: ['nvm'],
       matchUpdateTypes: ['major'],

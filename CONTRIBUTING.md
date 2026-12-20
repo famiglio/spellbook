@@ -208,7 +208,7 @@ When a hook blocks a commit, fix the reported problem, stage the updated files, 
 - **Tests** for new behavior and bug fixes, as [Testing](docs/standards/testing.md) says.
 - **JSDoc comments** on new and changed public exports.
 - **Documentation and skills in the same pull request:** update the package `README.md`, companion skill in `skills/`, and [Architecture](ARCHITECTURE.md) when behavior or structure changes, and add a changeset when users will notice.
-- **Shared dependency versions** kept in the `catalog:` of `pnpm-workspace.yaml` when multiple packages use them.
+- **Shared dependency versions** kept in the `catalog:` of `pnpm-workspace.yaml` when multiple packages use them. A peer of a published package uses `catalog:peers` instead, with the widest range that the code supports.
 
 A maintainer reviews the pull request and merges it with a squash merge. CodeRabbit, an AI reviewer, may comment too: check its suggestions against the code, fix real issues, or explain why a suggestion does not apply.
 
