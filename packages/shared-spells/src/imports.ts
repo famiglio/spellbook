@@ -110,6 +110,7 @@ export const backendMiddlewares = [
   'helmet',
   'morgan',
   'passport',
+  'pino',
   'pino-',
   'redis',
   'winston',
