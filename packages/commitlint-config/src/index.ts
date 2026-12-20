@@ -3,11 +3,22 @@
  * @see {@link https://commitlint.js.org/reference/configuration.html | Commitlint configuration documentation}
  */
 
+import { createRequire } from 'node:module';
+
 import type { UserConfig } from '@commitlint/types';
 import { createWorkspaceScopes } from '@famiglio/shared-spells/workspace-scopes';
 
 import { createPrompt, prompt } from './prompt.js';
 import { createRules, rules } from './rules.js';
+
+/**
+ * Absolute path of `@commitlint/config-conventional`, which this package
+ * extends. Commitlint resolves `extends` from the project, which cannot see
+ * our dependencies with pnpm, so the preset is resolved from here.
+ */
+const CONVENTIONAL_PRESET = createRequire(import.meta.url).resolve(
+  '@commitlint/config-conventional',
+);
 
 /**
  * Options accepted by {@link createConfig}.
@@ -49,7 +60,7 @@ export function createConfig(options: CreateConfigOptions = {}): UserConfig {
   });
 
   return {
-    extends: ['@commitlint/config-conventional'],
+    extends: [CONVENTIONAL_PRESET],
     rules: createRules(workspaceScopes),
     prompt: createPrompt(workspaceScopes),
   };
@@ -60,7 +71,7 @@ export function createConfig(options: CreateConfigOptions = {}): UserConfig {
  * for the workspace of the current working directory.
  */
 export const config: UserConfig = {
-  extends: ['@commitlint/config-conventional'],
+  extends: [CONVENTIONAL_PRESET],
   rules,
   prompt,
 };

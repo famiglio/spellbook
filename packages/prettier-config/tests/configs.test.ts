@@ -4,6 +4,7 @@
  */
 
 import { readFileSync } from 'node:fs';
+import nodePath from 'node:path';
 
 import { afterAll, describe, expect, it } from 'vitest';
 
@@ -22,8 +23,19 @@ import * as entry from '../src/index.js';
 import { mergeConfigs } from '../src/merge.js';
 import { recommendedOverrides } from '../src/overrides.js';
 import { plugins, recommendedPlugins } from '../src/plugins.js';
+import { resolvePlugin } from '../src/resolve-plugin.js';
 import { baseRules } from '../src/rules.js';
 import { createProject, type Project } from './helpers.js';
+
+/**
+ * Returns the paths that the configurations use for some plugins.
+ *
+ * @param names - Package names of the plugins.
+ * @returns The resolved plugins, in the same order.
+ */
+function pathsOf(names: readonly string[]): string[] {
+  return names.map((name) => resolvePlugin(name));
+}
 
 /**
  * Parsed `package.json` of `@famiglio/prettier-config`.
@@ -87,7 +99,7 @@ describe('@famiglio/prettier-config (configs)', () => {
   describe.each(CONFIGS)('$name', ({ name, path, config, plugin }) => {
     it('extends the recommended configuration with one plugin', () => {
       expect(config).toMatchObject(baseRules);
-      expect(config.plugins).toEqual([...recommendedPlugins, plugin]);
+      expect(config.plugins).toEqual(pathsOf([...recommendedPlugins, plugin]));
       expect(config.overrides).toEqual(
         expect.arrayContaining(recommendedOverrides),
       );
@@ -185,7 +197,7 @@ describe('@famiglio/prettier-config (configs)', () => {
   });
 
   it('does not change the recommended configuration', () => {
-    expect(recommended.plugins).toEqual(recommendedPlugins);
+    expect(recommended.plugins).toEqual(pathsOf(recommendedPlugins));
     expect(recommended.overrides).toEqual(recommendedOverrides);
   });
 });
@@ -194,12 +206,20 @@ describe('@famiglio/prettier-config (mergeConfigs)', () => {
   it('lists every plugin once and keeps Tailwind CSS last', () => {
     const merged = mergeConfigs(tailwind, astro, svelte);
 
-    expect(merged.plugins).toEqual([
-      ...recommendedPlugins,
-      plugins.astro,
-      plugins.svelte,
-      plugins.tailwindcss,
-    ]);
+    expect(merged.plugins).toEqual(
+      pathsOf([
+        ...recommendedPlugins,
+        plugins.astro,
+        plugins.svelte,
+        plugins.tailwindcss,
+      ]),
+    );
+  });
+
+  it('keeps Tailwind CSS last when a configuration names it', () => {
+    const merged = mergeConfigs({ plugins: [plugins.tailwindcss] }, astro);
+
+    expect(merged.plugins?.at(-1)).toBe(plugins.tailwindcss);
   });
 
   it('lists every override once, in order', () => {
@@ -258,5 +278,23 @@ describe('@famiglio/prettier-config (mergeConfigs)', () => {
     expect(
       await project.format('<div class="p-4 flex m-2"></div>', 'Page.svelte'),
     ).toBe('<div class="m-2 flex p-4"></div>\n');
+  });
+});
+
+describe('@famiglio/prettier-config (resolvePlugin)', () => {
+  it('gives every configuration absolute plugin paths', () => {
+    const configs = [recommended, ...CONFIGS.map(({ config }) => config)];
+    const configPlugins = configs.flatMap(({ plugins = [] }) => plugins);
+
+    expect(configPlugins.length).toBeGreaterThan(0);
+    for (const plugin of configPlugins) {
+      expect(nodePath.isAbsolute(String(plugin))).toBe(true);
+    }
+  });
+
+  it('keeps the name of a plugin that is not installed', () => {
+    expect(resolvePlugin('prettier-plugin-not-installed')).toBe(
+      'prettier-plugin-not-installed',
+    );
   });
 });

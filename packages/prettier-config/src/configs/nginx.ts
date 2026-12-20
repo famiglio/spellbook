@@ -6,6 +6,7 @@ import type { Config } from 'prettier';
 
 import { mergeConfigs } from '../merge.js';
 import { plugins } from '../plugins.js';
+import { resolvePlugin } from '../resolve-plugin.js';
 import { recommended } from './recommended.js';
 
 /**
@@ -14,7 +15,7 @@ import { recommended } from './recommended.js';
  * this package.
  */
 export const nginx: Config = mergeConfigs(recommended, {
-  plugins: [plugins.nginx],
+  plugins: [resolvePlugin(plugins.nginx)],
 });
 
 export default nginx;

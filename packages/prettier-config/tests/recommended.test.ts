@@ -18,6 +18,7 @@ import { format, resolveConfig } from 'prettier';
 import recommended from '../src/configs/recommended.js';
 import { recommendedOverrides } from '../src/overrides.js';
 import { infraPlugins, recommendedPlugins } from '../src/plugins.js';
+import { resolvePlugin } from '../src/resolve-plugin.js';
 import { baseRules } from '../src/rules.js';
 
 /**
@@ -67,7 +68,9 @@ async function formatWith(source: string, file: string): Promise<string> {
 describe('@famiglio/prettier-config (recommended)', () => {
   it('combines the base rules, plugins and overrides', () => {
     expect(recommended).toMatchObject(baseRules);
-    expect(recommended.plugins).toEqual(recommendedPlugins);
+    expect(recommended.plugins).toEqual(
+      recommendedPlugins.map((plugin) => resolvePlugin(plugin)),
+    );
     expect(recommended.overrides).toEqual(recommendedOverrides);
   });
 
