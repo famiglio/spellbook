@@ -28,7 +28,7 @@ catalog:
   '@eslint/json': ^2.1.2
   '@eslint/markdown': ^9.0.0
   '@eslint/shell': ^0.2.0
-  '@famiglio/rites': ^0.6.0
+  '@famiglio/rites': ^0.8.0
   '@next/eslint-plugin-next': ^16.5.3
   '@prettier/plugin-xml': ^3.4.2
   '@types/node': ^26.6.12
@@ -87,3 +87,6 @@ catalogs:
     prettier-plugin-tailwindcss: ^0.8.0
     # base.json of @famiglio/typescript-config sets erasableSyntaxOnly (5.8).
     typescript: '>=5.8.0'
+
+minimumReleaseAgeExclude:
+  - '@famiglio/rites@0.8.0'

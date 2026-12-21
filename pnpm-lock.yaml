@@ -238,8 +238,8 @@ catalogs:
       specifier: ^0.2.0
       version: 0.2.0
     '@famiglio/rites':
-      specifier: ^0.6.0
-      version: 0.6.0
+      specifier: ^0.8.0
+      version: 0.8.0
     '@next/eslint-plugin-next':
       specifier: ^16.5.3
       version: 16.5.3
@@ -389,7 +389,7 @@ importers:
         version: link:packages/prettier-config
       '@famiglio/rites':
         specifier: 'catalog:'
-        version: 0.6.0
+        version: 0.8.0
       '@famiglio/typescript-config':
         specifier: workspace:*
         version: link:packages/typescript-config
@@ -1607,8 +1607,8 @@ packages:
     resolution: {integrity: sha512-uEOA78d6qBJWQQrhLNcHHIpT0fs0PvTHH0aFO3I7RkHERNIgNk23BExv6xELlrEiUqWbgX1JlzOPxZxywTs3wg==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@famiglio/rites@0.6.0':
-    resolution: {integrity: sha512-y9Sne5fS5MLnk0xI+aNSx5IcpLL/KdoKuXo+y8euK8M4EcVcZ8xve9NjLkXIpFv9CKd0vbGdrr11RPJsP0eV5Q==}
+  '@famiglio/rites@0.8.0':
+    resolution: {integrity: sha512-J4znyW2DnDJMmqMDSdFDpSfBsMfXP19+mC5nLzra0071REcC2PKNy5/IeQjoT0bTorRfmUo+MMWPK1pvRIMHGA==}
     engines: {node: '>=26'}
     hasBin: true
 
@@ -5117,7 +5117,7 @@ snapshots:
       '@eslint/plugin-kit': 0.7.3
       mvdan-sh: 0.10.1
 
-  '@famiglio/rites@0.6.0':
+  '@famiglio/rites@0.8.0':
     dependencies:
       figlet: 1.13.0
       yaml: 2.9.1
