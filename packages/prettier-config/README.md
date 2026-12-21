@@ -140,14 +140,14 @@ The extension uses the `prettier` and the plugins installed in your project, and
 
 ### File overrides
 
-| Files                                        | Options                                                                       |
-| -------------------------------------------- | ----------------------------------------------------------------------------- |
-| `.czrc`                                      | Parsed as JSON.                                                               |
-| `*.jsonc`                                    | No trailing commas.                                                           |
-| `*.toml`                                     | `printWidth: 100`.                                                            |
-| SVG, XML, plist, project files and manifests | Parsed with the XML parser.                                                   |
-| `.editorconfig`                              | Parsed with the INI parser.                                                   |
-| `*.properties`                               | Parsed with the properties parser, which the INI plugin would otherwise take. |
+| Files                                         | Options                                                                       |
+| --------------------------------------------- | ----------------------------------------------------------------------------- |
+| `.czrc`                                       | Parsed as JSON.                                                               |
+| `*.jsonc`, `tsconfig*.json`, `.vscode/*.json` | Parsed as JSONC, with trailing commas.                                        |
+| `*.toml`                                      | `printWidth: 100`.                                                            |
+| SVG, XML, plist, project files and manifests  | Parsed with the XML parser.                                                   |
+| `.editorconfig`                               | Parsed with the INI parser.                                                   |
+| `*.properties`                                | Parsed with the properties parser, which the INI plugin would otherwise take. |
 
 ## License
 
