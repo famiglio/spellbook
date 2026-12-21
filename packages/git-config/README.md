@@ -12,7 +12,7 @@ pnpm add @famiglio/git-config
 
 | File                                       | Description                                                                                |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| [.gitconfig](./.gitconfig)                 | Main Git configuration with aliases, sensible defaults, and platform-specific includes     |
+| [.gitconfig](./.gitconfig)                 | Main Git configuration with aliases and sensible defaults                                  |
 | [.gitconfig-linux](./.gitconfig-linux)     | Linux-specific settings (editor, credential cache)                                         |
 | [.gitconfig-macos](./.gitconfig-macos)     | macOS-specific settings (VS Code editor, Keychain credentials)                             |
 | [.gitconfig-windows](./.gitconfig-windows) | Windows-specific settings (VS Code editor, Git Credential Manager, symlinks)               |
@@ -104,7 +104,7 @@ Git does not share `.git/config`, so every clone runs that command. Add it to th
 - `core.filemode = false` — Ignores executable bit changes across filesystems
 - `core.quotepath = false` — Displays non-ASCII characters without escaping
 
-> Ignore rules are not configured via `core.excludesfile`; copy or merge `.gitignore` into your repository root using the setup commands above (or run `git config --global core.excludesfile <path>` if you want a global ignore file).
+> `.gitconfig` does not set `core.excludesFile`. The [global setup](#as-a-global-git-config) sets it; for a project, copy `.gitignore` instead.
 
 **Pull & Fetch**
 
@@ -150,7 +150,7 @@ Git does not share `.git/config`, so every clone runs that command. Add it to th
 | `last`    | `log -1 HEAD --stat`       | Latest commit with stats               |
 | `lg`      | `log --graph --pretty=...` | Colorized commit graph                 |
 
-**Platform-Specific Includes** (selected at setup time)
+**Platform Files** (`.gitconfig` does not include them: the [global setup](#as-a-global-git-config) adds the one for your system)
 
 - Linux → `.gitconfig-linux`
 - macOS → `.gitconfig-macos`
