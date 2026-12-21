@@ -93,6 +93,7 @@
     "@famiglio/cspell-config": "workspace:*",
     "@famiglio/cz-config": "workspace:*",
     "@famiglio/eslint-plugin": "workspace:*",
+    "@famiglio/git-config": "workspace:*",
     "@famiglio/prettier-config": "workspace:*",
     "@famiglio/rites": "catalog:",
     "@famiglio/typescript-config": "workspace:*",

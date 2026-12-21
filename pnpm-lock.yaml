@@ -384,6 +384,9 @@ importers:
       '@famiglio/eslint-plugin':
         specifier: workspace:*
         version: link:packages/eslint-plugin
+      '@famiglio/git-config':
+        specifier: workspace:*
+        version: link:packages/git-config
       '@famiglio/prettier-config':
         specifier: workspace:*
         version: link:packages/prettier-config
