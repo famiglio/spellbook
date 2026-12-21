@@ -92,15 +92,15 @@ Two layers run tasks across the repository:
 
 The same tools run locally before each commit and in CI on GitHub:
 
-| When        | What runs                                                                                                    | Defined in                                 |
-| ----------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
-| On a commit | Rebuilds `dist/` when needed; ESLint, Prettier, and CSpell check staged files; Commitlint checks the message | `.config/lefthook.yml`                     |
-| On GitHub   | `pnpm build`, `pnpm lint`, `pnpm lint:spelling`, `pnpm lint:types`, `pnpm fmt`, then `pnpm sync:version`     | `.github/workflows/check-code-quality.yml` |
-| On GitHub   | `pnpm build`, then `pnpm test:coverage` (packages)                                                           | `.github/workflows/test-coverage.yml`      |
-| On GitHub   | Commitlint on the pull request title and every commit in the pull request                                    | `.github/workflows/check-pr-title.yml`     |
-| On GitHub   | `actionlint` and `zizmor` on the workflow files                                                              | `.github/workflows/check-workflows.yml`    |
-| On GitHub   | Each `validate:config:*` script (CodeRabbit, Lefthook, and Renovate configs)                                 | `.github/workflows/validate-configs.yml`   |
-| On GitHub   | `pnpm validate:skills` on `skills/**`                                                                        | `.github/workflows/validate-skills.yml`    |
+| When        | What runs                                                                                                         | Defined in                                 |
+| ----------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| On a commit | Rebuilds `dist/` when needed; ESLint, Prettier, and CSpell check staged files; Commitlint checks the message      | `.config/lefthook.yml`                     |
+| On GitHub   | `pnpm build`, `pnpm lint`, `pnpm lint:spelling`, `pnpm lint:types`, `pnpm fmt`, then `pnpm sync:fix` with no diff | `.github/workflows/check-code-quality.yml` |
+| On GitHub   | `pnpm build`, then `pnpm test:coverage` (packages)                                                                | `.github/workflows/test-coverage.yml`      |
+| On GitHub   | Commitlint on the pull request title and every commit in the pull request                                         | `.github/workflows/check-pr-title.yml`     |
+| On GitHub   | `actionlint` and `zizmor` on the workflow files                                                                   | `.github/workflows/check-workflows.yml`    |
+| On GitHub   | Each `validate:config:*` script (CodeRabbit, Lefthook, and Renovate configs)                                      | `.github/workflows/validate-configs.yml`   |
+| On GitHub   | `pnpm validate:skills` on `skills/**`                                                                             | `.github/workflows/validate-skills.yml`    |
 
 Two more workflows make the releases. Every Wednesday, or with `pnpm start:release`, `.github/workflows/release-packages.yml` opens the version pull request when changesets exist. After its merge, the same workflow creates the tag and the GitHub release. The tag starts `.github/workflows/publish-npm.yml`, which packs the packages and, after a maintainer approves the `npm` environment, publishes the same tarballs. [Contributing](CONTRIBUTING.md#release-a-new-version) describes the full release flow.
 
