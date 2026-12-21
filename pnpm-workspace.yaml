@@ -87,11 +87,3 @@ catalogs:
     prettier-plugin-tailwindcss: ^0.8.0
     # base.json of @famiglio/typescript-config sets erasableSyntaxOnly (5.8).
     typescript: '>=5.8.0'
-
-minimumReleaseAgeExclude:
-  # Temporary exclusions for releases published on 2026-12-17. Remove after
-  # 2026-12-19 (tracked in #60).
-  - '@next/eslint-plugin-next@16.5.3'
-  - '@typescript/typescript-*@7.1.2'
-  - eslint-plugin-jsdoc@65.8.6
-  - typescript@7.1.2
