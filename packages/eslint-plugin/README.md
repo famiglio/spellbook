@@ -102,6 +102,21 @@ Then add these settings to `.vscode/settings.json`:
 
 Use either `recommended` or `nextjs`, not both: `nextjs` already includes everything in `recommended`.
 
+### Read `.gitignore` from another folder
+
+`ignores`, which `recommended` and `nextjs` include, reads `.gitignore` from the folder where ESLint starts. When ESLint can start somewhere else, such as in a package of a monorepo or from an editor, add `createIgnores` with the folder of your `.gitignore`:
+
+```ts
+import { defineConfig } from 'eslint/config';
+import famiglio from '@famiglio/eslint-plugin';
+import { createIgnores } from '@famiglio/eslint-plugin/configs/ignores';
+
+export default defineConfig([
+  createIgnores({ cwd: import.meta.dirname }),
+  famiglio.configs.recommended,
+]);
+```
+
 ### What `recommended` enforces
 
 - **JavaScript and TypeScript:** `@eslint/js`, `typescript-eslint` and `eslint-plugin-unicorn` recommended rules. Unused variables and arguments are allowed when they start with `_`.

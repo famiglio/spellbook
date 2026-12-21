@@ -29,7 +29,7 @@ metadata:
    - `famiglio.configs.recommended` for any JavaScript, TypeScript, JSON, `package.json`, Markdown, CSS, or shell project.
    - `famiglio.configs.nextjs` for a Next.js app (`nextjs` already includes `recommended`; never include both).
    - Standalone configs (`javascript`, `json`, `package-json`, `markdown`, `css`, `shell-bash`, `ignores`, `prettier`) are also exposed on `famiglio.configs` and via `@famiglio/eslint-plugin/configs/<name>`.
-   - `ignores` automatically loads `.gitignore` from `process.cwd()` when present alongside the shared ignore list.
+   - `ignores` automatically loads `.gitignore` from `process.cwd()` when present alongside the shared ignore list. If ESLint can start from another folder (a monorepo package or an editor), also add `createIgnores({ cwd: import.meta.dirname })` from `@famiglio/eslint-plugin/configs/ignores` to the root `eslint.config.mjs`.
 
    ```js
    /**

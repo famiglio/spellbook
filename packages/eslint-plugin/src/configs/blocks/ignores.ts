@@ -10,14 +10,32 @@ import { defineConfig, globalIgnores, includeIgnoreFile } from 'eslint/config';
 import { ignores as sharedIgnores } from '@famiglio/shared-spells';
 
 /**
- * Builds the global ignore configuration for a given working directory.
+ * Options accepted by {@link createIgnores}.
+ */
+export interface CreateIgnoresOptions {
+  /**
+   * Folder that holds the `.gitignore` to read. Defaults to `process.cwd()`.
+   */
+  readonly cwd?: string;
+}
+
+/**
+ * Builds the global ignore configuration for a given folder.
  * Includes `<cwd>/.gitignore` when present, followed by the shared ignore list
  * from `@famiglio/shared-spells`.
  *
- * @param cwd - Directory used to resolve `.gitignore`. Defaults to `process.cwd()`.
+ * @param options - Folder of the `.gitignore`.
  * @returns Flat ESLint ignore configuration entries.
+ * @example
+ * ```ts
+ * // eslint.config.mjs, in the folder of the .gitignore
+ * createIgnores({ cwd: import.meta.dirname });
+ * ```
  */
-export function createIgnores(cwd: string = process.cwd()): Linter.Config[] {
+export function createIgnores(
+  options: CreateIgnoresOptions = {},
+): Linter.Config[] {
+  const { cwd = process.cwd() } = options;
   const gitignorePath = path.join(cwd, '.gitignore');
   const entries: Linter.Config[] = [];
 

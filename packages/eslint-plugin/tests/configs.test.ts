@@ -2,15 +2,21 @@
  * @file Tests that lint code samples with the shareable configurations.
  */
 
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { ESLint, type Linter } from 'eslint';
 
-import { createIgnores } from '../src/configs/blocks/ignores.js';
+import { createIgnores } from '../src/configs/ignores.js';
 import { configs } from '../src/configs/index.js';
 import plugin from '../src/index.js';
 
@@ -318,7 +324,7 @@ describe('@famiglio/eslint-plugin (ignores)', () => {
     const root = mkdtempSync(path.join(tmpdir(), 'eslint-ignores-missing-'));
 
     try {
-      const entries = createIgnores(root);
+      const entries = createIgnores({ cwd: root });
       const names = entries.map((entry) => entry.name);
 
       expect(names).toEqual(['famiglio/ignores']);
@@ -332,7 +338,7 @@ describe('@famiglio/eslint-plugin (ignores)', () => {
 
     try {
       writeFileSync(path.join(root, '.gitignore'), 'generated/\n', 'utf8');
-      const entries = createIgnores(root);
+      const entries = createIgnores({ cwd: root });
       const names = entries.map((entry) => entry.name);
 
       expect(names).toEqual(['famiglio/gitignore', 'famiglio/ignores']);
@@ -354,6 +360,44 @@ describe('@famiglio/eslint-plugin (ignores)', () => {
     }
   });
 
+  it('reads the .gitignore of the given folder from a subfolder', async () => {
+    const root = mkdtempSync(path.join(tmpdir(), 'eslint-ignores-subfolder-'));
+    const subfolder = path.join(root, 'packages/app');
+
+    try {
+      mkdirSync(subfolder, { recursive: true });
+      writeFileSync(
+        path.join(root, '.gitignore'),
+        'generated/\n/packages/app/local.js\n',
+        'utf8',
+      );
+      const cwdSpy = vi.spyOn(process, 'cwd').mockReturnValue(subfolder);
+      const byDefault = createIgnores().map(({ name }) => name);
+      const entries = createIgnores({ cwd: root });
+      cwdSpy.mockRestore();
+
+      expect(byDefault).toEqual(['famiglio/ignores']);
+      expect(entries.map(({ name }) => name)).toEqual([
+        'famiglio/gitignore',
+        'famiglio/ignores',
+      ]);
+
+      const eslint = new ESLint({
+        cwd: subfolder,
+        overrideConfigFile: true,
+        overrideConfig: entries,
+      });
+      const isIgnored = (file: string): Promise<boolean> =>
+        eslint.isPathIgnored(path.join(subfolder, file));
+
+      expect(await isIgnored('generated/output.js')).toBe(true);
+      expect(await isIgnored('local.js')).toBe(true);
+      expect(await isIgnored('src/index.js')).toBe(false);
+    } finally {
+      rmSync(root, { force: true, recursive: true });
+    }
+  });
+
   it.each([
     ['src/env/index.js', false],
     ['src/build/index.js', false],
@@ -368,7 +412,7 @@ describe('@famiglio/eslint-plugin (ignores)', () => {
       const eslint = new ESLint({
         cwd: root,
         overrideConfigFile: true,
-        overrideConfig: createIgnores(root),
+        overrideConfig: createIgnores({ cwd: root }),
       });
 
       expect(await eslint.isPathIgnored(path.join(root, file))).toBe(ignored);
