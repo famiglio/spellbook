@@ -1,5 +1,7 @@
 # Famiglio Spellbook
 
+![The word spellbook, drawn as a shelf of books that ends in an open spellbook.](assets/banner.svg)
+
 > Shared developer configurations, plugins, and utilities for Famiglio projects.
 
 ## What spellbook is

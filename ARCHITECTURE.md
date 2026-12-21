@@ -71,6 +71,7 @@ Two layers run tasks across the repository:
 | `CODE_OF_CONDUCT.md`, `SECURITY.md`, `LICENSE` | Community code of conduct, private vulnerability policy, and MIT license                                                     |
 | `packages/`                                    | The nine published `@famiglio/*` workspace packages                                                                          |
 | `skills/`                                      | The nine companion agent skills and their [overview](skills/README.md)                                                       |
+| `assets/`                                      | The logo, as SVG and PNG, and the banner of the `README.md`                                                                  |
 | `docs/standards/`                              | Adopted Famiglio standards from `famiglio/rede`                                                                              |
 | `.github/workflows/`                           | CI check workflows, and the release and publish workflows                                                                    |
 | `.github/ISSUE_TEMPLATE/`                      | Plan, task, bug report, and feature request issue forms; the pull request template sits beside this folder                   |
