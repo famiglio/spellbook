@@ -1,5 +1,39 @@
 # @famiglio/eslint-plugin
 
+## 6.0.0
+
+### Major Changes
+
+- [#99](https://github.com/famiglio/spellbook/pull/99) [`28da378`](https://github.com/famiglio/spellbook/commit/28da378f51a2449a7edf7d90de45a8aa2a034d58) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Check the files that people write. The shared ignores now have only files that tools generate or download, so ESLint, CSpell and Prettier also check:
+  
+  - the instructions and settings of AI agents, such as `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/instructions/`, `.claude/`, `.cursor/` and `.agents/`. Installed skills (`.agents/skills/`) and plugins are still ignored;
+  - changesets, but not the `README.md` and `config.json` of `.changeset/`;
+  - `.vscode/`, `.devcontainer/`, `.docker/`, `.editorconfig`, `.babelrc` and the Prettier configuration files;
+  - `.d.ts` files outside the build outputs, except `next-env.d.ts` and `worker-configuration.d.ts`;
+  - `.cargo/config.toml`, `go.work`, and Handlebars and Mustache templates.
+  
+  `@famiglio/eslint-plugin` reads Dev Container files as JSON with comments. `@famiglio/prettier-config/prettierignore` no longer exports `prettierExceptions`, because no pattern needs an exception: copy `.prettierignore` again.
+  
+  The tools can report new problems in these files. To skip one again, add it to the ignores of your project.
+
+- [#89](https://github.com/famiglio/spellbook/pull/89) [`838f175`](https://github.com/famiglio/spellbook/commit/838f1756f146a02bc05b5e1242b1104c70451611) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Require Node.js 26 or later. Every package now declares `engines.node: ">=26"`, so the package manager warns on an older Node.js at install time, instead of the configurations failing later when a tool loads them. Upgrade Node.js to 26 before you update.
+
+### Patch Changes
+
+- [#83](https://github.com/famiglio/spellbook/pull/83) [`a71b758`](https://github.com/famiglio/spellbook/commit/a71b75894a15abb6b7ba8a7ecd70f8cadd8d3ce0) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Sort imports into the right groups. A name in an import group now matches only that package and its subpaths: `fs` matches `fs` and `fs/promises`, but no longer `fs-extra`, and `react` no longer matches `react-hook-form`. Type imports stay in the group of their package. Names that end with `-`, `/` or `:`, such as `expo-`, `@/` or `node:`, still match every import that starts with them.
+  
+  The `backendMiddlewares` group of `@famiglio/shared-spells` now has `pino` too, next to `pino-`.
+  
+  Packages that only started with a listed name, such as `fs-extra`, `netlify` or `react-hook-form`, move to the third-party group. Run `eslint --fix` once to sort the imports again.
+
+- [#86](https://github.com/famiglio/spellbook/pull/86) [`3f0a2af`](https://github.com/famiglio/spellbook/commit/3f0a2af2d4027ca77772302d80cb95bb5a7a323c) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Declare `prettier` (3.7 or later) as a peer dependency. Every configuration runs Prettier through `eslint-plugin-prettier`, which needs it, but the plugin did not say so, and the install command in the README left it out. A project that followed the README failed when ESLint loaded the `prettier/prettier` rule. Install it with `pnpm add -D prettier`.
+
+- [#94](https://github.com/famiglio/spellbook/pull/94) [`66738a0`](https://github.com/famiglio/spellbook/commit/66738a02f909f94e4d7d26e495bdcae9cde4687a) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Stop reporting valid shell scripts as errors. In a project without a Prettier plugin for shell scripts, `prettier/prettier` read `.sh` and `.bash` files as JavaScript and failed with `Parsing error: Missing semicolon`. The rule is now off for these files, and `@eslint/shell` still lints them. If you use `@famiglio/prettier-config`, check the format of your scripts with `prettier --check`, because ESLint no longer does.
+
+- [#85](https://github.com/famiglio/spellbook/pull/85) [`4fb4700`](https://github.com/famiglio/spellbook/commit/4fb47005ebddf69f2b5b1e57fc68a486961a5fef) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Accept every version of a peer that the packages support, instead of the version that the repository tests with. For example, `@famiglio/prettier-config` asked for exactly `prettier` 3.10.3, and now accepts `^3.7.0`. The others accept `eslint` `^10.4.0`, `cspell` `^10.0.0`, `czg` `^1.3.9` and `@commitlint/cli` `^21.0.0`. Projects on another version no longer get peer warnings, or errors with `strict-peer-dependencies`.
+- Updated dependencies [[`a71b758`](https://github.com/famiglio/spellbook/commit/a71b75894a15abb6b7ba8a7ecd70f8cadd8d3ce0), [`28da378`](https://github.com/famiglio/spellbook/commit/28da378f51a2449a7edf7d90de45a8aa2a034d58), [`f1878df`](https://github.com/famiglio/spellbook/commit/f1878df930f1074e59149afb94381722f8edf243), [`40830d2`](https://github.com/famiglio/spellbook/commit/40830d273360ed2ee3f8fdc2fa37b2a8815ed576), [`838f175`](https://github.com/famiglio/spellbook/commit/838f1756f146a02bc05b5e1242b1104c70451611), [`4cb5875`](https://github.com/famiglio/spellbook/commit/4cb587515b276014a810b040b16dcc915ef9bcc9)]:
+  - @famiglio/shared-spells@6.0.0
+
 ## 5.2.0
 
 ### Minor Changes

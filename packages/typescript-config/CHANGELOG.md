@@ -1,5 +1,15 @@
 # @famiglio/typescript-config
 
+## 6.0.0
+
+### Major Changes
+
+- [#89](https://github.com/famiglio/spellbook/pull/89) [`838f175`](https://github.com/famiglio/spellbook/commit/838f1756f146a02bc05b5e1242b1104c70451611) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Require Node.js 26 or later. Every package now declares `engines.node: ">=26"`, so the package manager warns on an older Node.js at install time, instead of the configurations failing later when a tool loads them. Upgrade Node.js to 26 before you update.
+
+### Patch Changes
+
+- [#87](https://github.com/famiglio/spellbook/pull/87) [`56d78cd`](https://github.com/famiglio/spellbook/commit/56d78cd55482f61f34a4d59fabbc84b222123d9f) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Declare the real minimum TypeScript version: 5.8. Every preset extends `base.json`, which turns on `erasableSyntaxOnly`, an option of TypeScript 5.8, so on 5.5 to 5.7 `tsc` stopped with an unknown compiler option, while the README said 5.5. `typescript` is now an optional peer (`>=5.8.0`), so the package manager warns about an older version, and a project on `@typescript/native` alone gets no warning.
+
 ## 5.2.0
 
 No changes in this release.
