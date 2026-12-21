@@ -44,6 +44,5 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Build packages since the workspace relies on them directly
       - name: Validate Skills
         run: pnpm validate:skills
