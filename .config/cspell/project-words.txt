@@ -16,6 +16,7 @@ golangci
 govulncheck
 jimeh
 joshbolduc
+jsxs
 mrmlnc
 netrwhist
 nolint

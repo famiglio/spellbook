@@ -23,6 +23,13 @@ export default defineConfig([
   famiglio.configs.recommended,
 
   {
+    // Turborepo writes a block with its own title at the top of this file, and
+    // writes it again when someone changes it.
+    files: ['AGENTS.md'],
+    rules: { 'markdown/no-multiple-h1': 'off' },
+  },
+
+  {
     // The VS Code templates of ide-config allow comments, as in .vscode/.
     files: [
       '**/tsconfig*.json',

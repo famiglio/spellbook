@@ -14,7 +14,8 @@ import prettier from './prettier.js';
  * JSON flat ESLint configuration.
  * Applies the `@eslint/json` recommended rules with the right language per
  * file: `json/json` for `*.json`, `json/jsonc` for `*.jsonc`, `tsconfig*.json`
- * and `.vscode/*.json` (which allow comments), and `json/json5` for `*.json5`.
+ *, `.vscode/*.json`
+ * and Dev Container files (which allow comments), and `json/json5` for `*.json5`.
  */
 export const json: Linter.Config[] = defineConfig([
   ignores,

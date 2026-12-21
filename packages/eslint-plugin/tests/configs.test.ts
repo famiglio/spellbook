@@ -401,6 +401,12 @@ describe('@famiglio/eslint-plugin (ignores)', () => {
     ['.venv/lib/site.js', true],
     ['node_modules/pkg/index.js', true],
     ['vendor/github.com/pkg/index.js', true],
+    ['AGENTS.md', false],
+    ['.changeset/new-rule.md', false],
+    ['.changeset/README.md', true],
+    ['.agents/skills/deploy/SKILL.md', true],
+    ['.vscode/settings.json', false],
+    ['src/env.d.ts', false],
   ])('decides that %s is ignored: %s', async (file, ignored) => {
     const root = mkdtempSync(path.join(tmpdir(), 'eslint-ignores-folders-'));
 
@@ -408,7 +414,11 @@ describe('@famiglio/eslint-plugin (ignores)', () => {
       const eslint = new ESLint({
         cwd: root,
         overrideConfigFile: true,
-        overrideConfig: createIgnores(root),
+        // ESLint also ignores the files that no entry matches.
+        overrideConfig: [
+          ...createIgnores(root),
+          { files: ['**/*.{js,json,md,ts}'] },
+        ],
       });
 
       expect(await eslint.isPathIgnored(path.join(root, file))).toBe(ignored);

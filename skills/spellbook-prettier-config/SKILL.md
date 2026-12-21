@@ -52,7 +52,7 @@ metadata:
 
    Keep `printWidth`, `tabWidth`, and `endOfLine` unless the user asks to change them, because `@famiglio/ide-config` uses the same values. Format Prisma schemas with `prisma format` rather than a Prettier plugin.
 
-5. Create `.prettierignore` from `@famiglio/prettier-config` if it does not exist, or ask before replacing an existing file (or compare and merge missing patterns by hand), then add project-specific ignore patterns before the final `!` negation lines:
+5. Create `.prettierignore` from `@famiglio/prettier-config` if it does not exist, or ask before replacing an existing file (or compare and merge missing patterns by hand), then add project-specific ignore patterns at the end:
 
    ```sh
    cp node_modules/@famiglio/prettier-config/assets/.prettierignore .prettierignore

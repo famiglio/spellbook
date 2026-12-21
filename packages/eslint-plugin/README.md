@@ -103,18 +103,18 @@ Then add these settings to `.vscode/settings.json`:
 
 ## Configurations
 
-| Name           | Files                           | Description                                                                                          |
-| -------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `recommended`  | All supported files             | Combines ignores, JavaScript/TypeScript, JSON, `package.json`, Markdown, CSS, shell, and Prettier.   |
-| `nextjs`       | All supported files             | Everything in `recommended`, plus React, React Hooks and Next.js Core Web Vitals rules.              |
-| `javascript`   | `*.{js,jsx,mjs,cjs,ts,tsx,...}` | ESLint, `typescript-eslint`, `unicorn`, `jsdoc` and `simple-import-sort` rules.                      |
-| `json`         | `*.json`, `*.jsonc`, `*.json5`  | `@eslint/json` rules. `tsconfig*.json` files are parsed as JSON with comments.                       |
-| `package-json` | `**/package.json`               | `eslint-plugin-node-dependencies` checks for valid semver, duplicate dependencies and engine ranges. |
-| `markdown`     | `*.md`                          | `@eslint/markdown` rules.                                                                            |
-| `css`          | `*.css`                         | `@eslint/css` rules.                                                                                 |
-| `shell-bash`   | `*.sh`, `*.bash`                | `@eslint/shell` rules.                                                                               |
-| `ignores`      | Global ignores                  | Includes `.gitignore` from `process.cwd()` (when present) and the shared ignore list.                |
-| `prettier`     | Formatting                      | Runs `eslint-plugin-prettier/recommended` last to disable conflicting rules and enforce Prettier.    |
+| Name           | Files                           | Description                                                                                                        |
+| -------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `recommended`  | All supported files             | Combines ignores, JavaScript/TypeScript, JSON, `package.json`, Markdown, CSS, shell, and Prettier.                 |
+| `nextjs`       | All supported files             | Everything in `recommended`, plus React, React Hooks and Next.js Core Web Vitals rules.                            |
+| `javascript`   | `*.{js,jsx,mjs,cjs,ts,tsx,...}` | ESLint, `typescript-eslint`, `unicorn`, `jsdoc` and `simple-import-sort` rules.                                    |
+| `json`         | `*.json`, `*.jsonc`, `*.json5`  | `@eslint/json` rules. `tsconfig*.json`, `.vscode/*.json` and Dev Container files are parsed as JSON with comments. |
+| `package-json` | `**/package.json`               | `eslint-plugin-node-dependencies` checks for valid semver, duplicate dependencies and engine ranges.               |
+| `markdown`     | `*.md`                          | `@eslint/markdown` rules.                                                                                          |
+| `css`          | `*.css`                         | `@eslint/css` rules.                                                                                               |
+| `shell-bash`   | `*.sh`, `*.bash`                | `@eslint/shell` rules.                                                                                             |
+| `ignores`      | Global ignores                  | Includes `.gitignore` from `process.cwd()` (when present) and the shared ignore list.                              |
+| `prettier`     | Formatting                      | Runs `eslint-plugin-prettier/recommended` last to disable conflicting rules and enforce Prettier.                  |
 
 Use either `recommended` or `nextjs`, not both: `nextjs` already includes everything in `recommended`.
 
@@ -152,7 +152,7 @@ export default defineConfig([
 - **File names:** kebab-case (`__tests__` is allowed). The `nextjs` config also allows dynamic route segments such as `[slug].ts`.
 - **Dependencies:** `eslint-plugin-node-dependencies` checks `package.json` for valid semver ranges, duplicate dependencies and supported Node.js engines alongside strict `@eslint/json` rules.
 - **Formatting:** `eslint-plugin-prettier` runs Prettier as a rule and turns off the rules that conflict with it. It is applied once at the end. It skips shell scripts, which Prettier can read only with a plugin: to check their format, run `prettier --check` with a configuration that has one, such as [`@famiglio/prettier-config`](https://github.com/famiglio/spellbook/tree/main/packages/prettier-config).
-- **Ignores:** `.gitignore` in the current working directory (when present) plus the shared ignore list are skipped. The list has build outputs, caches and lock files, and also the files of AI agents (such as `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and `.github/instructions/`), `.changeset/`, `.vscode/` and other tool folders. See [every group of the list](https://github.com/famiglio/spellbook/tree/main/packages/shared-spells#ignores).
+- **Ignores:** `.gitignore` in the current working directory (when present) plus the shared ignore list are skipped. The list has only files that tools generate or download, such as build outputs, caches, lock files and `.agents/skills/`. Files that people write are checked, also `AGENTS.md`, `.changeset/*.md` and `.vscode/settings.json`. See [every group of the list](https://github.com/famiglio/spellbook/tree/main/packages/shared-spells#ignores).
 
 ## License
 

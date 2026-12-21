@@ -32,21 +32,21 @@ import { COMMIT_TYPES } from '@famiglio/shared-spells/commit-types';
 
 ## Ignores
 
-Glob patterns for files that linters and formatters should skip, grouped by ecosystem:
+Glob patterns for files that linters and formatters should skip, because tools generate or download them. Files that people or agents write, such as `AGENTS.md`, `.vscode/settings.json` or a changeset, are not in the list. The patterns are grouped by ecosystem:
 
-| Key          | Contents                                                                                        |
-| ------------ | ----------------------------------------------------------------------------------------------- |
-| `core`       | Build junk, generated changelogs and temporary caches.                                          |
-| `node`       | Node.js, JavaScript and TypeScript build outputs and caches.                                    |
-| `lockFiles`  | npm, pnpm, Yarn and Bun lock files.                                                             |
-| `rust`       | Rust build outputs and `Cargo.lock`.                                                            |
-| `go`         | Go build outputs, vendor folders and dependency files.                                          |
-| `python`     | Python caches, bytecode and virtual environments.                                               |
-| `aiAgents`   | AI coding agent configurations, instruction files and the `skills-lock.json` of the skills CLI. |
-| `toolchains` | IDE folders, toolchains and system dotfiles.                                                    |
-| `windows`    | Windows and WSL metadata files.                                                                 |
-| `misc`       | Other project artifacts and template files.                                                     |
-| `all`        | Every pattern above.                                                                            |
+| Key          | Contents                                                                        |
+| ------------ | ------------------------------------------------------------------------------- |
+| `core`       | Build junk, generated changelogs and temporary caches.                          |
+| `node`       | Node.js, JavaScript and TypeScript build outputs, generated types and caches.   |
+| `lockFiles`  | npm, pnpm, Yarn and Bun lock files.                                             |
+| `rust`       | Rust build outputs, downloaded crates and `Cargo.lock`.                         |
+| `go`         | Go build outputs, vendor folders and checksum files.                            |
+| `python`     | Python caches, bytecode and virtual environments.                               |
+| `aiAgents`   | Installed skills and plugins, chat histories, worktrees and `skills-lock.json`. |
+| `toolchains` | Files that version control, IDEs, Changesets and other tools generate.          |
+| `windows`    | Windows and WSL metadata files.                                                 |
+| `misc`       | Other generated project artifacts.                                              |
+| `all`        | Every pattern above.                                                            |
 
 ```ts
 import { defineConfig, globalIgnores } from 'eslint/config';
