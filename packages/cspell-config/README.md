@@ -109,7 +109,7 @@ Then add these settings to `.vscode/settings.json`:
   - Other: `fonts`, `fileTypes`, `npm`.
 - **Custom words:** a curated list of tool names and technical terms that the dictionaries miss.
 - **Dotfiles:** files and folders that start with `.` are checked too.
-- **Ignores:** build outputs, caches, lock files and tool folders from [`@famiglio/shared-spells`](https://github.com/famiglio/spellbook/tree/main/packages/shared-spells) are skipped, and so are the files that Git ignores (`useGitignore`).
+- **Ignores:** the shared ignore list and the files that Git ignores (`useGitignore`) are skipped. The list has build outputs, caches and lock files, and also the files of AI agents (such as `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and `.github/instructions/`), `.changeset/`, `.vscode/` and other tool folders. See [every group of the list](https://github.com/famiglio/spellbook/tree/main/packages/shared-spells#ignores).
 
 ## License
 

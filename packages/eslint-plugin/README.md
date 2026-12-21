@@ -25,6 +25,10 @@ pnpm add -D typescript@npm:@typescript/typescript6 @typescript/native@npm:typesc
 Create `eslint.config.ts` (or `eslint.config.mjs`) in the project root:
 
 ```ts
+/**
+ * @file ESLint configuration of the project.
+ */
+
 import { defineConfig } from 'eslint/config';
 import famiglio from '@famiglio/eslint-plugin';
 
@@ -34,6 +38,10 @@ export default defineConfig([famiglio.configs.recommended]);
 For a Next.js application, use `nextjs` instead of `recommended`:
 
 ```ts
+/**
+ * @file ESLint configuration of the project.
+ */
+
 import { defineConfig } from 'eslint/config';
 import famiglio from '@famiglio/eslint-plugin';
 
@@ -100,7 +108,7 @@ Then add these settings to `.vscode/settings.json`:
 | `recommended`  | All supported files             | Combines ignores, JavaScript/TypeScript, JSON, `package.json`, Markdown, CSS, shell, and Prettier.   |
 | `nextjs`       | All supported files             | Everything in `recommended`, plus React, React Hooks and Next.js Core Web Vitals rules.              |
 | `javascript`   | `*.{js,jsx,mjs,cjs,ts,tsx,...}` | ESLint, `typescript-eslint`, `unicorn`, `jsdoc` and `simple-import-sort` rules.                      |
-| `json`         | `*.json`, `*.jsonc`, `*.json5`  | `@eslint/json` rules. `tsconfig*.json` and `.vscode/*.json` are parsed as JSON with comments.        |
+| `json`         | `*.json`, `*.jsonc`, `*.json5`  | `@eslint/json` rules. `tsconfig*.json` files are parsed as JSON with comments.                       |
 | `package-json` | `**/package.json`               | `eslint-plugin-node-dependencies` checks for valid semver, duplicate dependencies and engine ranges. |
 | `markdown`     | `*.md`                          | `@eslint/markdown` rules.                                                                            |
 | `css`          | `*.css`                         | `@eslint/css` rules.                                                                                 |
@@ -115,6 +123,10 @@ Use either `recommended` or `nextjs`, not both: `nextjs` already includes everyt
 `ignores`, which `recommended` and `nextjs` include, reads `.gitignore` from the folder where ESLint starts. When ESLint can start somewhere else, such as in a package of a monorepo or from an editor, add the `.gitignore` next to your configuration with `includeIgnoreFile` from ESLint:
 
 ```js
+/**
+ * @file ESLint configuration of the project.
+ */
+
 import path from 'node:path';
 
 import { defineConfig, includeIgnoreFile } from 'eslint/config';
@@ -135,11 +147,12 @@ export default defineConfig([
 
 - **JavaScript and TypeScript:** `@eslint/js`, `typescript-eslint` and `eslint-plugin-unicorn` recommended rules. Unused variables and arguments are allowed when they start with `_`.
 - **Imports:** sorted and grouped with `eslint-plugin-simple-import-sort`, using the import groups from [`@famiglio/shared-spells`](https://github.com/famiglio/spellbook/tree/main/packages/shared-spells): built-in modules, frameworks, third-party packages, monorepo packages, then assets, styles and relative imports.
+- **File comment:** every `.js`, `.mjs`, `.cjs`, `.ts`, `.mts` and `.cts` file must start with a `/** @file … */` comment that says what the file is for. A missing one is an **error**, also in `eslint.config.*`. `.jsx` and `.tsx` files do not need it.
 - **JSDoc:** `eslint-plugin-jsdoc` TypeScript-flavored rules. Functions, methods and classes must have a JSDoc comment with a description (reported as warnings).
 - **File names:** kebab-case (`__tests__` is allowed). The `nextjs` config also allows dynamic route segments such as `[slug].ts`.
 - **Dependencies:** `eslint-plugin-node-dependencies` checks `package.json` for valid semver ranges, duplicate dependencies and supported Node.js engines alongside strict `@eslint/json` rules.
 - **Formatting:** `eslint-plugin-prettier` runs Prettier as a rule and turns off the rules that conflict with it. It is applied once at the end. It skips shell scripts, which Prettier can read only with a plugin: to check their format, run `prettier --check` with a configuration that has one, such as [`@famiglio/prettier-config`](https://github.com/famiglio/spellbook/tree/main/packages/prettier-config).
-- **Ignores:** `.gitignore` in the current working directory (when present) plus build outputs, caches, lock files and tool folders from the shared ignore list are skipped.
+- **Ignores:** `.gitignore` in the current working directory (when present) plus the shared ignore list are skipped. The list has build outputs, caches and lock files, and also the files of AI agents (such as `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and `.github/instructions/`), `.changeset/`, `.vscode/` and other tool folders. See [every group of the list](https://github.com/famiglio/spellbook/tree/main/packages/shared-spells#ignores).
 
 ## License
 
