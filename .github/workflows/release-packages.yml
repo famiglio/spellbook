@@ -22,6 +22,12 @@ on:
 permissions:
   contents: read
 
+# This group never cancels a run. The jobs that write have their own, so that two
+# runs never write the same branch or tag.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.run_id }}
+  cancel-in-progress: false
+
 env:
   # The Git hooks are not needed in CI.
   LEFTHOOK: 0
@@ -33,7 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      pull-requests: read
+      pull-requests: read # To look for the open version pull request.
     outputs:
       open: ${{ steps.find.outputs.open }}
     steps:

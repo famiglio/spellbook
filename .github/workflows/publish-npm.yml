@@ -79,8 +79,7 @@ jobs:
       url: https://www.npmjs.com/org/famiglio
     permissions:
       contents: read
-      # npm trusts this workflow, so there is no token to store.
-      id-token: write
+      id-token: write # npm trusts this workflow, so there is no token to store.
 
     steps:
       - name: Checkout repository
