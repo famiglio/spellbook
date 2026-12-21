@@ -105,7 +105,7 @@ The same tools run locally before each commit and in CI on GitHub:
 | On GitHub   | Each `validate:config:*` script (CodeRabbit, Lefthook, and Renovate configs)                                 | `.github/workflows/validate-configs.yml`   |
 | On GitHub   | `pnpm validate:skills` on `skills/**`                                                                        | `.github/workflows/validate-skills.yml`    |
 
-Two more workflows make the releases. Every Wednesday, or with `pnpm start:release`, `.github/workflows/release-packages.yml` opens the version pull request when changesets exist. After its merge, the same workflow creates the tag and the GitHub release. The tag starts `.github/workflows/publish-npm.yml`, which publishes the packages after a maintainer approves the `npm` environment. [Contributing](CONTRIBUTING.md#release-a-new-version) describes the full release flow.
+Two more workflows make the releases. Every Wednesday, or with `pnpm start:release`, `.github/workflows/release-packages.yml` opens the version pull request when changesets exist. After its merge, the same workflow creates the tag and the GitHub release. The tag starts `.github/workflows/publish-npm.yml`, which packs the packages and, after a maintainer approves the `npm` environment, publishes the same tarballs. [Contributing](CONTRIBUTING.md#release-a-new-version) describes the full release flow.
 
 - **ESLint** checks JavaScript, TypeScript, JSON, Markdown, CSS, and shell files, and reports Prettier mismatches.
 - **Prettier** formats those files and additional formats such as YAML, TOML, XML, INI, and `.properties`.

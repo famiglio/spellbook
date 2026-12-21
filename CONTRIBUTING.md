@@ -115,7 +115,7 @@ Two workflows make each release, and a person approves it:
 1. Every Wednesday at 4:00, Italian time, `release-packages.yml` opens the `chore(release): ♻️ version packages` pull request with the new version and the changelogs, if `main` has changesets. GitHub can start it later. While the pull request is open, each push to `main` updates it. To have it on another day, [start the release by hand](#start-a-release-by-hand).
 2. Review the versions and the changelogs, then merge the pull request.
 3. After the merge, the **Tag and release** job creates the `v<version>` tag and the GitHub release. If it fails, run it again.
-4. The tag starts `publish-npm.yml`. Read the files of the packages in its **Check the packages** job, then approve the **Publish to npm** job. It publishes every package with its provenance: stable versions to `latest`, and prereleases (such as `6.0.0-alpha.1`) to `next`. If it fails halfway, run the job again: it publishes only the missing packages.
+4. The tag starts `publish-npm.yml`. Its **Check the packages** job packs every package, and lists the files and the checksum of each tarball. Read that list, then approve the **Publish to npm** job. It publishes those same tarballs, without another build, with their provenance: stable versions to `latest`, and prereleases (such as `6.0.0-alpha.1`) to `next`. If it fails halfway, run only that job again: it publishes only the missing packages. To compare a published version with the list, run `npm view <name>@<version> dist.integrity`.
 
 The first workflow needs a `release` environment on GitHub, which only `main` can use, with the client ID of the `famiglio-herald` app in the variable `RELEASE_APP_CLIENT_ID` and its private key in the secret `RELEASE_APP_PRIVATE_KEY`.
 
