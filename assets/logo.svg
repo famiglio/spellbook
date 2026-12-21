@@ -1,0 +1,24 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 512 512"
+  role="img"
+  aria-labelledby="title"
+>
+  <title id="title">spellbook</title>
+  <rect width="512" height="512" rx="112" fill="#231a45" />
+  <path
+    d="M256 252C222 222 156 214 88 220V384C156 378 222 386 256 416C290 386 356 378 424 384V220C356 214 290 222 256 252V416"
+    fill="none"
+    stroke="#ece6f7"
+    stroke-width="44"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M256 80V176M214.4 104L297.6 152M297.6 104L214.4 152"
+    fill="none"
+    stroke="#ffb52e"
+    stroke-width="30"
+    stroke-linecap="round"
+  />
+</svg>

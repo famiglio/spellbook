@@ -1,0 +1,69 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 1280 320"
+  role="img"
+  aria-labelledby="title"
+>
+  <title id="title">spellbook</title>
+  <rect width="1280" height="320" rx="24" fill="#231a45" />
+  <g transform="translate(0 12)">
+    <g
+      fill="none"
+      stroke="#ece6f7"
+      stroke-width="24"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      transform="translate(84 146) scale(0.68)"
+    >
+      <path d="M0 96H44A24 24 0 0 0 44 48H24A24 24 0 0 1 24 0H64" />
+      <path
+        d="M0 0V144M0 48A48 48 0 1 0 96 48A48 48 0 1 0 0 48"
+        transform="translate(112)"
+      />
+      <path d="M0 48H96A48 48 0 1 0 81.9 81.9" transform="translate(246)" />
+      <path d="M0 96V-60" transform="translate(390)" />
+      <path d="M0 96V-60" transform="translate(438)" />
+      <path
+        d="M0 96V-60M0 48A48 48 0 1 0 96 48A48 48 0 1 0 0 48"
+        transform="translate(486)"
+      />
+      <path
+        d="M96 48A48 48 0 1 0 0 48A48 48 0 1 0 96 48"
+        transform="translate(620)"
+      />
+      <path
+        d="M96 48A48 48 0 1 0 0 48A48 48 0 1 0 96 48"
+        transform="translate(754)"
+      />
+      <path d="M0 96V-60M64 0L0 60" transform="translate(898)" />
+    </g>
+    <g
+      fill="none"
+      stroke="#ece6f7"
+      stroke-width="16.32"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path
+        d="M714 168L737 199.4A24 24 0 0 0 757 211.3H996C1034 208 1077 212.5 1096 229.3C1115 212.5 1158 208 1196 211.3V119.3C1158 116 1115 120.5 1096 137.3C1077 120.5 1034 116 996 119.3V211.3M1096 137.3V229.3"
+      />
+    </g>
+    <g fill="#ece6f7">
+      <path d="M800 127.3H828V211.3H800Z" />
+      <path d="M834 101.3H858V211.3H834Z" />
+      <path d="M864 115.3H892V211.3H864Z" />
+      <path d="M918 119.3H944V211.3H918Z" transform="rotate(-15 918 211.3)" />
+    </g>
+    <g fill="none" stroke="#231a45" stroke-width="7">
+      <path d="M800 146.3H828M834 122.3H858M834 136.3H858M864 180.3H892" />
+      <path d="M918 140.3H944" transform="rotate(-15 918 211.3)" />
+    </g>
+    <path
+      d="M1096 45V97M1073.5 58L1118.5 84M1118.5 58L1073.5 84"
+      fill="none"
+      stroke="#ffb52e"
+      stroke-width="16"
+      stroke-linecap="round"
+    />
+  </g>
+</svg>
