@@ -11,8 +11,8 @@ import prettier from './prettier.js';
 
 /**
  * Shell (Bash) flat ESLint configuration.
- * Lints `.sh` and `.bash` files with the `@eslint/shell` recommended
- * rules and formats them through Prettier.
+ * Lints `.sh` and `.bash` files with the `@eslint/shell` recommended rules.
+ * Prettier does not check their format through ESLint.
  */
 export const shellBash: Linter.Config[] = defineConfig([
   ignores,
