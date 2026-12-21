@@ -103,7 +103,10 @@ describe('@famiglio/eslint-plugin (plugin)', () => {
       expect(names.filter((name) => name === 'famiglio/prettier')).toHaveLength(
         1,
       );
-      expect(names.at(-1)).toBe('famiglio/prettier');
+      expect(names.slice(-2)).toEqual([
+        'famiglio/prettier',
+        'famiglio/prettier-shell',
+      ]);
     }
   });
 });
@@ -291,6 +294,43 @@ describe('@famiglio/eslint-plugin (standalone configs)', () => {
       ),
     ).toEqual([]);
   });
+
+  it.each(['recommended', 'nextjs', 'shell-bash'] as const)(
+    'lints shell scripts with %s when Prettier has no shell plugin',
+    async (name) => {
+      // A folder outside the repository, whose Prettier configuration loads a
+      // shell plugin.
+      const root = mkdtempSync(path.join(tmpdir(), 'eslint-shell-'));
+
+      try {
+        const eslint = new ESLint({
+          cwd: root,
+          overrideConfigFile: true,
+          overrideConfig: plugin.configs[name],
+        });
+        const rulesFor = async (
+          code: string,
+          file: string,
+        ): Promise<(string | null)[]> => {
+          const [result] = await eslint.lintText(code, {
+            filePath: path.join(root, file),
+          });
+          return (result?.messages ?? []).map(({ ruleId }) => ruleId);
+        };
+        const valid = '#!/usr/bin/env bash\necho hi\n';
+        const backticks = 'today=`date`\necho "$today"\n';
+
+        expect(await rulesFor(valid, 'script.sh')).toEqual([]);
+        expect(await rulesFor(valid, 'script.bash')).toEqual([]);
+        expect(await rulesFor(backticks, 'script.sh')).toEqual([
+          'shell/no-backticks',
+        ]);
+      } finally {
+        rmSync(root, { force: true, recursive: true });
+      }
+    },
+    WARM_UP_TIMEOUT,
+  );
 
   it('lints JavaScript/TypeScript files standalone', async () => {
     expect(

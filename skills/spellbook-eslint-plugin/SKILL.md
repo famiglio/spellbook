@@ -76,4 +76,4 @@ metadata:
    - Start every JS/TS file with a `/** @file ... */` JSDoc block.
    - Name files and folders in lowercase kebab-case.
    - Document exported functions, methods, interfaces, and classes with JSDoc, prefix unused variables with `_`, and let `eslint --fix` sort imports.
-   - `@famiglio/eslint-plugin` runs Prettier as a rule; read `git diff` after running `lint:fix`.
+   - `@famiglio/eslint-plugin` runs Prettier as a rule, except on shell scripts, whose format `prettier --check` checks; read `git diff` after running `lint:fix`.

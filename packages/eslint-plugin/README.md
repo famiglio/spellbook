@@ -138,7 +138,7 @@ export default defineConfig([
 - **JSDoc:** `eslint-plugin-jsdoc` TypeScript-flavored rules. Functions, methods and classes must have a JSDoc comment with a description (reported as warnings).
 - **File names:** kebab-case (`__tests__` is allowed). The `nextjs` config also allows dynamic route segments such as `[slug].ts`.
 - **Dependencies:** `eslint-plugin-node-dependencies` checks `package.json` for valid semver ranges, duplicate dependencies and supported Node.js engines alongside strict `@eslint/json` rules.
-- **Formatting:** `eslint-plugin-prettier` runs Prettier as a rule and turns off the rules that conflict with it. It is applied once at the end.
+- **Formatting:** `eslint-plugin-prettier` runs Prettier as a rule and turns off the rules that conflict with it. It is applied once at the end. It skips shell scripts, which Prettier can read only with a plugin: to check their format, run `prettier --check` with a configuration that has one, such as [`@famiglio/prettier-config`](https://github.com/famiglio/spellbook/tree/main/packages/prettier-config).
 - **Ignores:** `.gitignore` in the current working directory (when present) plus build outputs, caches, lock files and tool folders from the shared ignore list are skipped.
 
 ## License
