@@ -10,7 +10,7 @@ A shareable Prettier configuration with formatting rules and plugins for `packag
 pnpm add -D @famiglio/prettier-config prettier
 ```
 
-Peer dependency: `prettier` 3.6 or later. The plugins used by the recommended configuration are installed with the package. The other [configurations](#configurations) need one more plugin, which you install yourself.
+Peer dependency: `prettier` 3.7 or later. The plugins used by the recommended configuration are installed with the package. The other [configurations](#configurations) need one more plugin, which you install yourself.
 
 The configurations list each plugin by its absolute path, resolved from this package, so Prettier finds the plugins with every package manager, including pnpm and Yarn Plug'n'Play, without hoisting them. An optional plugin is resolved when your project installs it, and keeps its name otherwise, so Prettier reports it as missing.
 

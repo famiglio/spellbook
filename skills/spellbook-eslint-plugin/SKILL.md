@@ -19,7 +19,7 @@ metadata:
 
    If the project has legacy `.eslintrc*` files, ask before replacing them with flat `eslint.config.mjs`.
 
-2. Install the plugin and its peer dependencies (`eslint` 10, `prettier` 3.6 or later, and `typescript` `>=4.8.4 <6.1.0`; do not replace TypeScript 6 with TypeScript 7 until `typescript-eslint` supports it):
+2. Install the plugin and its peer dependencies (`eslint` 10.4 or later, `prettier` 3.7 or later, and `typescript` `>=4.8.4 <6.1.0`; do not replace TypeScript 6 with TypeScript 7 until `typescript-eslint` supports it):
 
    ```sh
    pnpm add -D @famiglio/eslint-plugin eslint prettier typescript
