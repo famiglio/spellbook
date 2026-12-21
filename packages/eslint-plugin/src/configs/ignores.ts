@@ -14,6 +14,4 @@ import { createIgnores } from './blocks/ignores.js';
  */
 export const ignores: Linter.Config[] = createIgnores();
 
-export { createIgnores, type CreateIgnoresOptions } from './blocks/ignores.js';
-
 export default ignores;

@@ -104,18 +104,24 @@ Use either `recommended` or `nextjs`, not both: `nextjs` already includes everyt
 
 ### Read `.gitignore` from another folder
 
-`ignores`, which `recommended` and `nextjs` include, reads `.gitignore` from the folder where ESLint starts. When ESLint can start somewhere else, such as in a package of a monorepo or from an editor, add `createIgnores` with the folder of your `.gitignore`:
+`ignores`, which `recommended` and `nextjs` include, reads `.gitignore` from the folder where ESLint starts. When ESLint can start somewhere else, such as in a package of a monorepo or from an editor, add the `.gitignore` next to your configuration with `includeIgnoreFile` from ESLint:
 
-```ts
-import { defineConfig } from 'eslint/config';
+```js
+import path from 'node:path';
+
+import { defineConfig, includeIgnoreFile } from 'eslint/config';
 import famiglio from '@famiglio/eslint-plugin';
-import { createIgnores } from '@famiglio/eslint-plugin/configs/ignores';
 
 export default defineConfig([
-  createIgnores({ cwd: import.meta.dirname }),
+  includeIgnoreFile(path.join(import.meta.dirname, '.gitignore'), {
+    gitignoreResolution: true,
+    name: 'project/gitignore',
+  }),
   famiglio.configs.recommended,
 ]);
 ```
+
+`gitignoreResolution: true` reads the patterns relative to the `.gitignore`, as Git does. To add nested `.gitignore` files, pass an array of paths.
 
 ### What `recommended` enforces
 
