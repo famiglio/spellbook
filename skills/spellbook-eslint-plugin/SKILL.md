@@ -29,7 +29,7 @@ metadata:
    - `famiglio.configs.recommended` for any JavaScript, TypeScript, JSON, `package.json`, Markdown, CSS, or shell project.
    - `famiglio.configs.nextjs` for a Next.js app (`nextjs` already includes `recommended`; never include both).
    - Standalone configs (`javascript`, `json`, `package-json`, `markdown`, `css`, `shell-bash`, `ignores`, `prettier`) are also exposed on `famiglio.configs` and via `@famiglio/eslint-plugin/configs/<name>`.
-   - `ignores` automatically loads `.gitignore` from `process.cwd()` when present alongside the shared ignore list. If ESLint can start from another folder (a monorepo package or an editor), also add `includeIgnoreFile(path.join(import.meta.dirname, '.gitignore'), { gitignoreResolution: true })` from `eslint/config` to the root `eslint.config.mjs`.
+   - `ignores` automatically loads `.gitignore` from `process.cwd()` when present alongside the shared ignore list, which also skips agent files such as `AGENTS.md`, `.changeset/` and `.vscode/`. If ESLint can start from another folder (a monorepo package or an editor), also add `includeIgnoreFile(path.join(import.meta.dirname, '.gitignore'), { gitignoreResolution: true })` from `eslint/config` to the root `eslint.config.mjs`.
 
    ```js
    /**
@@ -73,7 +73,7 @@ metadata:
    ```
 
    Follow the rules enforced by `@famiglio/eslint-plugin`:
-   - Start every JS/TS file with a `/** @file ... */` JSDoc block.
+   - Start every `.js`, `.mjs`, `.cjs`, `.ts`, `.mts` and `.cts` file with a `/** @file ... */` JSDoc block: a missing one is an error.
    - Name files and folders in lowercase kebab-case.
    - Document exported functions, methods, interfaces, and classes with JSDoc, prefix unused variables with `_`, and let `eslint --fix` sort imports.
    - `@famiglio/eslint-plugin` runs Prettier as a rule, except on shell scripts, whose format `prettier --check` checks; read `git diff` after running `lint:fix`.
