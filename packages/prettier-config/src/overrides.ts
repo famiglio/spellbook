@@ -20,7 +20,8 @@ export const czrcOverride: OverrideEntry = {
 };
 
 /**
- * File override for JSON with Comments (`.jsonc`) files to disable trailing commas.
+ * File override for JSON with Comments (`.jsonc`), `tsconfig` and VS Code
+ * settings files, to add trailing commas.
  */
 export const jsoncOverride: OverrideEntry = {
   files: ['*.jsonc', 'tsconfig*.json', '.vscode/*.json'],
@@ -66,7 +67,7 @@ export const xmlOverride: OverrideEntry = {
 
 /**
  * File override configuring the INI parser (`prettier-plugin-ini`) for
- * EditorConfig files (`.editorconfig`), ang GitAttribute files which use the INI syntax.
+ * EditorConfig files (`.editorconfig`), which use the INI syntax.
  */
 export const editorconfigOverride: OverrideEntry = {
   files: ['**/.editorconfig'],
@@ -141,7 +142,7 @@ export interface PrettierOverrides {
    */
   readonly czrc: OverrideEntry;
   /**
-   * Override for JSON with Comments (`.jsonc`) files without trailing commas.
+   * Override for JSON with Comments (`.jsonc`) files with trailing commas.
    */
   readonly jsonc: OverrideEntry;
   /**

@@ -1,6 +1,6 @@
 # @famiglio/git-config
 
-A shareable Git configuration for Git hooks and Git settings, providing sensible defaults for cross-platform development.
+A shareable Git configuration with settings, aliases, attributes and ignore patterns, providing sensible defaults for cross-platform development.
 
 ## Installation
 
