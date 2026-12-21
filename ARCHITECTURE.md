@@ -10,7 +10,6 @@ Spellbook packages Famiglio's shared developer configurations and utilities as n
 | --------- | ----------------- | ------------------ | -------------------------------------------------------------------------------- |
 | Packages  | `packages/`       | Projects and tools | Nine public `@famiglio/*` packages for linting, formatting, types, Git, and IDEs |
 | Skills    | `skills/`         | Coding agents      | Nine companion skills (one per package) following the Agent Skills specification |
-| Scripts   | `scripts/`        | Maintainers and CI | Tested TypeScript scripts run directly by Node.js to sync files and check rules  |
 | Standards | `docs/standards/` | People and agents  | Unchanged copies of the Famiglio conventions adopted from `famiglio/rede`        |
 
 ## Packages and dependency graph
@@ -60,7 +59,7 @@ These rules keep the monorepo predictable across changes:
 Two layers run tasks across the repository:
 
 - **Turborepo (`turbo.json`)** schedules package-level tasks in dependency order: `build` (`dependsOn: ["^build"]`, outputs `dist/**`), `lint:types`, `test`, `test:coverage` (outputs `coverage/**`), and `preview:pack`.
-- **Root `package.json`** runs cross-repository checks (`eslint`, `cspell`, `prettier`, root `tsc`, Vitest for `scripts/`, config validators, and skill validation) and file synchronization via `scripts/fcp.ts` (`pnpm sync` checks, and `pnpm sync:fix` copies, root `LICENSE` into `packages/*`, and `packages/git-config/.gitattributes` and `packages/prettier-config/assets/.prettierignore` to the root).
+- **Root `package.json`** runs cross-repository checks (`eslint`, `cspell`, `prettier`, config validators, and skill validation) and the shared maintenance commands through `@famiglio/rites`: `pnpm sync:fix` copies the shared files (root `LICENSE` into `packages/*`, and `.gitattributes` and `.prettierignore` from their package assets), `pnpm sync:version` checks the Node.js and pnpm versions, and `pnpm start:release` starts a release.
 
 ## Repository layout
 
@@ -72,7 +71,6 @@ Two layers run tasks across the repository:
 | `CODE_OF_CONDUCT.md`, `SECURITY.md`, `LICENSE` | Community code of conduct, private vulnerability policy, and MIT license                                                     |
 | `packages/`                                    | The nine published `@famiglio/*` workspace packages                                                                          |
 | `skills/`                                      | The nine companion agent skills and their [overview](skills/README.md)                                                       |
-| `scripts/`                                     | Native-TypeScript maintenance and validation scripts, their tests, and shared helpers in `scripts/lib/`                      |
 | `docs/standards/`                              | Adopted Famiglio standards from `famiglio/rede`                                                                              |
 | `.github/workflows/`                           | CI check workflows, and the release and publish workflows                                                                    |
 | `.github/ISSUE_TEMPLATE/`                      | Plan, task, bug report, and feature request issue forms; the pull request template sits beside this folder                   |
@@ -89,7 +87,6 @@ Two layers run tasks across the repository:
 | `.nvmrc`                                       | Exact Node.js version for local development and CI (updated with `sync:fix:version:node`)                                    |
 | `eslint.config.mjs`, `prettier.config.mjs`     | Root ESLint flat config and Prettier config (dogfooded from workspace packages)                                              |
 | `commitlint.config.mjs`, `cz.config.mjs`       | Commit message rules and interactive commit prompt (dogfooded from workspace packages)                                       |
-| `tsconfig.json`, `vitest.config.ts`            | TypeScript and Vitest configuration for root `scripts/`                                                                      |
 
 ## Checks
 
@@ -98,8 +95,8 @@ The same tools run locally before each commit and in CI on GitHub:
 | When        | What runs                                                                                                    | Defined in                                 |
 | ----------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
 | On a commit | Rebuilds `dist/` when needed; ESLint, Prettier, and CSpell check staged files; Commitlint checks the message | `.config/lefthook.yml`                     |
-| On GitHub   | `pnpm build`, `pnpm lint`, `pnpm lint:spelling`, `pnpm lint:types`, `pnpm fmt`, then `pnpm sync`             | `.github/workflows/check-code-quality.yml` |
-| On GitHub   | `pnpm build`, then `pnpm test:coverage` (packages and `scripts/`)                                            | `.github/workflows/test-coverage.yml`      |
+| On GitHub   | `pnpm build`, `pnpm lint`, `pnpm lint:spelling`, `pnpm lint:types`, `pnpm fmt`, then `pnpm sync:version`     | `.github/workflows/check-code-quality.yml` |
+| On GitHub   | `pnpm build`, then `pnpm test:coverage` (packages)                                                           | `.github/workflows/test-coverage.yml`      |
 | On GitHub   | Commitlint on the pull request title and every commit in the pull request                                    | `.github/workflows/check-pr-title.yml`     |
 | On GitHub   | `actionlint` and `zizmor` on the workflow files                                                              | `.github/workflows/check-workflows.yml`    |
 | On GitHub   | Each `validate:config:*` script (CodeRabbit, Lefthook, and Renovate configs)                                 | `.github/workflows/validate-configs.yml`   |
