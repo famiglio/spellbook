@@ -433,7 +433,12 @@ async function isSamePath(
   }
 
   const [sourceBytes, destBytes] = await Promise.all([
+    // The person who runs the script names the files, and could read them
+    // anyway. Paths inside npm packages cannot leave the package.
+    // nosec: AIK_ts_generic_path_traversal
     readFile(source),
+    // The target folder is also named by the person who runs the script.
+    // nosec: AIK_ts_generic_path_traversal
     readFile(destination),
   ]);
 

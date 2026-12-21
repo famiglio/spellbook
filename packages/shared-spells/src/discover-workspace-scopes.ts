@@ -89,6 +89,9 @@ function parseJson(text: string): unknown {
  * @returns The parsed content, or `undefined`.
  */
 function readJson(file: string): unknown {
+  // Every caller reads the `package.json` of the project or of its workspace
+  // packages, not a path from user input.
+  // nosec: AIK_ts_generic_path_traversal
   return existsSync(file) ? parseJson(readFileSync(file, 'utf8')) : undefined;
 }
 

@@ -20,6 +20,9 @@ const ASSET = path.join(import.meta.dirname, '..', 'assets', '.prettierignore');
  */
 function readIfPresent(file: string): string | undefined {
   try {
+    // The path is a constant. Only the tests pass another one, and the command
+    // line accepts no path.
+    // nosec: AIK_ts_generic_path_traversal
     return readFileSync(file, 'utf8');
   } catch (error) {
     if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
@@ -52,6 +55,9 @@ export function run(args: readonly string[], file: string = ASSET): number {
     return 1;
   }
   mkdirSync(path.dirname(file), { recursive: true });
+  // The path is a constant. Only the tests pass another one, and the command
+  // line accepts no path.
+  // nosec: AIK_ts_generic_path_traversal
   writeFileSync(file, prettierIgnoreFile);
   console.log(`Updated ${name}.`);
   return 0;

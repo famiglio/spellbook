@@ -62,13 +62,19 @@ describe('resolved settings', () => {
     );
     mkdirSync(path.join(project, 'src'), { recursive: true });
     // Every preset includes at least one of these files.
+    // A test: the folder has the name of a preset of this package.
+    // nosec: AIK_ts_generic_path_traversal
     writeFileSync(path.join(project, 'src', 'index.ts'), 'export {};\n');
+    // A test: the folder has the name of a preset of this package.
+    // nosec: AIK_ts_generic_path_traversal
     writeFileSync(path.join(project, 'app.config.ts'), 'export {};\n');
     // A test/ preset is used after a check/ preset, so resolve it that way.
     const presets = preset.startsWith('test/')
       ? ['check/node-library.json', preset]
       : [preset];
     writeFileSync(
+      // A test: the folder has the name of a preset of this package.
+      // nosec: AIK_ts_generic_path_traversal
       path.join(project, 'tsconfig.json'),
       JSON.stringify({
         extends: presets.map((name) => `@famiglio/typescript-config/${name}`),

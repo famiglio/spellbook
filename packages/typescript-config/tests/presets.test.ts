@@ -28,6 +28,8 @@ interface Preset {
  * @returns The file content.
  */
 function readPackageFile(file: string): string {
+  // A test helper: the fixed name of a file of this package.
+  // nosec: AIK_ts_generic_path_traversal
   return readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 }
 

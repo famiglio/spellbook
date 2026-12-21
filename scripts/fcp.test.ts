@@ -34,6 +34,8 @@ async function write(relativePath: string, content: string): Promise<void> {
   const file = path.join(temp.root, relativePath);
 
   await mkdir(path.dirname(file), { recursive: true });
+  // A test helper: a fixed name inside the temporary folder of the test.
+  // nosec: AIK_ts_generic_path_traversal
   await writeFile(file, content);
 }
 
@@ -44,6 +46,8 @@ async function write(relativePath: string, content: string): Promise<void> {
  * @returns The text of the file.
  */
 async function read(relativePath: string): Promise<string> {
+  // A test helper: a fixed name inside the temporary folder of the test.
+  // nosec: AIK_ts_generic_path_traversal
   return readFile(path.join(temp.root, relativePath), 'utf8');
 }
 

@@ -24,6 +24,8 @@ export const PACKAGE_DIR: string = fileURLToPath(
  * @returns The parsed content.
  */
 export function readJson<T>(file: string): T {
+  // A test helper: the manifests of this package and of installed ones.
+  // nosec: AIK_ts_generic_path_traversal
   return JSON.parse(readFileSync(file, 'utf8')) as T;
 }
 

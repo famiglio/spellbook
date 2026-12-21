@@ -29,6 +29,9 @@ export const SCOPE_DESCRIPTIONS: Readonly<Record<string, string>> = {
 function readPackageDescription(dir: string): string | undefined {
   try {
     const manifest = JSON.parse(
+      // The folder comes from the project's own workspace list, not from user
+      // input, and the scope is never part of the path.
+      // nosec: AIK_ts_generic_path_traversal
       readFileSync(path.join(dir, 'package.json'), 'utf8'),
     ) as { description?: unknown };
     const description =

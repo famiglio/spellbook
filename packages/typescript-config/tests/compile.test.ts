@@ -521,6 +521,8 @@ describe.each(COMPILERS)('presets with $name', ({ name, tsc }) => {
       for (const [file, content] of Object.entries(files)) {
         const target = path.join(project, file);
         mkdirSync(path.dirname(target), { recursive: true });
+        // A test: a fixed name inside its temporary folder.
+        // nosec: AIK_ts_generic_path_traversal
         writeFileSync(target, content);
       }
 
