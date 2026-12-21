@@ -1,5 +1,42 @@
 # @famiglio/prettier-config
 
+## 6.0.0
+
+### Major Changes
+
+- [#99](https://github.com/famiglio/spellbook/pull/99) [`28da378`](https://github.com/famiglio/spellbook/commit/28da378f51a2449a7edf7d90de45a8aa2a034d58) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Check the files that people write. The shared ignores now have only files that tools generate or download, so ESLint, CSpell and Prettier also check:
+  
+  - the instructions and settings of AI agents, such as `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/instructions/`, `.claude/`, `.cursor/` and `.agents/`. Installed skills (`.agents/skills/`) and plugins are still ignored;
+  - changesets, but not the `README.md` and `config.json` of `.changeset/`;
+  - `.vscode/`, `.devcontainer/`, `.docker/`, `.editorconfig`, `.babelrc` and the Prettier configuration files;
+  - `.d.ts` files outside the build outputs, except `next-env.d.ts` and `worker-configuration.d.ts`;
+  - `.cargo/config.toml`, `go.work`, and Handlebars and Mustache templates.
+  
+  `@famiglio/eslint-plugin` reads Dev Container files as JSON with comments. `@famiglio/prettier-config/prettierignore` no longer exports `prettierExceptions`, because no pattern needs an exception: copy `.prettierignore` again.
+  
+  The tools can report new problems in these files. To skip one again, add it to the ignores of your project.
+
+- [#95](https://github.com/famiglio/spellbook/pull/95) [`f1878df`](https://github.com/famiglio/spellbook/commit/f1878df930f1074e59149afb94381722f8edf243) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Remove `embed` and `prisma` from the exported `plugins` map. No configuration used them, and the package never declared `prettier-plugin-embed` or `prettier-plugin-prisma` as a dependency or a peer. If you used `plugins.embed` or `plugins.prisma`, write the package name instead. To format Prisma schemas, use `prisma format`.
+
+- [#89](https://github.com/famiglio/spellbook/pull/89) [`838f175`](https://github.com/famiglio/spellbook/commit/838f1756f146a02bc05b5e1242b1104c70451611) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Require Node.js 26 or later. Every package now declares `engines.node: ">=26"`, so the package manager warns on an older Node.js at install time, instead of the configurations failing later when a tool loads them. Upgrade Node.js to 26 before you update.
+
+### Minor Changes
+
+- [#90](https://github.com/famiglio/spellbook/pull/90) [`6bf6951`](https://github.com/famiglio/spellbook/commit/6bf695167b757b539ee835207e88d11516d3c4e2) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Load the Prettier plugins and the Commitlint preset with every package manager, with no extra setup.
+  
+  - `@famiglio/prettier-config` lists each plugin by its absolute path, resolved from the package, so Prettier finds them with pnpm and Yarn Plug'n'Play too. Remove the `publicHoistPattern` lines that you added for these plugins. An optional plugin, such as `prettier-plugin-tailwindcss`, is resolved when your project installs it, and `mergeConfigs` still puts it last.
+  - `@famiglio/commitlint-config` extends `@commitlint/config-conventional` by its absolute path, so you no longer need to install it yourself.
+
+### Patch Changes
+
+- [#95](https://github.com/famiglio/spellbook/pull/95) [`f1878df`](https://github.com/famiglio/spellbook/commit/f1878df930f1074e59149afb94381722f8edf243) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Correct descriptions that did not match the packages. `@famiglio/git-config` has settings, aliases, attributes and ignore patterns, and no Git hooks. The comments of the `jsonc` and `editorconfig` overrides of `@famiglio/prettier-config`, and the examples of `getScopeDescription` in `@famiglio/shared-spells`, now say what the code does.
+
+- [#84](https://github.com/famiglio/spellbook/pull/84) [`4cb5875`](https://github.com/famiglio/spellbook/commit/4cb587515b276014a810b040b16dcc915ef9bcc9) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Stop ignoring folders named `env`, `build` and `out`. They are common names of source folders, such as `src/env/` for the settings module, and the shared ignores hid them from ESLint, CSpell and Prettier with no warning. The tools still read `.gitignore`, so list your real build outputs and virtual environments there.
+
+- [#85](https://github.com/famiglio/spellbook/pull/85) [`4fb4700`](https://github.com/famiglio/spellbook/commit/4fb47005ebddf69f2b5b1e57fc68a486961a5fef) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Accept every version of a peer that the packages support, instead of the version that the repository tests with. For example, `@famiglio/prettier-config` asked for exactly `prettier` 3.10.3, and now accepts `^3.7.0`. The others accept `eslint` `^10.4.0`, `cspell` `^10.0.0`, `czg` `^1.3.9` and `@commitlint/cli` `^21.0.0`. Projects on another version no longer get peer warnings, or errors with `strict-peer-dependencies`.
+- Updated dependencies [[`a71b758`](https://github.com/famiglio/spellbook/commit/a71b75894a15abb6b7ba8a7ecd70f8cadd8d3ce0), [`28da378`](https://github.com/famiglio/spellbook/commit/28da378f51a2449a7edf7d90de45a8aa2a034d58), [`f1878df`](https://github.com/famiglio/spellbook/commit/f1878df930f1074e59149afb94381722f8edf243), [`40830d2`](https://github.com/famiglio/spellbook/commit/40830d273360ed2ee3f8fdc2fa37b2a8815ed576), [`838f175`](https://github.com/famiglio/spellbook/commit/838f1756f146a02bc05b5e1242b1104c70451611), [`4cb5875`](https://github.com/famiglio/spellbook/commit/4cb587515b276014a810b040b16dcc915ef9bcc9)]:
+  - @famiglio/shared-spells@6.0.0
+
 ## 5.2.0
 
 ### Minor Changes
