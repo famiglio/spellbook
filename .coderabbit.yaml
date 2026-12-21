@@ -39,7 +39,7 @@ reviews:
         - files: 'docs/standards/monorepos.md'
           applyTo: 'package.json,pnpm-workspace.yaml,turbo.json,packages/*/package.json'
         - files: 'docs/standards/scripts.md'
-          applyTo: 'scripts/**'
+          applyTo: 'packages/*/scripts/**'
         - files: 'docs/standards/workflows.md'
           applyTo: '.github/workflows/**'
         - files: 'docs/standards/branch-protection.md'

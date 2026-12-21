@@ -37,7 +37,6 @@ Spellbook is a pnpm and Turborepo monorepo of shared Famiglio configurations, pl
 | Check tool settings     | `pnpm validate:configs` | No            |
 | Check the skills        | `pnpm validate:skills`  | No            |
 | Check commit messages   | `pnpm lint:commit`      | No            |
-| Check shared files      | `pnpm sync`             | No            |
 | Sync shared files       | `pnpm sync:fix`         | Yes           |
 | Record a release change | `pnpm note:change`      | Yes           |
 
@@ -73,7 +72,7 @@ Read the standard that covers the files you change. Names of files follow the [f
 | `.nvmrc`, other fields of `package.json`              | [Node.js](docs/standards/nodejs.md)                                  |
 | Workspace layout, `turbo.json`, catalog               | [Monorepos](docs/standards/monorepos.md)                             |
 | Dependencies, `pnpm-workspace.yaml`, Renovate         | [Dependencies](docs/standards/dependencies.md)                       |
-| `scripts/`                                            | [Scripts](docs/standards/scripts.md)                                 |
+| `packages/*/scripts/`                                 | [Scripts](docs/standards/scripts.md)                                 |
 | `.github/workflows/`                                  | [Workflows](docs/standards/workflows.md)                             |
 | `.config/lefthook.yml`, ESLint, Prettier, CSpell      | [Quality checks](docs/standards/quality-checks.md)                   |
 | `commitlint.config.mjs`, `cz.config.mjs`              | [Commit messages](docs/standards/commit-messages.md)                 |
