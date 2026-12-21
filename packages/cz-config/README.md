@@ -10,7 +10,7 @@ It uses the same commit types and scopes as [`@famiglio/commitlint-config`](http
 pnpm add -D @famiglio/cz-config czg
 ```
 
-Peer dependency: `czg` 1.
+Peer dependency: `czg` 1.3.9 or later.
 
 ## Usage
 

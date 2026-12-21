@@ -8,7 +8,7 @@ Shareable `tsconfig.json` presets for Node.js libraries and apps, React librarie
 pnpm add -D @famiglio/typescript-config typescript
 ```
 
-Every preset extends `base.json`, which turns on `erasableSyntaxOnly`, so they need TypeScript 5.8 or later. The package declares `typescript` as an optional peer, so a project on `@typescript/native` alone gets no warning.
+Every preset extends `base.json`, which turns on `erasableSyntaxOnly`, so they need TypeScript 5.8 or later. The package declares `typescript` as an optional peer, so a project on `@typescript/native` alone gets no warning. The presets work with TypeScript 7, but `typescript-eslint` does not: if you also use [`@famiglio/eslint-plugin`](https://github.com/famiglio/spellbook/tree/main/packages/eslint-plugin#typescript-7), install `typescript@6`.
 
 ## Usage
 

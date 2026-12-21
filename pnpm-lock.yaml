@@ -350,7 +350,7 @@ catalogs:
       specifier: ^21.0.0
       version: 21.3.0
     prettier:
-      specifier: ^3.6.0
+      specifier: ^3.7.0
       version: 3.10.3
 
 importers:
