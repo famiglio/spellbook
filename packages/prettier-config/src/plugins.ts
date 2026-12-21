@@ -1,5 +1,5 @@
 /**
- * @file Dictionary and categorized lists of Prettier plugins supported by Spellbook.
+ * @file Prettier plugins that the configurations use, and the recommended ones.
  */
 
 /**
@@ -7,14 +7,12 @@
  */
 export const plugins = {
   astro: 'prettier-plugin-astro',
-  embed: 'prettier-plugin-embed',
   ini: 'prettier-plugin-ini',
   multilineArrays: 'prettier-plugin-multiline-arrays',
   'multiline-arrays': 'prettier-plugin-multiline-arrays',
   nginx: 'prettier-plugin-nginx',
   packageJson: 'prettier-plugin-packagejson',
   'package-json': 'prettier-plugin-packagejson',
-  prisma: 'prettier-plugin-prisma',
   properties: 'prettier-plugin-properties',
   sh: 'prettier-plugin-sh',
   sql: 'prettier-plugin-sql',
@@ -46,36 +44,4 @@ export const recommendedPlugins: readonly PluginValue[] = [
   plugins.sh,
   plugins.toml,
   plugins.xml,
-];
-
-/**
- * Frontend framework-specific Prettier plugins.
- */
-export const frameworkPlugins: readonly PluginValue[] = [
-  plugins.astro,
-  plugins.svelte,
-];
-
-/**
- * Utility-first CSS framework Prettier plugins (must be loaded last).
- */
-export const cssPlugins: readonly PluginValue[] = [plugins.tailwindcss];
-
-/**
- * Database, infrastructure, and configuration file Prettier plugins.
- * The INI plugin (for `.editorconfig` files) and the properties plugin are in
- * {@link recommendedPlugins}.
- */
-export const infraPlugins: readonly PluginValue[] = [
-  plugins.nginx,
-  plugins.prisma,
-  plugins.sql,
-];
-
-/**
- * Highly opinionated or invasive Prettier plugins for opt-in usage.
- */
-export const opinionatedPlugins: readonly PluginValue[] = [
-  plugins.embed,
-  plugins.multilineArrays,
 ];

@@ -17,7 +17,7 @@ import { format, resolveConfig } from 'prettier';
 
 import recommended from '../src/configs/recommended.js';
 import { recommendedOverrides } from '../src/overrides.js';
-import { infraPlugins, recommendedPlugins } from '../src/plugins.js';
+import { plugins, recommendedPlugins } from '../src/plugins.js';
 import { resolvePlugin } from '../src/resolve-plugin.js';
 import { baseRules } from '../src/rules.js';
 
@@ -26,7 +26,10 @@ import { baseRules } from '../src/rules.js';
  */
 const manifest = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
-) as { dependencies: Record<string, string> };
+) as {
+  dependencies: Record<string, string>;
+  peerDependencies: Record<string, string>;
+};
 
 /**
  * Folder for temporary projects, inside `node_modules` so that Prettier finds
@@ -80,9 +83,15 @@ describe('@famiglio/prettier-config (recommended)', () => {
     }
   });
 
-  it('keeps the INI plugin out of the optional infrastructure plugins', () => {
-    expect(recommendedPlugins).toContain('prettier-plugin-ini');
-    expect(infraPlugins).not.toContain('prettier-plugin-ini');
+  it('declares every listed plugin as a dependency or a peer', () => {
+    const declared = Object.keys({
+      ...manifest.dependencies,
+      ...manifest.peerDependencies,
+    });
+
+    for (const plugin of Object.values(plugins)) {
+      expect(declared).toContain(plugin);
+    }
   });
 
   it('formats TypeScript with single quotes, semicolons and trailing commas', async () => {
