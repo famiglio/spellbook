@@ -63,7 +63,7 @@ function readPackageDescription(dir: string): string | undefined {
  * @example
  * ```ts
  * getScopeDescription('@famiglio/eslint-plugin');
- * // => 'A shareable ESlint plugin'
+ * // => 'A shareable ESLint plugin'
  * getScopeDescription('release');
  * // => 'Release a new version of one or more packages'
  * ```
@@ -103,7 +103,7 @@ export function getScopeDescription(
  * getWorkspaceScopesDescription(['release', '@famiglio/eslint-plugin']);
  * // => {
  * //   release: 'Release a new version of one or more packages',
- * //   '@famiglio/eslint-plugin': 'A shareable ESlint plugin',
+ * //   '@famiglio/eslint-plugin': 'A shareable ESLint plugin',
  * // }
  * ```
  */
