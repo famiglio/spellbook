@@ -39,6 +39,8 @@ function uncomment(text: string): string {
  * @returns The value.
  */
 function read(file: string, change = (text: string): string => text): unknown {
+  // A test helper: the fixed name of a template of this package.
+  // nosec: AIK_ts_generic_path_traversal
   const text = change(readFileSync(path.join(FOLDER, file), 'utf8'));
   const { config, error } = ts.parseConfigFileTextToJson(file, text) as {
     config?: unknown;

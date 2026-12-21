@@ -109,6 +109,8 @@ export function createSandbox(...includes: string[]): Sandbox {
     write: (file, content) => {
       const target = path.join(repository, file);
       mkdirSync(path.dirname(target), { recursive: true });
+      // A test helper: a fixed name inside the temporary folder of the test.
+      // nosec: AIK_ts_generic_path_traversal
       writeFileSync(target, content);
     },
   };
