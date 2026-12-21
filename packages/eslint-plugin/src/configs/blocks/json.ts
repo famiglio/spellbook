@@ -8,24 +8,34 @@ import { defineConfig } from 'eslint/config';
 import jsonPlugin from '@eslint/json';
 
 /**
+ * Files with the `.json` extension that can have comments.
+ */
+const JSONC_FILES = [
+  '**/tsconfig*.json',
+  '**/.vscode/*.json',
+  '**/.devcontainer.json',
+  '**/.devcontainer/**/*.json',
+];
+
+/**
  * Core JSON, JSONC, and JSON5 lint rules without global ignores or Prettier.
  */
 export const jsonBlock: Linter.Config[] = defineConfig([
-  // Plain JSON, which allows no comments. tsconfig and VS Code files are
-  // left to the JSONC block below.
+  // Plain JSON, which allows no comments. tsconfig, VS Code and Dev Container
+  // files are left to the JSONC block below.
   {
     name: 'famiglio/json',
     files: ['**/*.json'],
-    ignores: ['**/tsconfig*.json', '**/.vscode/*.json'],
+    ignores: JSONC_FILES,
     plugins: { json: jsonPlugin },
     language: 'json/json',
     extends: ['json/recommended'],
   },
-  // JSON with comments, which TypeScript and VS Code accept in their
-  // config files.
+  // JSON with comments, which TypeScript, VS Code and Dev Containers accept in
+  // their config files.
   {
     name: 'famiglio/jsonc',
-    files: ['**/*.jsonc', '**/tsconfig*.json', '**/.vscode/*.json'],
+    files: ['**/*.jsonc', ...JSONC_FILES],
     plugins: { json: jsonPlugin },
     language: 'json/jsonc',
     languageOptions: {

@@ -11,37 +11,20 @@ import { getFileInfo } from 'prettier';
 import { ignores } from '@famiglio/shared-spells/ignores';
 
 import {
-  prettierExceptions,
   prettierIgnore,
   prettierIgnoreFile,
   prettierOnlyIgnores,
 } from '../src/prettierignore.js';
 
 describe('@famiglio/prettier-config (prettierignore)', () => {
-  it('includes the shared and the Prettier-only ignores, except the instructions of AI agents', () => {
-    const formatted = new Set(['**/AGENTS.md', '**/CLAUDE.md', '**/GEMINI.md']);
-    const expected = [...ignores.all, ...prettierOnlyIgnores].filter(
-      (pattern) => !formatted.has(pattern),
-    );
-
+  it('includes the shared and the Prettier-only ignores', () => {
     expect(new Set(prettierIgnore)).toEqual(
-      new Set([...expected, ...prettierExceptions]),
+      new Set([...ignores.all, ...prettierOnlyIgnores]),
     );
   });
 
   it('lists every pattern once', () => {
     expect(new Set(prettierIgnore).size).toBe(prettierIgnore.length);
-  });
-
-  it('puts the negated patterns last', () => {
-    expect(prettierIgnore.slice(-prettierExceptions.length)).toEqual([
-      ...prettierExceptions,
-    ]);
-    expect(
-      prettierIgnore
-        .slice(0, -prettierExceptions.length)
-        .some((pattern) => pattern.startsWith('!')),
-    ).toBe(false);
   });
 
   it('writes one pattern per line, in order, with a final newline', () => {
@@ -92,10 +75,10 @@ describe('@famiglio/prettier-config (assets/.prettierignore)', () => {
     'vendor/github.com/pkg/main.go',
     'LICENSE',
     'packages/ui/CHANGELOG.md',
-    'types/index.d.ts',
-    '.changeset/new-rule.md',
-    '.claude/settings.json',
-    '.github/instructions/rules.instructions.md',
+    'next-env.d.ts',
+    '.changeset/config.json',
+    '.claude/settings.local.json',
+    '.agents/skills/deploy/SKILL.md',
     'README.md:Zone.Identifier',
   ])('ignores %s', async (file) => {
     expect(await isIgnored(file)).toBe(true);
@@ -110,6 +93,10 @@ describe('@famiglio/prettier-config (assets/.prettierignore)', () => {
     'AGENTS.md',
     'packages/ui/CLAUDE.md',
     'GEMINI.md',
+    'types/index.d.ts',
+    '.changeset/new-rule.md',
+    '.claude/settings.json',
+    '.github/instructions/rules.instructions.md',
     '.github/workflows/check.yml',
     '.vscode/settings.json',
     'packages/ui/.vscode/extensions.json',

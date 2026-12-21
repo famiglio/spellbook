@@ -48,7 +48,6 @@ metadata:
      - project-words
 
    ignorePaths:
-     - '.changeset/**'
      - '.config/cspell/**'
      - 'docs/standards/**/!(*.local).md'
    ```

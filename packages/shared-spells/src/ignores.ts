@@ -1,5 +1,12 @@
 /**
  * @file Standard glob patterns for paths ignored by linting, formatting, and spell-checking tools.
+ *
+ * The list has only files that nobody edits by hand: tools generate, download
+ * or cache them. Files that people or agents write, such as `AGENTS.md`, editor
+ * settings or changesets, stay out, so that the tools check them.
+ *
+ * Name the generated files instead of a whole folder with an exception: CSpell
+ * does not accept negated patterns (`!pattern`).
  */
 
 /**
@@ -12,7 +19,6 @@ export const core = [
   '**/*.min.*',
   '**/*.map',
   '**/*.tsbuildinfo',
-  '**/*.d.ts',
   '**/.cache/**',
   '**/.temp/**',
   '**/.tmp/**',
@@ -20,9 +26,10 @@ export const core = [
 ] as const;
 
 /**
- * Node.js, JavaScript, and TypeScript build outputs and caches.
+ * Node.js, JavaScript, and TypeScript build outputs, generated types and caches.
  *
- * Generic names such as `build` and `out` are left out: they are also common
+ * Other `.d.ts` files are left out: people write them, and the generated ones
+ * are in the build outputs. Generic names such as `build` and `out` are left out: they are also common
  * names of source folders, and the tools read `.gitignore` for the real
  * outputs.
  */
@@ -50,6 +57,8 @@ export const node = [
   '**/.docusaurus/**',
   '**/.storybook-out/**',
   '**/storybook-static/**',
+  '**/next-env.d.ts',
+  '**/worker-configuration.d.ts',
 ] as const;
 
 /**
@@ -64,16 +73,20 @@ export const lockFiles = [
 ] as const;
 
 /**
- * Rust toolchain build outputs and cargo lock files.
+ * Rust toolchain build outputs, downloaded crates, and cargo lock files.
  */
-export const rust = ['**/target/**', '**/.cargo/**', '**/Cargo.lock'] as const;
+export const rust = [
+  '**/target/**',
+  '**/.cargo/git/**',
+  '**/.cargo/registry/**',
+  '**/Cargo.lock',
+] as const;
 
 /**
  * Go toolchain build outputs, vendor directories, and dependency files.
  */
 export const go = [
   '**/go.sum',
-  '**/go.work',
   '**/go.work.sum',
   '**/vendor/**',
   '**/.gopath/**',
@@ -100,54 +113,45 @@ export const python = [
 ] as const;
 
 /**
- * AI coding agents, assistant configurations, and LLM instruction files.
+ * Files that AI coding agents and their tools download or generate: installed
+ * skills and plugins, chat histories, worktrees, and lock files.
  */
 export const aiAgents = [
-  '**/.agents/**',
-  '**/.claude/**',
-  '**/.cursor/**',
-  '**/.gemini/**',
-  '**/.windsurf/**',
-  '**/.roo/**',
-  '**/.aider*',
-  '**/.cursorrules',
-  '**/.cursorignore',
-  '**/.clinerules',
-  '**/.roorules',
-  '**/AGENTS.md',
-  '**/CLAUDE.md',
-  '**/GEMINI.md',
-  '**/.github/copilot-instructions.md',
-  '**/.github/instructions/**',
+  '**/.agents/plugins/**',
+  '**/.agents/skills/**',
+  '**/.aider.chat.history.md',
+  '**/.aider.input.history',
+  '**/.aider.llm.history',
+  '**/.aider.tags.cache.*/**',
+  '**/.claude/settings.local.json',
+  '**/.claude/worktrees/**',
   '**/skills-lock.json',
 ] as const;
 
 /**
- * Miscellaneous developer toolchains, IDEs, and system dotfiles.
+ * Files that version control, IDEs, and other developer tools generate.
  */
 export const toolchains = [
   '**/.git/**',
   '**/.svn/**',
   '**/.hg/**',
   '**/.idea/**',
-  '**/.vscode/**',
-  '**/.editorconfig',
   '**/.eslintcache',
-  '**/.babelrc',
-  '**/.prettier*',
+  '**/.prettiercache',
   '**/.nx/**',
   '**/.cspell/**',
   '**/.history/**',
   '**/.sass-cache/**',
   '**/.gradle/**',
   '**/.terraform/**',
-  '**/.docker/**',
   '**/.kube/**',
-  '**/.devcontainer/**',
+  '**/devcontainer-lock.json',
   '**/.direnv/**',
   '**/.astro/**',
   '**/.codacy/**',
-  '**/.changeset/**',
+  '**/.changeset/README.md',
+  '**/.changeset/config.json',
+  '**/.changeset/pre.json',
 ] as const;
 
 /**
@@ -166,9 +170,9 @@ export const windows = [
 ] as const;
 
 /**
- * Specific project artifacts and template files.
+ * Other generated project artifacts.
  */
-export const misc = ['**/connect.lock', '**/*.hbs', '**/*.mustache'] as const;
+export const misc = ['**/connect.lock'] as const;
 
 /**
  * Combined list of all standard ignore glob patterns.
@@ -251,7 +255,7 @@ export const ignorePaths: string[] = [...all];
  */
 export interface IgnoresDictionary {
   /**
-   * AI coding agents, assistant configurations, and LLM instruction files.
+   * Files that AI coding agents and their tools download or generate.
    */
   readonly aiAgents: typeof aiAgents;
   /**
@@ -271,11 +275,11 @@ export interface IgnoresDictionary {
    */
   readonly lockFiles: typeof lockFiles;
   /**
-   * Specific project artifacts and template files.
+   * Other generated project artifacts.
    */
   readonly misc: typeof misc;
   /**
-   * Node.js, JavaScript, and TypeScript build outputs and caches.
+   * Node.js, JavaScript, and TypeScript build outputs, generated types and caches.
    */
   readonly node: typeof node;
   /**
@@ -283,11 +287,11 @@ export interface IgnoresDictionary {
    */
   readonly python: typeof python;
   /**
-   * Rust toolchain build outputs and cargo lock files.
+   * Rust toolchain build outputs, downloaded crates, and cargo lock files.
    */
   readonly rust: typeof rust;
   /**
-   * Miscellaneous developer toolchains, IDEs, and system dotfiles.
+   * Files that version control, IDEs, and other developer tools generate.
    */
   readonly toolchains: typeof toolchains;
   /**
