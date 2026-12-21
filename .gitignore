@@ -94,6 +94,8 @@ out/
 .next/
 .nuxt/
 .svelte-kit/
+# Fixture that stands in for the generated files of SvelteKit
+!packages/typescript-config/tests/fixtures/sveltekit/.svelte-kit/
 .astro/
 .vite/
 .parcel-cache/

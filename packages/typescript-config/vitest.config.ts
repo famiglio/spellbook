@@ -9,8 +9,9 @@ export default defineProject({
   test: {
     name: '@famiglio/typescript-config',
     include: ['tests/**/*.test.ts'],
-    // Fixture projects are compiled by tests/compile.test.ts, not run.
-    exclude: ['tests/fixtures/**'],
+    // Fixture projects are compiled by tests/compile.test.ts, not run. An
+    // interrupted run leaves scratch folders that link back to this package.
+    exclude: ['tests/fixtures/**', 'tests/.tmp*/**'],
     restoreMocks: true,
     unstubEnvs: true,
   },
