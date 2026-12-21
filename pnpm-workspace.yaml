@@ -89,4 +89,4 @@ catalogs:
     typescript: '>=5.8.0'
 
 minimumReleaseAgeExclude:
-  - '@famiglio/rites@0.8.0'
+  - '@famiglio/rites@0.8.0' # Published by the same team. Remove after 2026-12-22.
