@@ -25,6 +25,8 @@ metadata:
    pnpm add -D @famiglio/typescript-config typescript @types/node
    ```
 
+   If the project lints with `typescript-eslint` or `@famiglio/eslint-plugin`, install `typescript@6` instead: they do not support TypeScript 7 yet.
+
 3. Choose the presets matching the project type (extend only `check/`, `build/`, and `test/` exports; never extend internal `presets/layers/`):
    - **Check presets (`check/`):** `node-library`, `node-app`, `node-native`, `express`, `react-library`, `react-app`, `nextjs`, `astro`, `sveltekit`, `vite-node`, `cloudflare-workers`.
    - **Build presets (`build/`):** `node-library`, `node-library-bundled`, `node-app`, `node-native`, `express`, `react-library`.
