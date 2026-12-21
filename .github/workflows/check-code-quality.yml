@@ -53,4 +53,4 @@ jobs:
       # The build above writes the generated files again, so this also finds one
       # that was not committed.
       - name: Shared files
-        run: pnpm sync
+        run: pnpm sync:fix && git diff --exit-code

@@ -151,26 +151,20 @@ Run a script with `pnpm <script>`:
 | `lint`                       | Checks the repository with ESLint                                                                                                                   | No            |
 | `lint:fix`                   | Fixes what ESLint can fix across the repository                                                                                                     | Yes           |
 | `lint:spelling`              | Checks spelling across the repository with CSpell                                                                                                   | No            |
-| `lint:types`                 | Type-checks root `scripts/` and every workspace package via Turborepo                                                                               | No            |
+| `lint:types`                 | Type-checks every workspace package via Turborepo                                                                                                   | No            |
 | `lint:commit`                | Checks commit messages from `origin/main` to `HEAD` with Commitlint                                                                                 | No            |
 | `fmt`                        | Checks formatting with Prettier                                                                                                                     | No            |
 | `fmt:fix`                    | Formats every supported file with Prettier                                                                                                          | Yes           |
-| `test`                       | Runs package tests and script tests                                                                                                                 | No            |
+| `test`                       | Runs the package tests                                                                                                                              | No            |
 | `test:packages`              | Runs Vitest tests across workspace packages via Turborepo                                                                                           | No            |
-| `test:scripts`               | Runs Vitest tests for `scripts/`                                                                                                                    | No            |
-| `test:coverage`              | Runs package tests and script tests with coverage                                                                                                   | No            |
+| `test:coverage`              | Runs the package tests with coverage                                                                                                                | No            |
 | `test:coverage:packages`     | Runs workspace package tests with coverage via Turborepo                                                                                            | No            |
-| `test:coverage:scripts`      | Runs `scripts/` tests with coverage                                                                                                                 | No            |
 | `validate:configs`           | Runs all `validate:config:*` checks                                                                                                                 | No            |
 | `validate:config:coderabbit` | Checks `.coderabbit.yaml` with the CodeRabbit CLI (`coderabbit` must be installed)                                                                  | No            |
 | `validate:config:lefthook`   | Checks `.config/lefthook.yml` with Lefthook                                                                                                         | No            |
 | `validate:config:renovate`   | Checks `.github/renovate.json5` with `renovate-config-validator --strict`                                                                           | No            |
 | `validate:skills`            | Checks every `SKILL.md` in `skills/` against the Agent Skills spec and `docs/standards/skills.md`                                                   | No            |
-| `sync`                       | Runs `sync:gitattributes`, `sync:license`, and `sync:prettierignore`                                                                                | No            |
-| `sync:gitattributes`         | Checks that root `.gitattributes` matches `packages/git-config/.gitattributes`                                                                      | No            |
-| `sync:license`               | Checks that the `LICENSE` of every package matches root `LICENSE`                                                                                   | No            |
-| `sync:prettierignore`        | Checks that root `.prettierignore` matches `packages/prettier-config/assets/.prettierignore`                                                        | No            |
-| `sync:fix`                   | Copies the files that `sync` checks                                                                                                                 | Yes           |
+| `sync:fix`                   | Copies the shared files with `rites sync`                                                                                                           | Yes           |
 | `sync:version`               | Runs `sync:version:node` and `sync:version:pnpm`                                                                                                    | No            |
 | `sync:version:node`          | Checks that `.nvmrc` and `engines.node` match the latest LTS release in their Node.js major                                                         | No            |
 | `sync:version:pnpm`          | Checks that `packageManager` matches the latest release in its pnpm major                                                                           | No            |
@@ -184,7 +178,7 @@ Run a script with `pnpm <script>`:
 | `start:release`              | Starts the workflow that opens the version pull request, waits for it, and prints the link. See [Start a release by hand](#start-a-release-by-hand) | No            |
 
 - `lint:js`, `lint:json`, `lint:md`, and `lint:shell` check one file kind; put `fix` before the kind (such as `lint:fix:md`) to fix it. [package.json](docs/standards/packagejson.md) explains the naming pattern.
-- `validate:config:renovate` runs via `pnpm dlx` and allows install scripts for `core-js-pure`, `dtrace-provider`, `protobufjs`, and `re2` so Renovate validates regular expressions accurately.
+- `start:release`, the `sync*` commands, and the `validate:*` commands run through `@famiglio/rites`.
 - `sync:version:node` and `sync:fix:version:node` check LTS releases in the current major. Pass `--allow-major` to move to a newer LTS major (`engines.node` holds the major range; `.nvmrc` holds the exact version).
 - `sync:fix:version:pnpm` stays within the current major unless you pass `--allow-major` after reviewing release notes.
 - `bump:version` queries GitHub for pull request links via `@changesets/changelog-github`, so it needs `GITHUB_TOKEN` when run locally.
