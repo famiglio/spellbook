@@ -117,7 +117,7 @@ Two workflows make each release, and a person approves it:
 3. After the merge, the **Tag and release** job creates the `v<version>` tag and the GitHub release. If it fails, run it again.
 4. The tag starts `publish-npm.yml`. Its **Check the packages** job packs every package, and lists the files and the checksum of each tarball. Read that list, then approve the **Publish to npm** job. It publishes those same tarballs, without another build, with their provenance: stable versions to `latest`, and prereleases (such as `6.0.0-alpha.1`) to `next`. If it fails halfway, run only that job again: it publishes only the missing packages. To compare a published version with the list, run `npm view <name>@<version> dist.integrity`.
 
-The first workflow needs a `release` environment on GitHub, which only `main` can use, with the client ID of the `famiglio-herald` app in the variable `RELEASE_APP_CLIENT_ID` and its private key in the secret `RELEASE_APP_PRIVATE_KEY`.
+The first workflow needs a `release` environment on GitHub, which only `main` can use. Its jobs get a token of the `famiglio-herald` app from [Herald](https://github.com/famiglio/herald), with the [`create-herald-token`](https://github.com/famiglio/cantrips/tree/main/actions/create-herald-token) action, so the repository has no private key. The app must be installed on the repository.
 
 The second workflow needs an `npm` environment on GitHub, which only tags with the form `v*` can use, with a person who approves. It stores no token: on npm, each of the nine packages has a trusted publisher with the repository `famiglio/spellbook`, the workflow `publish-npm.yml`, and the environment `npm`.
 
