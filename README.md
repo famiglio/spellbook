@@ -1,6 +1,6 @@
 # Famiglio Spellbook
 
-![The word spellbook, drawn as a shelf of books that ends in an open spellbook.](assets/banner.svg)
+![famiglio/spellbook: a glowing open spellbook with curly braces and stars, next to the name spellbook and the words "Shared configs, plugins, and utilities for Famiglio projects."](assets/banner.png)
 
 > Shared developer configurations, plugins, and utilities for Famiglio projects.
 
