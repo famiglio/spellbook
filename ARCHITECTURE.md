@@ -75,7 +75,7 @@ Two layers run tasks across the repository:
 | `docs/standards/`                              | Adopted Famiglio standards from `famiglio/rede`                                                                              |
 | `.github/workflows/`                           | CI check workflows, and the release and publish workflows                                                                    |
 | `.github/ISSUE_TEMPLATE/`                      | Plan, task, bug report, and feature request issue forms; the pull request template sits beside this folder                   |
-| `.github/rulesets/`                            | Branch protection ruleset for `main`, applied to GitHub by a maintainer                                                      |
+| `.github/rulesets/`                            | Rulesets for `main` and the `v*` tags, applied to GitHub by a maintainer                                                     |
 | `.github/renovate.json5`                       | Weekly Renovate configuration for dependencies and pinned GitHub Actions                                                     |
 | `.coderabbit.yaml`                             | CodeRabbit v3 configuration mapping repository files to `ARCHITECTURE.md` and `docs/standards/`                              |
 | `.changeset/`                                  | Changesets configuration (fixed versioning) and pending release notes                                                        |
