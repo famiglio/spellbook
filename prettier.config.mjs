@@ -12,7 +12,10 @@ export default mergeConfigs(spellbook, {
   overrides: [
     {
       ...overrides.jsonc,
-      files: [...overrides.jsonc.files, 'packages/ide-config/vscode/*.json'],
+      files: [
+        ...overrides.jsonc.files,
+        'packages/ide-config/assets/vscode/*.json',
+      ],
       options: {
         ...overrides.jsonc.options,
         parser: 'jsonc',
