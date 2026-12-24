@@ -7,9 +7,9 @@ import path from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { createSandbox, PACKAGE, type Sandbox } from './git.js';
+import { ASSETS, createSandbox, type Sandbox } from './git.js';
 
-const ATTRIBUTES = readFileSync(path.join(PACKAGE, '.gitattributes'), 'utf8');
+const ATTRIBUTES = readFileSync(path.join(ASSETS, '.gitattributes'), 'utf8');
 
 describe('.gitattributes', () => {
   let sandbox: Sandbox;

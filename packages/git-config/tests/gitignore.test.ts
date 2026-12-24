@@ -7,7 +7,7 @@ import path from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { createSandbox, PACKAGE, type Sandbox } from './git.js';
+import { ASSETS, createSandbox, type Sandbox } from './git.js';
 
 describe('.gitignore', () => {
   let sandbox: Sandbox;
@@ -16,7 +16,7 @@ describe('.gitignore', () => {
     sandbox = createSandbox();
     sandbox.write(
       '.gitignore',
-      readFileSync(path.join(PACKAGE, '.gitignore'), 'utf8'),
+      readFileSync(path.join(ASSETS, '.gitignore'), 'utf8'),
     );
   });
 
