@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 
 import ts from 'typescript';
 
-const FOLDER = path.join(import.meta.dirname, '..', 'vscode');
+const FOLDER = path.join(import.meta.dirname, '..', 'assets', 'vscode');
 
 /**
  * The fields of `extensions.json`.

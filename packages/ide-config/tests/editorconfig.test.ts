@@ -23,7 +23,7 @@ describe('.editorconfig', () => {
       '[*]\nindent_size=7\nmax_line_length=33\n',
     );
     cpSync(
-      path.join(import.meta.dirname, '..', '.editorconfig'),
+      path.join(import.meta.dirname, '..', 'assets', '.editorconfig'),
       path.join(project, '.editorconfig'),
     );
   });
