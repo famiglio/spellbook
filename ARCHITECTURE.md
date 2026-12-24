@@ -52,6 +52,7 @@ These rules keep the monorepo predictable across changes:
 - **Lockstep versioning.** `.changeset/config.json` places all nine public packages in one `fixed` group. Every release shares a single version number and one Git tag (`v<version>`).
 - **One source for the Prettier ignores.** `packages/prettier-config/src/prettierignore.ts` is the source of `assets/.prettierignore`, which `pnpm build` writes, and `pnpm sync:fix` copies that file to the root. Never edit either copy by hand.
 - **One companion skill per package.** Each package in `packages/<name>` has a matching skill in `packages/<name>/skills/spellbook-<verb>-<object>/SKILL.md`, named as [Skills](docs/standards/skills.md) says, such as `spellbook-configure-eslint` for `eslint-plugin`; [the list of the skills](docs/skills.md) maps each skill to its package. The package publishes its skill (`skills/**` in `files`), so `npx skills sync` gives a project the skill of the version that it installs. `.claude-plugin/marketplace.json` lists the skill folders, so that `npx skills add famiglio/spellbook` finds them at that depth. Update the skill and the package `README.md` in the same pull request when package behavior changes.
+- **One source for the config files.** The files that a skill adds to a project, such as `eslint.config.mjs`, live in `packages/<name>/assets/`. The skill copies them from `node_modules/@famiglio/<name>/assets/` and never repeats their text. `pnpm validate:skill-assets` checks it. ESLint, Prettier and CSpell also find the config file in an `assets/` folder, and use it for the files next to it, so it must work there too.
 - **Read-only adopted standards.** Files in `docs/standards/*.md` are unchanged copies from `famiglio/rede` and are excluded from ESLint and CSpell. Record any project-specific departure in `docs/standards/<standard>.local.md`.
 
 ## Task orchestration
@@ -101,7 +102,7 @@ The same tools run locally before each commit and in CI on GitHub:
 | On GitHub   | Commitlint on the pull request title and every commit in the pull request                                         | `.github/workflows/check-pr-title.yml`     |
 | On GitHub   | `actionlint` and `zizmor` on the workflow files                                                                   | `.github/workflows/check-workflows.yml`    |
 | On GitHub   | Each `validate:config:*` script (CodeRabbit, Lefthook, and Renovate configs)                                      | `.github/workflows/validate-configs.yml`   |
-| On GitHub   | `pnpm validate:skills` on `packages/*/skills/**`                                                                  | `.github/workflows/validate-skills.yml`    |
+| On GitHub   | `pnpm validate:skills` on `packages/*/skills/**`, then `pnpm validate:skill-assets`                               | `.github/workflows/validate-skills.yml`    |
 
 Two more workflows make the releases. Every Wednesday, or with `pnpm start:release`, `.github/workflows/release-packages.yml` opens the version pull request when changesets exist. After its merge, the same workflow creates the tag and the GitHub release. The tag starts `.github/workflows/publish-npm.yml`, which packs the packages and, after a maintainer approves the `npm` environment, publishes the same tarballs. [Contributing](CONTRIBUTING.md#release-a-new-version) describes the full release flow.
 

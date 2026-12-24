@@ -164,6 +164,7 @@ Run a script with `pnpm <script>`:
 | `validate:config:lefthook`   | Checks `.config/lefthook.yml` with Lefthook                                                                                                         | No            |
 | `validate:config:renovate`   | Checks `.github/renovate.json5` with `renovate-config-validator --strict`                                                                           | No            |
 | `validate:skills`            | Checks every `SKILL.md` in `packages/*/skills/` against the Agent Skills spec and `docs/standards/skills.md`                                        | No            |
+| `validate:skill-assets`      | Checks that each skill copies every file in the `assets/` of its package, and does not repeat its text                                              | No            |
 | `sync:fix`                   | Copies the shared files with `rites sync`                                                                                                           | Yes           |
 | `sync:version`               | Runs `sync:version:node` and `sync:version:pnpm`                                                                                                    | No            |
 | `sync:version:node`          | Checks that `.nvmrc` and `engines.node` match the latest LTS release in their Node.js major                                                         | No            |
@@ -178,7 +179,7 @@ Run a script with `pnpm <script>`:
 | `start:release`              | Starts the workflow that opens the version pull request, waits for it, and prints the link. See [Start a release by hand](#start-a-release-by-hand) | No            |
 
 - `lint:js`, `lint:json`, `lint:md`, and `lint:shell` check one file kind; put `fix` before the kind (such as `lint:fix:md`) to fix it. [package.json](docs/standards/packagejson.md) explains the naming pattern.
-- `start:release`, the `sync*` commands, and the `validate:*` commands run through `@famiglio/rites`.
+- `start:release`, the `sync*` commands, and the `validate:*` commands run through `@famiglio/rites`, except `validate:skill-assets`, which is a script of `packages/shared-spells`.
 - `sync:version:node` and `sync:fix:version:node` check LTS releases in the current major. Pass `--allow-major` to move to a newer LTS major (`engines.node` holds the major range; `.nvmrc` holds the exact version).
 - `sync:fix:version:pnpm` stays within the current major unless you pass `--allow-major` after reviewing release notes.
 - `bump:version` queries GitHub for pull request links via `@changesets/changelog-github`, so it needs `GITHUB_TOKEN` when run locally.

@@ -50,6 +50,7 @@
     "./test/vitest.json": "./presets/test/vitest.json"
   },
   "files": [
+    "assets/**",
     "presets/**/*.json",
     "skills/**"
   ],

@@ -36,6 +36,14 @@ ignorePaths:
   - './cspell/**'
 ```
 
+The package also has both files ready, with an ignore for the Famiglio standards. To copy it:
+
+```sh
+mkdir -p .config/cspell
+cp -n node_modules/@famiglio/cspell-config/assets/.config/cspell.yaml .config/cspell.yaml
+cp -n node_modules/@famiglio/cspell-config/assets/.config/cspell/project-words.txt .config/cspell/project-words.txt
+```
+
 The project dictionary collects the words of your project: add one word per line, or let the editor add them. CSpell also finds `.config/cspell.yaml` on its own, so the command line and the editor need no extra options.
 
 To check other languages, import another configuration instead of the default one:

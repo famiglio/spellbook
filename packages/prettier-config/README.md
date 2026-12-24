@@ -22,6 +22,12 @@ Create `prettier.config.mjs` (or `prettier.config.ts`) in the project root:
 export { default } from '@famiglio/prettier-config';
 ```
 
+The package also has a file ready, with comments that show where plugins and overrides go. To copy it:
+
+```sh
+cp -n node_modules/@famiglio/prettier-config/assets/prettier.config.mjs prettier.config.mjs
+```
+
 Or reference the package from `package.json`:
 
 ```json

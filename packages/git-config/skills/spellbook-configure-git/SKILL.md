@@ -38,7 +38,7 @@ metadata:
    git config --local --replace-all include.path ../node_modules/@famiglio/git-config/assets/.gitconfig '(^\.\./\.gitconfig$|@famiglio/git-config/)'
    git config --show-origin --get alias.lg
    
-   # Global: locate the package, add the platform config (.gitconfig-linux, -macos, or -windows) and .gitconfig, set attributes/excludes if unset, and create ~/.gitconfig.local
+   # Global: locate the package, add the platform config (this is for Linux: use $PKG_ROOT/.gitconfig-macos or $PKG_ROOT/.gitconfig-windows on the others) and .gitconfig, set attributes/excludes if unset, and create ~/.gitconfig.local
    PKG_ROOT="$(pnpm root --global)/@famiglio/git-config/assets"
    git config --global --get-all include.path
    git config --global --add include.path "$PKG_ROOT/.gitconfig-linux"

@@ -35,6 +35,12 @@ import famiglio from '@famiglio/eslint-plugin';
 export default defineConfig([famiglio.configs.recommended]);
 ```
 
+The package also has this file ready, with an ignore for the Famiglio standards. To copy it:
+
+```sh
+cp -n node_modules/@famiglio/eslint-plugin/assets/eslint.config.mjs eslint.config.mjs
+```
+
 For a Next.js application, use `nextjs` instead of `recommended`:
 
 ```ts

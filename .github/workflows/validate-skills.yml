@@ -36,3 +36,7 @@ jobs:
 
       - name: Validate Skills
         run: pnpm validate:skills
+
+      # Each skill copies the files that its package publishes in assets/.
+      - name: Validate the assets of the skills
+        run: pnpm validate:skill-assets
