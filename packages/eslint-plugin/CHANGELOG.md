@@ -1,5 +1,19 @@
 # @famiglio/eslint-plugin
 
+## 7.0.0
+
+### Minor Changes
+
+- [#134](https://github.com/famiglio/spellbook/pull/134) [`f6bbed1`](https://github.com/famiglio/spellbook/commit/f6bbed130c5defa4ed527fb6314ed74eb0185767) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Publish the config file of each tool, such as `eslint.config.mjs` or `tsconfig.json`, in the `assets/` folder of its package. The companion skill now copies the file from `node_modules`, so a project always gets the one of the version that it installs.
+
+- [#127](https://github.com/famiglio/spellbook/pull/127) [`329f989`](https://github.com/famiglio/spellbook/commit/329f9897ea7a50480dbecd4fd4d48e9098d90f84) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Each package now publishes its companion agent skill in `skills/`. Run `npx skills sync -y` in a project to link the skill of the version that it installs. `npx skills add famiglio/spellbook` still works, and `npx skills update` moves an installed skill to its new path by itself.
+
+### Patch Changes
+
+- [#133](https://github.com/famiglio/spellbook/pull/133) [`3395a52`](https://github.com/famiglio/spellbook/commit/3395a52de2adf070c12f83502c681888eddfc09a) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Turn off `unicorn/single-line-block-comment-style`, which eslint-plugin-unicorn 81 adds to its recommended rules. `eslint --fix` no longer rewrites a one-line JSDoc comment, such as `/** The answer. */`, as a block without the `*` prefix.
+- Updated dependencies [[`329f989`](https://github.com/famiglio/spellbook/commit/329f9897ea7a50480dbecd4fd4d48e9098d90f84)]:
+  - @famiglio/shared-spells@7.0.0
+
 ## 6.0.0
 
 ### Major Changes

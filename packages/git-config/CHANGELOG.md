@@ -1,5 +1,15 @@
 # @famiglio/git-config
 
+## 7.0.0
+
+### Major Changes
+
+- [#128](https://github.com/famiglio/spellbook/pull/128) [`046faec`](https://github.com/famiglio/spellbook/commit/046faec02f64eaf898c04e668aa384a259415f74) Thanks [@dcdavidev](https://github.com/dcdavidev)! - The Git files move to `assets/`, so that Git does not apply them to the folder of the package. The exports, such as `@famiglio/git-config/gitconfig`, keep their names, but the paths in `node_modules` change, and Git skips a missing `include.path` without an error. Include `../node_modules/@famiglio/git-config/assets/.gitconfig`, change the scripts that copy a file of the package, and follow "Move from version 6" in the README.
+
+### Minor Changes
+
+- [#127](https://github.com/famiglio/spellbook/pull/127) [`329f989`](https://github.com/famiglio/spellbook/commit/329f9897ea7a50480dbecd4fd4d48e9098d90f84) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Each package now publishes its companion agent skill in `skills/`. Run `npx skills sync -y` in a project to link the skill of the version that it installs. `npx skills add famiglio/spellbook` still works, and `npx skills update` moves an installed skill to its new path by itself.
+
 ## 6.0.0
 
 ### Major Changes

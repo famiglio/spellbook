@@ -1,5 +1,15 @@
 # @famiglio/ide-config
 
+## 7.0.0
+
+### Major Changes
+
+- [#129](https://github.com/famiglio/spellbook/pull/129) [`7c858a8`](https://github.com/famiglio/spellbook/commit/7c858a82da5894d0c4572fc21c580a0b66307676) Thanks [@dcdavidev](https://github.com/dcdavidev)! - `.editorconfig` and `vscode/` move to `assets/`, so that the editors do not apply them to the folder of the package. The exports, such as `@famiglio/ide-config/editorconfig`, keep their names, but the paths in `node_modules` change: copy the files from `node_modules/@famiglio/ide-config/assets/`.
+
+### Minor Changes
+
+- [#127](https://github.com/famiglio/spellbook/pull/127) [`329f989`](https://github.com/famiglio/spellbook/commit/329f9897ea7a50480dbecd4fd4d48e9098d90f84) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Each package now publishes its companion agent skill in `skills/`. Run `npx skills sync -y` in a project to link the skill of the version that it installs. `npx skills add famiglio/spellbook` still works, and `npx skills update` moves an installed skill to its new path by itself.
+
 ## 6.0.0
 
 ### Major Changes
