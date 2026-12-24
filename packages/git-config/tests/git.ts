@@ -9,9 +9,9 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 /**
- * The folder of the package, which holds the files to test.
+ * The `assets/` folder of the package, which holds the files to test.
  */
-export const PACKAGE = path.dirname(import.meta.dirname);
+export const ASSETS = path.join(path.dirname(import.meta.dirname), 'assets');
 
 /**
  * The result of a Git command.
@@ -67,7 +67,7 @@ export function createSandbox(...includes: string[]): Sandbox {
     includes
       .map(
         (file) =>
-          `[include]\npath=${JSON.stringify(path.join(PACKAGE, file))}\n`,
+          `[include]\npath=${JSON.stringify(path.join(ASSETS, file))}\n`,
       )
       .join(''),
   );
