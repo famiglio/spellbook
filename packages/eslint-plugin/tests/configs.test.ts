@@ -175,6 +175,33 @@ describe('@famiglio/eslint-plugin (recommended)', () => {
     ).toEqual(['jsdoc/require-file-overview']);
   });
 
+  it.each([
+    ['one line', ['/** Number of seconds to wait for a reply. */']],
+    [
+      'several lines',
+      ['/**', ' * Number of seconds to wait for a reply.', ' */'],
+    ],
+  ])('keeps a JSDoc comment on %s when it fixes', async (_name, comment) => {
+    const code = [
+      ...headerLines,
+      ...comment,
+      'export const answer = 42;',
+      '',
+    ].join('\n');
+    const eslint = new ESLint({
+      fix: true,
+      overrideConfigFile: true,
+      overrideConfig: recommended,
+    });
+    const [result] = await eslint.lintText(code, {
+      filePath: path.join(process.cwd(), 'src/example.ts'),
+    });
+
+    expect(result?.messages).toEqual([]);
+    // ESLint sets `output` only when a fix changes the code.
+    expect(result?.output).toBeUndefined();
+  });
+
   it('requires kebab-case file names', async () => {
     expect(
       await ruleIdsFor(recommended, `${header}export {};\n`, 'src/MyModule.ts'),
