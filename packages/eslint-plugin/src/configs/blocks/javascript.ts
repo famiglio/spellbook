@@ -83,6 +83,8 @@ export const javascriptBlock: Linter.Config[] = defineConfig([
       'unicorn/name-replacements': 'off',
       'unicorn/no-top-level-side-effects': 'off',
       'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
+      // Its fix rewrites `/** Text. */` as a block without the `*` prefix.
+      'unicorn/single-line-block-comment-style': 'off',
       'unicorn/no-process-exit': 'off',
     },
   },
