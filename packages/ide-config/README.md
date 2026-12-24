@@ -7,11 +7,13 @@ Shareable editor files for projects that use the spellbook configurations, in on
 - an [EditorConfig](https://editorconfig.org) file with the indentation and line rules of [`@famiglio/prettier-config`](https://github.com/famiglio/spellbook/tree/main/packages/prettier-config), so files look the same before and after Prettier formats them;
 - [VS Code](https://code.visualstudio.com/) settings and extension recommendations for ESLint, Prettier, Commitlint, TypeScript, Git/GitHub, and Next.js, with optional parts for CSpell, Vitest, Turborepo, Rust, Python, and Go.
 
-| File                     | Copy it to                | Export                                        |
-| ------------------------ | ------------------------- | --------------------------------------------- |
-| `.editorconfig`          | `.editorconfig`           | `@famiglio/ide-config/editorconfig`           |
-| `vscode/settings.json`   | `.vscode/settings.json`   | `@famiglio/ide-config/vscode/settings.json`   |
-| `vscode/extensions.json` | `.vscode/extensions.json` | `@famiglio/ide-config/vscode/extensions.json` |
+| File                            | Copy it to                | Export                                        |
+| ------------------------------- | ------------------------- | --------------------------------------------- |
+| `assets/.editorconfig`          | `.editorconfig`           | `@famiglio/ide-config/editorconfig`           |
+| `assets/vscode/settings.json`   | `.vscode/settings.json`   | `@famiglio/ide-config/vscode/settings.json`   |
+| `assets/vscode/extensions.json` | `.vscode/extensions.json` | `@famiglio/ide-config/vscode/extensions.json` |
+
+In version 6 the files were in the root of the package. The exports keep their names, so only a path in `node_modules`, such as a copy command, needs `assets/`.
 
 ## Install
 
@@ -26,19 +28,19 @@ Editors read `.editorconfig` only from the folders of your project, and VS Code 
 On macOS and Linux:
 
 ```sh
-cp node_modules/@famiglio/ide-config/.editorconfig .editorconfig
+cp node_modules/@famiglio/ide-config/assets/.editorconfig .editorconfig
 mkdir -p .vscode
-cp node_modules/@famiglio/ide-config/vscode/settings.json .vscode/settings.json
-cp node_modules/@famiglio/ide-config/vscode/extensions.json .vscode/extensions.json
+cp node_modules/@famiglio/ide-config/assets/vscode/settings.json .vscode/settings.json
+cp node_modules/@famiglio/ide-config/assets/vscode/extensions.json .vscode/extensions.json
 ```
 
 On Windows (PowerShell):
 
 ```powershell
-Copy-Item node_modules/@famiglio/ide-config/.editorconfig .editorconfig
+Copy-Item node_modules/@famiglio/ide-config/assets/.editorconfig .editorconfig
 New-Item -ItemType Directory -Force .vscode
-Copy-Item node_modules/@famiglio/ide-config/vscode/settings.json .vscode/settings.json
-Copy-Item node_modules/@famiglio/ide-config/vscode/extensions.json .vscode/extensions.json
+Copy-Item node_modules/@famiglio/ide-config/assets/vscode/settings.json .vscode/settings.json
+Copy-Item node_modules/@famiglio/ide-config/assets/vscode/extensions.json .vscode/extensions.json
 ```
 
 Then reopen the project in VS Code. It offers to install the recommended extensions, and asks whether to use the TypeScript version of the workspace: choose **Allow**. Most other editors read `.editorconfig` without a plugin.

@@ -29,14 +29,13 @@
   },
   "type": "module",
   "exports": {
-    "./editorconfig": "./.editorconfig",
+    "./editorconfig": "./assets/.editorconfig",
     "./package.json": "./package.json",
-    "./vscode/extensions.json": "./vscode/extensions.json",
-    "./vscode/settings.json": "./vscode/settings.json"
+    "./vscode/extensions.json": "./assets/vscode/extensions.json",
+    "./vscode/settings.json": "./assets/vscode/settings.json"
   },
   "files": [
-    ".editorconfig",
-    "vscode",
+    "assets/**",
     "skills/**"
   ],
   "scripts": {
