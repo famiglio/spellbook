@@ -67,6 +67,7 @@
     "validate:config:lefthook": "pnpm run .cmd:rites validate config lefthook",
     "validate:config:renovate": "pnpm run .cmd:rites validate config renovate",
     "validate:configs": "pnpm run --no-bail \"/^validate:config:/\"",
+    "validate:skill-assets": "pnpm --filter @famiglio/shared-spells run validate:skill-assets",
     "validate:skills": "pnpm run .cmd:rites validate skills \"packages/*/skills\" --include-gitignore"
   },
   "devDependencies": {

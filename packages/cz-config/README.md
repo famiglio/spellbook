@@ -20,6 +20,12 @@ Create `cz.config.mjs` in the project root:
 export { default } from '@famiglio/cz-config';
 ```
 
+The package also has a file ready, with a comment that shows how to turn on the emoji. To copy it:
+
+```sh
+cp -n node_modules/@famiglio/cz-config/assets/cz.config.mjs cz.config.mjs
+```
+
 Then write a commit:
 
 ```sh

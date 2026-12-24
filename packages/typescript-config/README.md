@@ -45,6 +45,15 @@ A project uses up to three kinds of preset:
 }
 ```
 
+The package also has these three files ready. To copy them:
+
+```sh
+mkdir -p tests
+cp -n node_modules/@famiglio/typescript-config/assets/tsconfig.json tsconfig.json
+cp -n node_modules/@famiglio/typescript-config/assets/tsconfig.build.json tsconfig.build.json
+cp -n node_modules/@famiglio/typescript-config/assets/tests/tsconfig.json tests/tsconfig.json
+```
+
 `package.json`:
 
 ```json

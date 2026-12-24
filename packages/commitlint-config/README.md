@@ -20,6 +20,12 @@ Create `commitlint.config.mjs` in the project root:
 export { default } from '@famiglio/commitlint-config';
 ```
 
+The package also has a file ready, with the type of the configuration. To copy it:
+
+```sh
+cp -n node_modules/@famiglio/commitlint-config/assets/commitlint.config.mjs commitlint.config.mjs
+```
+
 Check the last commit message:
 
 ```sh
