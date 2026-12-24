@@ -36,7 +36,8 @@
   },
   "files": [
     ".editorconfig",
-    "vscode"
+    "vscode",
+    "skills/**"
   ],
   "scripts": {
     ".cmd:tsc": "pnpm exec tsc",

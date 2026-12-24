@@ -89,7 +89,8 @@
   "files": [
     "assets/**",
     "dist/**",
-    "!**/*.tsbuildinfo"
+    "!**/*.tsbuildinfo",
+    "skills/**"
   ],
   "scripts": {
     ".cmd:tsc": "pnpm exec tsc",

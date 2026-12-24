@@ -94,7 +94,8 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist/**",
-    "!**/*.tsbuildinfo"
+    "!**/*.tsbuildinfo",
+    "skills/**"
   ],
   "scripts": {
     ".cmd:tsc": "pnpm exec tsc",

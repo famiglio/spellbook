@@ -81,7 +81,7 @@ In Visual Studio Code, open the repository and accept the recommended extensions
 1. [Set up a development environment](#set-up-a-development-environment).
 2. Check open work (`git status --short`, `gh issue list`, `gh pr list`) and claim or open an issue as [Work on an issue](docs/standards/work-on-issue.md) says. A small change does not need an issue.
 3. Create a branch from an up-to-date `main`, named `<type>/<issue>-<slug>`, such as `feat/14-dark-theme`, or `<type>/<slug>` without an issue.
-4. Make the change. [AGENTS.md](AGENTS.md#before-you-edit) lists the standard for each kind of file, for people too. Update tests, the package `README.md`, and the companion skill in `skills/` when a package's behavior or options change.
+4. Make the change. [AGENTS.md](AGENTS.md#before-you-edit) lists the standard for each kind of file, for people too. Update tests, the package `README.md`, and the companion skill in `packages/<name>/skills/` when a package's behavior or options change.
 5. Rebuild if you changed `packages/`, then run the checks:
 
    ```sh
@@ -163,7 +163,7 @@ Run a script with `pnpm <script>`:
 | `validate:config:coderabbit` | Checks `.coderabbit.yaml` with the CodeRabbit CLI (`coderabbit` must be installed)                                                                  | No            |
 | `validate:config:lefthook`   | Checks `.config/lefthook.yml` with Lefthook                                                                                                         | No            |
 | `validate:config:renovate`   | Checks `.github/renovate.json5` with `renovate-config-validator --strict`                                                                           | No            |
-| `validate:skills`            | Checks every `SKILL.md` in `skills/` against the Agent Skills spec and `docs/standards/skills.md`                                                   | No            |
+| `validate:skills`            | Checks every `SKILL.md` in `packages/*/skills/` against the Agent Skills spec and `docs/standards/skills.md`                                        | No            |
 | `sync:fix`                   | Copies the shared files with `rites sync`                                                                                                           | Yes           |
 | `sync:version`               | Runs `sync:version:node` and `sync:version:pnpm`                                                                                                    | No            |
 | `sync:version:node`          | Checks that `.nvmrc` and `engines.node` match the latest LTS release in their Node.js major                                                         | No            |
@@ -201,7 +201,7 @@ When a hook blocks a commit, fix the reported problem, stage the updated files, 
 - **A Conventional Commits title** (with the type emoji from `cz.config.mjs`, such as `feat(@famiglio/eslint-plugin): ✨ add a rule`), because squash merge uses the title as the commit message on `main`.
 - **Tests** for new behavior and bug fixes, as [Testing](docs/standards/testing.md) says.
 - **JSDoc comments** on new and changed public exports.
-- **Documentation and skills in the same pull request:** update the package `README.md`, companion skill in `skills/`, and [Architecture](ARCHITECTURE.md) when behavior or structure changes, and add a changeset when users will notice.
+- **Documentation and skills in the same pull request:** update the package `README.md`, companion skill in `packages/<name>/skills/`, and [Architecture](ARCHITECTURE.md) when behavior or structure changes, and add a changeset when users will notice.
 - **Shared dependency versions** kept in the `catalog:` of `pnpm-workspace.yaml` when multiple packages use them. A peer of a published package uses `catalog:peers` instead, with the widest range that the code supports.
 
 A maintainer reviews the pull request and merges it with a squash merge. CodeRabbit, an AI reviewer, may comment too: check its suggestions against the code, fix real issues, or explain why a suggestion does not apply.

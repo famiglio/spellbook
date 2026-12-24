@@ -26,7 +26,13 @@ Each package `README.md` explains how to install and use it.
 
 ## Agent skills
 
-Coding agents can learn to set up and use these packages with the [spellbook agent skills](./skills/README.md):
+Coding agents can learn to set up and use these packages with the [spellbook agent skills](./docs/skills.md). Each package publishes its own skill, so a project gets the skill of the version that it installs:
+
+```sh
+npx skills sync -y
+```
+
+Or add them all from GitHub:
 
 ```sh
 npx skills add famiglio/spellbook

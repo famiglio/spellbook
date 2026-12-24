@@ -37,7 +37,8 @@
     ".gitconfig-linux",
     ".gitconfig-macos",
     ".gitconfig-windows",
-    ".gitignore"
+    ".gitignore",
+    "skills/**"
   ],
   "scripts": {
     ".cmd:tsc": "pnpm exec tsc",

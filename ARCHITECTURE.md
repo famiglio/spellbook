@@ -6,11 +6,11 @@ How spellbook is built: what it holds, how the packages and skills fit together,
 
 Spellbook packages Famiglio's shared developer configurations and utilities as npm packages and companion agent skills. Each part has one main reader:
 
-| Part      | Path              | For                | Holds                                                                            |
-| --------- | ----------------- | ------------------ | -------------------------------------------------------------------------------- |
-| Packages  | `packages/`       | Projects and tools | Nine public `@famiglio/*` packages for linting, formatting, types, Git, and IDEs |
-| Skills    | `skills/`         | Coding agents      | Nine companion skills (one per package) following the Agent Skills specification |
-| Standards | `docs/standards/` | People and agents  | Unchanged copies of the Famiglio conventions adopted from `famiglio/rede`        |
+| Part      | Path                 | For                | Holds                                                                            |
+| --------- | -------------------- | ------------------ | -------------------------------------------------------------------------------- |
+| Packages  | `packages/`          | Projects and tools | Nine public `@famiglio/*` packages for linting, formatting, types, Git, and IDEs |
+| Skills    | `packages/*/skills/` | Coding agents      | Nine companion skills (one per package) following the Agent Skills specification |
+| Standards | `docs/standards/`    | People and agents  | Unchanged copies of the Famiglio conventions adopted from `famiglio/rede`        |
 
 ## Packages and dependency graph
 
@@ -51,7 +51,7 @@ These rules keep the monorepo predictable across changes:
 - **One shared dependency catalog.** Shared dependency versions live in `pnpm-workspace.yaml` under `catalog:`, the wider ranges that the published packages accept as peers live under `catalogs.peers` (used as `catalog:peers`, and left alone by Renovate), workspace references use `workspace:*`, and build scripts are restricted with `allowBuilds`. Nothing is hoisted for Prettier: `@famiglio/prettier-config` lists its plugins by absolute path.
 - **Lockstep versioning.** `.changeset/config.json` places all nine public packages in one `fixed` group. Every release shares a single version number and one Git tag (`v<version>`).
 - **One source for the Prettier ignores.** `packages/prettier-config/src/prettierignore.ts` is the source of `assets/.prettierignore`, which `pnpm build` writes, and `pnpm sync:fix` copies that file to the root. Never edit either copy by hand.
-- **One companion skill per package.** Each package in `packages/<name>` has a matching skill in `skills/spellbook-<verb>-<object>/SKILL.md`, named as [Skills](docs/standards/skills.md) says, such as `spellbook-configure-eslint` for `eslint-plugin`; [the list of the skills](skills/README.md) maps each skill to its package. Update the skill and the package `README.md` in the same pull request when package behavior changes.
+- **One companion skill per package.** Each package in `packages/<name>` has a matching skill in `packages/<name>/skills/spellbook-<verb>-<object>/SKILL.md`, named as [Skills](docs/standards/skills.md) says, such as `spellbook-configure-eslint` for `eslint-plugin`; [the list of the skills](docs/skills.md) maps each skill to its package. The package publishes its skill (`skills/**` in `files`), so `npx skills sync` gives a project the skill of the version that it installs. `.claude-plugin/marketplace.json` lists the skill folders, so that `npx skills add famiglio/spellbook` finds them at that depth. Update the skill and the package `README.md` in the same pull request when package behavior changes.
 - **Read-only adopted standards.** Files in `docs/standards/*.md` are unchanged copies from `famiglio/rede` and are excluded from ESLint and CSpell. Record any project-specific departure in `docs/standards/<standard>.local.md`.
 
 ## Task orchestration
@@ -70,7 +70,7 @@ Two layers run tasks across the repository:
 | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`          | Instructions for AI agents and the list of adopted standards with their `rede` version                                       |
 | `CODE_OF_CONDUCT.md`, `SECURITY.md`, `LICENSE` | Community code of conduct, private vulnerability policy, and MIT license                                                     |
 | `packages/`                                    | The nine published `@famiglio/*` workspace packages                                                                          |
-| `skills/`                                      | The nine companion agent skills and their [overview](skills/README.md)                                                       |
+| `.claude-plugin/marketplace.json`              | The list of the skill folders in `packages/*/skills/`, which `npx skills add famiglio/spellbook` reads                       |
 | `assets/`                                      | The logo, as JPEG, and the banner of the `README.md`                                                                         |
 | `docs/standards/`                              | Adopted Famiglio standards from `famiglio/rede`                                                                              |
 | `.github/workflows/`                           | CI check workflows, and the release and publish workflows                                                                    |
@@ -101,7 +101,7 @@ The same tools run locally before each commit and in CI on GitHub:
 | On GitHub   | Commitlint on the pull request title and every commit in the pull request                                         | `.github/workflows/check-pr-title.yml`     |
 | On GitHub   | `actionlint` and `zizmor` on the workflow files                                                                   | `.github/workflows/check-workflows.yml`    |
 | On GitHub   | Each `validate:config:*` script (CodeRabbit, Lefthook, and Renovate configs)                                      | `.github/workflows/validate-configs.yml`   |
-| On GitHub   | `pnpm validate:skills` on `skills/**`                                                                             | `.github/workflows/validate-skills.yml`    |
+| On GitHub   | `pnpm validate:skills` on `packages/*/skills/**`                                                                  | `.github/workflows/validate-skills.yml`    |
 
 Two more workflows make the releases. Every Wednesday, or with `pnpm start:release`, `.github/workflows/release-packages.yml` opens the version pull request when changesets exist. After its merge, the same workflow creates the tag and the GitHub release. The tag starts `.github/workflows/publish-npm.yml`, which packs the packages and, after a maintainer approves the `npm` environment, publishes the same tarballs. [Contributing](CONTRIBUTING.md#release-a-new-version) describes the full release flow.
 

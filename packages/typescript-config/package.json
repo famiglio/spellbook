@@ -50,7 +50,8 @@
     "./test/vitest.json": "./presets/test/vitest.json"
   },
   "files": [
-    "presets/**/*.json"
+    "presets/**/*.json",
+    "skills/**"
   ],
   "scripts": {
     ".cmd:vitest": "pnpm exec vitest",

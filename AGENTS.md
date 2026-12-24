@@ -83,7 +83,7 @@ Read the standard that covers the files you change. Names of files follow the [f
 | `CONTRIBUTING.md`                                     | [Development environment](docs/standards/development-environment.md) |
 | `SECURITY.md`                                         | [Vulnerabilities](docs/standards/vulnerabilities.md)                 |
 | Versions, changelogs, `.changeset/`, publishing       | [Releases](docs/standards/releases.md)                               |
-| `skills/`                                             | [Skills](docs/standards/skills.md)                                   |
+| `packages/*/skills/`, `.claude-plugin/`               | [Skills](docs/standards/skills.md)                                   |
 
 When you change the structure, the checks, or the public scripts, update [Architecture](ARCHITECTURE.md) and the [scripts in CONTRIBUTING.md](CONTRIBUTING.md#scripts) in the same change.
 
@@ -129,7 +129,7 @@ Read the standard that covers your work. If `docs/standards/` also has a `<stand
 
 1. Run `pnpm build` if you changed any package in `packages/`.
 2. Run `pnpm lint+fmt:fix`, and read the diff: it can change files that you did not edit.
-3. Run `pnpm lint+fmt:check`, `pnpm lint:spelling`, `pnpm lint:types`, and `pnpm test`. Run `pnpm validate:configs` too if you changed `.coderabbit.yaml`, `.config/lefthook.yml`, or `.github/renovate.json5`, and `pnpm validate:skills` if you changed `skills/`.
+3. Run `pnpm lint+fmt:check`, `pnpm lint:spelling`, `pnpm lint:types`, and `pnpm test`. Run `pnpm validate:configs` too if you changed `.coderabbit.yaml`, `.config/lefthook.yml`, or `.github/renovate.json5`, and `pnpm validate:skills` if you changed a skill in `packages/*/skills/`.
 4. Fix each failure at its cause. Do not turn off a rule, or change a test, only to make a check pass.
 5. Report what you ran and what failed. Never say that a check passed if you did not run it.
 
