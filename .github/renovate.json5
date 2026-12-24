@@ -12,6 +12,22 @@
     // comment above them.
     'customManagers:githubActionsVersions',
   ],
+
+  // The agent skills are copies from other repositories, so Renovate does not
+  // update them. Setting ignorePaths replaces the list of config:recommended,
+  // so its entries are repeated here.
+  ignorePaths: [
+    '**/node_modules/**',
+    '**/bower_components/**',
+    '**/vendor/**',
+    '**/examples/**',
+    '**/__tests__/**',
+    '**/test/**',
+    '**/tests/**',
+    '**/__fixtures__/**',
+    '.agents/skills/**',
+    '.claude/skills/**',
+  ],
   // Times are in UTC.
   schedule: ['before 6am on monday'],
   labels: ['dependencies'],
