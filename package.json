@@ -50,7 +50,7 @@
     "preview:packs": "pnpm run .cmd:turbo run preview:pack",
     "start:release": "pnpm run .cmd:rites release --start",
     "sync:fix": "pnpm run --no-bail \"/^sync:fix:(?!version)/\"",
-    "sync:fix:gitattributes": "pnpm run .cmd:rites sync -o \"npm:@famiglio/git-config/.gitattributes\" -d .",
+    "sync:fix:gitattributes": "pnpm run .cmd:rites sync -o \"npm:@famiglio/git-config/assets/.gitattributes\" -d .",
     "sync:fix:license": "pnpm run .cmd:rites sync -o LICENSE -d \"packages/*\"",
     "sync:fix:prettierignore": "pnpm run .cmd:rites sync -o packages/prettier-config/assets/.prettierignore -d .",
     "sync:fix:version": "pnpm run --sequential \"/^sync:fix:version:/\"",

@@ -23,21 +23,17 @@
   },
   "type": "module",
   "exports": {
-    "./gitattributes": "./.gitattributes",
-    "./gitconfig": "./.gitconfig",
-    "./gitconfig-linux": "./.gitconfig-linux",
-    "./gitconfig-macos": "./.gitconfig-macos",
-    "./gitconfig-windows": "./.gitconfig-windows",
-    "./gitignore": "./.gitignore",
+    "./gitattributes": "./assets/.gitattributes",
+    "./gitconfig": "./assets/.gitconfig",
+    "./gitconfig-linux": "./assets/.gitconfig-linux",
+    "./gitconfig-macos": "./assets/.gitconfig-macos",
+    "./gitconfig-windows": "./assets/.gitconfig-windows",
+    "./gitignore": "./assets/.gitignore",
     "./package.json": "./package.json"
   },
   "files": [
-    ".gitattributes",
-    ".gitconfig",
-    ".gitconfig-linux",
-    ".gitconfig-macos",
-    ".gitconfig-windows",
-    ".gitignore",
+    "assets/**",
+    "assets/.gitignore",
     "skills/**"
   ],
   "scripts": {

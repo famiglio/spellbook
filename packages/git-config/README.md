@@ -10,14 +10,14 @@ pnpm add @famiglio/git-config
 
 ## Files
 
-| File                                       | Description                                                                                |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| [.gitconfig](./.gitconfig)                 | Main Git configuration with aliases and sensible defaults                                  |
-| [.gitconfig-linux](./.gitconfig-linux)     | Linux-specific settings (editor, credential cache)                                         |
-| [.gitconfig-macos](./.gitconfig-macos)     | macOS-specific settings (VS Code editor, Keychain credentials)                             |
-| [.gitconfig-windows](./.gitconfig-windows) | Windows-specific settings (VS Code editor, Git Credential Manager, symlinks)               |
-| [.gitattributes](./.gitattributes)         | Line ending normalization, language-aware diffs, binary file handling                      |
-| [.gitignore](./.gitignore)                 | Comprehensive global ignore patterns for macOS, Windows, Linux, editors, and build outputs |
+| File                                              | Description                                                                                |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| [.gitconfig](./assets/.gitconfig)                 | Main Git configuration with aliases and sensible defaults                                  |
+| [.gitconfig-linux](./assets/.gitconfig-linux)     | Linux-specific settings (editor, credential cache)                                         |
+| [.gitconfig-macos](./assets/.gitconfig-macos)     | macOS-specific settings (VS Code editor, Keychain credentials)                             |
+| [.gitconfig-windows](./assets/.gitconfig-windows) | Windows-specific settings (VS Code editor, Git Credential Manager, symlinks)               |
+| [.gitattributes](./assets/.gitattributes)         | Line ending normalization, language-aware diffs, binary file handling                      |
+| [.gitignore](./assets/.gitignore)                 | Comprehensive global ignore patterns for macOS, Windows, Linux, editors, and build outputs |
 
 ## Usage
 
@@ -27,7 +27,7 @@ pnpm add @famiglio/git-config
 # Install globally first
 pnpm add --global @famiglio/git-config
 
-PKG_DIR="$(pnpm root --global)/@famiglio/git-config"
+PKG_DIR="$(pnpm root --global)/@famiglio/git-config/assets"
 
 # Preserve existing unrelated include.path values
 EXISTING_PATHS=()
@@ -38,10 +38,9 @@ done < <(git config --global --get-all include.path 2> /dev/null || true)
 # Clear all include.path values
 git config --global --unset-all include.path 2> /dev/null || true
 
-# Restore unrelated paths (not managed by this package)
-MANAGED_PATHS=("$PKG_DIR/.gitconfig-linux" "$PKG_DIR/.gitconfig-macos" "$PKG_DIR/.gitconfig-windows" "$PKG_DIR/.gitconfig")
+# Restore unrelated paths: the ones of this package, in any version, go
 for path in "${EXISTING_PATHS[@]}"; do
-  if [[ ! " ${MANAGED_PATHS[@]} " =~ " ${path} " ]]; then
+  if [[ "$path" != *"/@famiglio/git-config/"* ]]; then
     git config --global --add include.path "$path"
   fi
 done
@@ -62,28 +61,41 @@ git config --global core.excludesFile "$PKG_DIR/.gitignore"
 
 ### As a Project-Local Config
 
-```bash
-# Symlink the main config (keeps package updates in sync)
-ln -s node_modules/@famiglio/git-config/.gitconfig .gitconfig
+Copy `.gitattributes` and `.gitignore`, so that they exist as real files in a fresh clone, before the dependencies are installed. `-i` asks before it overwrites a file; merge the rules of the project by hand if it has some:
 
-# Copy .gitattributes and .gitignore so they exist as real files in a
-# fresh clone, before dependencies are installed.
-# Uses -i to prompt before overwriting existing files; merge custom rules manually if present.
-cp -i node_modules/@famiglio/git-config/.gitattributes .gitattributes
-cp -i node_modules/@famiglio/git-config/.gitignore .gitignore
+```bash
+cp -i node_modules/@famiglio/git-config/assets/.gitattributes .gitattributes
+cp -i node_modules/@famiglio/git-config/assets/.gitignore .gitignore
 ```
 
-Then include `.gitconfig` from the local Git configuration. Git resolves the path from `.git/config`, so it is `../.gitconfig`. Git reads the committed `.gitattributes` and `.gitignore` by itself:
+Then include `.gitconfig` from the package, so that it follows each update of the package. Git resolves the path from `.git/config`, so it starts with `../`:
 
 ```bash
-git config --local --replace-all include.path ../.gitconfig '^\.\./\.gitconfig$'
+git config --local --replace-all include.path ../node_modules/@famiglio/git-config/assets/.gitconfig '@famiglio/git-config/'
 ```
 
 Git does not share `.git/config`, so every clone runs that command. Add it to the `prepare` script of `package.json`, which `pnpm install` runs. When the project already has a `prepare` script, append the command with `&&` instead of replacing it:
 
 ```json
-"prepare": "git config --local --replace-all include.path ../.gitconfig '^\\.\\./\\.gitconfig$'"
+"prepare": "git config --local --replace-all include.path ../node_modules/@famiglio/git-config/assets/.gitconfig \"@famiglio/git-config/\""
 ```
+
+> [!WARNING]
+> Git skips an `include.path` that does not exist, without an error. Check that the include works with `git config --show-origin --get alias.lg`: it names the file in `node_modules`.
+
+### Move from version 6
+
+Version 7 moves the files to `assets/`. The exports, such as `@famiglio/git-config/gitconfig`, keep their names.
+
+1. Replace the old include, `../.gitconfig` or `../node_modules/@famiglio/git-config/.gitconfig`, with the new one, and change the `prepare` script in the same way:
+
+   ```bash
+   git config --local --replace-all include.path ../node_modules/@famiglio/git-config/assets/.gitconfig '(^\.\./\.gitconfig$|@famiglio/git-config/)'
+   ```
+
+2. Delete the `.gitconfig` link of the project, if it has one: `rm .gitconfig`.
+3. For the global setup, run it again, with the new `PKG_DIR`.
+4. Change the scripts that copy a file of the package, such as `npm:@famiglio/git-config/.gitattributes`, to the path in `assets/`.
 
 ## Configuration Details
 
