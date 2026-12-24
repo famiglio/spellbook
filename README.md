@@ -4,6 +4,14 @@
 
 > Shared developer configurations, plugins, and utilities for Famiglio projects.
 
+## Contents
+
+- [What spellbook is](#what-spellbook-is)
+- [Packages](#packages)
+- [Agent skills](#agent-skills)
+- [Work on spellbook](#work-on-spellbook)
+- [License](#license)
+
 ## What spellbook is
 
 Spellbook is a pnpm and Turborepo monorepo of opinionated `@famiglio/*` packages for linting, formatting, spell checking, TypeScript presets, Git, editors, and Conventional Commits. It pairs with [Famiglio Rede](https://github.com/famiglio/rede): rede holds the standards and workflow skills, and spellbook holds the shareable tooling packages that projects install.
