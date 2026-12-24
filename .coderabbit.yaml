@@ -65,7 +65,7 @@ reviews:
         - files: 'docs/standards/vulnerabilities.md'
           applyTo: 'SECURITY.md'
         - files: 'docs/standards/skills.md'
-          applyTo: 'skills/**'
+          applyTo: 'packages/*/skills/**'
         - files: 'docs/standards/commit-messages.md'
           applyTo: 'commitlint.config.mjs,cz.config.mjs,packages/commitlint-config/**,packages/cz-config/**'
 

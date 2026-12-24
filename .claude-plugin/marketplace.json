@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "spellbook",
+  "owner": {
+    "name": "Famiglio"
+  },
+  "plugins": [
+    {
+      "name": "spellbook",
+      "description": "Agent skills that set up and use the @famiglio/* packages of spellbook.",
+      "source": "./",
+      "skills": [
+        "./packages/commitlint-config/skills/spellbook-configure-commitlint",
+        "./packages/cspell-config/skills/spellbook-configure-cspell",
+        "./packages/cz-config/skills/spellbook-configure-czg",
+        "./packages/eslint-plugin/skills/spellbook-configure-eslint",
+        "./packages/git-config/skills/spellbook-configure-git",
+        "./packages/ide-config/skills/spellbook-configure-editor",
+        "./packages/prettier-config/skills/spellbook-configure-prettier",
+        "./packages/shared-spells/skills/spellbook-reuse-shared-spells",
+        "./packages/typescript-config/skills/spellbook-configure-typescript"
+      ]
+    }
+  ]
+}

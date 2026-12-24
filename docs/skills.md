@@ -16,16 +16,26 @@
 | `spellbook-configure-typescript` | `@famiglio/typescript-config` | Choose a `tsconfig` preset, and write code that its strict options accept.      |
 | `spellbook-reuse-shared-spells`  | `@famiglio/shared-spells`     | Use the shared ignores, import groups, commit types and workspace discovery.    |
 
-Each skill follows the [Agent Skills specification](https://agentskills.io/specification) and has its own folder:
+Each skill follows the [Agent Skills specification](https://agentskills.io/specification), and lives in the package that it configures, which publishes it:
 
 ```text
-spellbook-configure-prettier/
-└── SKILL.md      # the steps and rules, loaded when the skill is used
+packages/prettier-config/
+└── skills/
+    └── spellbook-configure-prettier/
+        └── SKILL.md      # the steps and rules, loaded when the skill is used
 ```
 
 ## Install
 
-Install them in a project with the [`skills`](https://github.com/vercel-labs/skills) CLI:
+Install them in a project with the [`skills`](https://github.com/vercel-labs/skills) CLI.
+
+If the project has the packages, link the skill of each installed package, in its version. Run it again after an update of the packages, or add it to the `prepare` script:
+
+```sh
+npx skills sync -y
+```
+
+Or add them from GitHub, in their latest version:
 
 ```sh
 # Every skill
@@ -40,7 +50,7 @@ npx skills add famiglio/spellbook -a claude-code -a codex
 
 The CLI writes the skills to `.agents/skills/`, which Codex, Cursor and most other agents read, and links them into `.claude/skills/` for Claude Code. Add `-g` to install them for your user instead of the project.
 
-To install them by hand, copy the skill folders of this directory into the `.agents/skills/` folder of your project (or `.claude/skills/` for Claude Code).
+To install them by hand, copy the folders in `packages/*/skills/` into the `.agents/skills/` folder of your project (or `.claude/skills/` for Claude Code).
 
 ## Usage
 

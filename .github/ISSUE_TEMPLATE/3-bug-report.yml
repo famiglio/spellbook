@@ -21,7 +21,7 @@ body:
         - '@famiglio/prettier-config'
         - '@famiglio/shared-spells'
         - '@famiglio/typescript-config'
-        - Agent skills (skills/)
+        - Agent skills (packages/*/skills/)
         - Workspace / Monorepo root
     validations:
       required: true
