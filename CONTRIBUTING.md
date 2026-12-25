@@ -179,7 +179,7 @@ Run a script with `pnpm <script>`:
 | `start:release`              | Starts the workflow that opens the version pull request, waits for it, and prints the link. See [Start a release by hand](#start-a-release-by-hand) | No            |
 
 - `lint:js`, `lint:json`, `lint:md`, and `lint:shell` check one file kind; put `fix` before the kind (such as `lint:fix:md`) to fix it. [package.json](docs/standards/packagejson.md) explains the naming pattern.
-- `start:release`, the `sync*` commands, and the `validate:*` commands run through `@famiglio/rites`, except `validate:skill-assets`, which is a script of `packages/shared-spells`.
+- `start:release`, the `sync*` commands, and the `validate:*` commands run through `@famiglio/rites`.
 - `sync:version:node` and `sync:fix:version:node` check LTS releases in the current major. Pass `--allow-major` to move to a newer LTS major (`engines.node` holds the major range; `.nvmrc` holds the exact version).
 - `sync:fix:version:pnpm` stays within the current major unless you pass `--allow-major` after reviewing release notes.
 - `bump:version` queries GitHub for pull request links via `@changesets/changelog-github`, so it needs `GITHUB_TOKEN` when run locally.

@@ -74,13 +74,11 @@
   "scripts": {
     ".cmd:tsc": "pnpm exec tsc",
     ".cmd:vitest": "pnpm exec vitest",
-    ".script:validate-skill-assets": "node scripts/validate-skill-assets/index.ts",
     "build": "pnpm run .cmd:tsc --project tsconfig.build.json",
     "lint:types": "pnpm run .cmd:tsc --project tsconfig.json && pnpm run .cmd:tsc --project tests",
     "preview:pack": "pnpm pack --dry-run",
     "test": "pnpm run .cmd:vitest run",
-    "test:coverage": "pnpm run .cmd:vitest run --coverage",
-    "validate:skill-assets": "pnpm run .script:validate-skill-assets"
+    "test:coverage": "pnpm run .cmd:vitest run --coverage"
   },
   "devDependencies": {
     "@famiglio/typescript-config": "workspace:*",

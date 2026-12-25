@@ -28,7 +28,7 @@ catalog:
   '@eslint/json': ^2.1.2
   '@eslint/markdown': ^9.0.0
   '@eslint/shell': ^0.2.0
-  '@famiglio/rites': ^0.10.0
+  '@famiglio/rites': ^0.11.0
   '@next/eslint-plugin-next': ^16.5.3
   '@prettier/plugin-xml': ^3.4.2
   '@types/node': ^26.6.12
@@ -89,4 +89,4 @@ catalogs:
     typescript: '>=5.8.0'
 
 minimumReleaseAgeExclude:
-  - '@famiglio/rites@0.10.0' # Published by the same team. Remove after 2026-12-27.
+  - '@famiglio/rites@0.11.0' # Published by the same team. Remove after 2026-12-28.
