@@ -4,7 +4,7 @@
 
 import type { CSpellSettings } from '@cspell/cspell-types';
 
-import { defineConfig } from '../utils/index.js';
+import { defineConfig } from '../utils/define-config.js';
 
 /**
  * CSpell configuration for English only.

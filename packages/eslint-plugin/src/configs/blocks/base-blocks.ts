@@ -1,5 +1,5 @@
 /**
- * @file Barrel exporting internal reusable flat ESLint config blocks.
+ * @file The blocks that every full configuration has.
  */
 
 import type { Linter } from 'eslint';
@@ -23,12 +23,3 @@ export const baseBlocks: Linter.Config[] = defineConfig([
   cssBlock,
   shellBashBlock,
 ]);
-
-export { cssBlock } from './css.js';
-export { createIgnores } from './ignores.js';
-export { javascriptBlock } from './javascript.js';
-export { jsonBlock } from './json.js';
-export { markdownBlock } from './markdown.js';
-export { nextjsBlock } from './nextjs.js';
-export { packageJsonBlock } from './package-json.js';
-export { shellBashBlock } from './shell-bash.js';

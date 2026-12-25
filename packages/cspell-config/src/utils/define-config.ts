@@ -6,13 +6,13 @@
 import type { CSpellSettings } from '@cspell/cspell-types';
 import { ignores } from '@famiglio/shared-spells';
 
+import { dictionariesFor } from '../data/dictionaries.js';
 import {
-  dictionariesFor,
   type ImportedLanguage,
   type Language,
   LANGUAGE_IMPORTS,
-  words,
-} from '../data/index.js';
+} from '../data/language-dictionaries.js';
+import { words } from '../data/words.js';
 
 /**
  * Options of {@link defineConfig}.

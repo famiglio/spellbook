@@ -3,11 +3,9 @@
  * czg.
  */
 
-import {
-  type DiscoverWorkspaceScopesOptions,
-  listWorkspacePackages,
-} from './discover-workspace-scopes.js';
-import { getScopeDescription } from './get-workspace-scopes-description.js';
+import { discoverScopes } from './scopes/discover-scopes.js';
+import { getScopeDescription } from './scopes/get-scope-description.js';
+import type { DiscoverWorkspaceScopesOptions } from './workspace/workspace-package.js';
 
 /**
  * Commit scopes that are always allowed, whatever the workspace contains.
@@ -44,28 +42,6 @@ export interface WorkspaceScopes {
    * a single-package repository, and when the package manager cannot run.
    */
   readonly hasWorkspaceScopes: boolean;
-}
-
-/**
- * Discovers the names of the workspace packages, excluding the root package,
- * without throwing.
- *
- * The default scopes are computed when this module is imported, so a failure
- * here (for example when no package manager is installed) must not crash
- * every tool that loads the commit configuration.
- *
- * @param options - Working directory and optional package manager.
- * @returns The sorted workspace package names, or an empty list.
- */
-function discoverScopes(options: DiscoverWorkspaceScopesOptions): string[] {
-  try {
-    return listWorkspacePackages(options)
-      .filter(({ isRoot }) => !isRoot)
-      .map(({ name }) => name)
-      .toSorted((a, b) => a.localeCompare(b));
-  } catch {
-    return [];
-  }
 }
 
 /**
