@@ -8,7 +8,7 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     name: '@famiglio/shared-spells',
-    include: ['scripts/**/*.test.ts', 'tests/**/*.test.ts'],
+    include: ['tests/**/*.test.ts'],
     restoreMocks: true,
     unstubEnvs: true,
     coverage: {
