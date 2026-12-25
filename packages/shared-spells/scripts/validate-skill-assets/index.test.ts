@@ -8,7 +8,8 @@ import path from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { findProblems, run } from './validate-skill-assets.ts';
+import { findProblems } from './find-problems.ts';
+import { run } from './index.ts';
 
 const CONFIG = [
   "import { config } from '@acme/tool';",

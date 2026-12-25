@@ -20,7 +20,7 @@ import {
   tailwind,
 } from '../src/configs/index.js';
 import * as entry from '../src/index.js';
-import { mergeConfigs } from '../src/merge.js';
+import { mergeConfigs } from '../src/merge/merge-configs.js';
 import { recommendedOverrides } from '../src/overrides.js';
 import { plugins, recommendedPlugins } from '../src/plugins.js';
 import { resolvePlugin } from '../src/resolve-plugin.js';

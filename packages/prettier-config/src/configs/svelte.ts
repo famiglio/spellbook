@@ -4,7 +4,7 @@
 
 import type { Config } from 'prettier';
 
-import { mergeConfigs } from '../merge.js';
+import { mergeConfigs } from '../merge/merge-configs.js';
 import { svelteOverride } from '../overrides.js';
 import { plugins } from '../plugins.js';
 import { resolvePlugin } from '../resolve-plugin.js';

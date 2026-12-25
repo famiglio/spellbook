@@ -15,8 +15,8 @@ import path from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { prettierIgnoreFile } from '../src/prettierignore.ts';
-import { run } from './sync-prettierignore.ts';
+import { prettierIgnoreFile } from '../../src/prettierignore.ts';
+import { run } from './index.ts';
 
 describe('sync-prettierignore', () => {
   let root: string;

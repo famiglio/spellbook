@@ -6,7 +6,8 @@
 import type { Linter } from 'eslint';
 import { defineConfig } from 'eslint/config';
 
-import { baseBlocks, nextjsBlock } from './blocks/index.js';
+import { baseBlocks } from './blocks/base-blocks.js';
+import { nextjsBlock } from './blocks/nextjs.js';
 import ignores from './ignores.js';
 import prettier from './prettier.js';
 

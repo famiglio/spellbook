@@ -95,7 +95,7 @@
   "scripts": {
     ".cmd:tsc": "pnpm exec tsc",
     ".cmd:vitest": "pnpm exec vitest",
-    ".script:sync-prettierignore": "node scripts/sync-prettierignore.ts",
+    ".script:sync-prettierignore": "node scripts/sync-prettierignore/index.ts",
     "build": "pnpm run .cmd:tsc --project tsconfig.build.json && pnpm run sync:fix:prettierignore",
     "lint:types": "pnpm run .cmd:tsc --project tsconfig.json && pnpm run .cmd:tsc --project tests",
     "preview:pack": "pnpm pack --dry-run",
