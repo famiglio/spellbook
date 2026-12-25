@@ -3,12 +3,12 @@
  */
 
 /**
- * Package managers supported by {@link discoverWorkspaceScopes}.
+ * Package managers supported by `discoverWorkspaceScopes`.
  */
 export type WorkspacePackageManager = 'pnpm' | 'yarn' | 'npm' | 'bun';
 
 /**
- * Options accepted by {@link discoverWorkspaceScopes}.
+ * Options accepted by `discoverWorkspaceScopes`.
  */
 export interface DiscoverWorkspaceScopesOptions {
   /**
