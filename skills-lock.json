@@ -64,8 +64,8 @@
       "sourceType": "github"
     },
     "claim-issue": {
-      "commit": "1d32a2e5525b13d18af44719d46439aaec39a260",
-      "computedHash": "a7610cc02520a19f56b605869d1e31deefa7b2892f00d25607f8ff91c9e6aa6a",
+      "commit": "94df314f63f467f0a1282a68d4984a03f37fdde0",
+      "computedHash": "e9071b75d62663d8a1b66f95fcc935a0aa942cfd216876eed780569d86c25f90",
       "skillPath": "skills/claim-issue/SKILL.md",
       "source": "famiglio/rede",
       "sourceType": "github"
@@ -113,8 +113,8 @@
       "sourceType": "github"
     },
     "continue-plan": {
-      "commit": "1d32a2e5525b13d18af44719d46439aaec39a260",
-      "computedHash": "096b119f7a51b762338fd843d2a27e1fe3e3d63b50e35783d2009d19e58f363c",
+      "commit": "94df314f63f467f0a1282a68d4984a03f37fdde0",
+      "computedHash": "217ef1f60cd8b21c26f5b659ba8758d3a39868226ee3c92bbd33dd03ce9a193c",
       "skillPath": "skills/continue-plan/SKILL.md",
       "source": "famiglio/rede",
       "sourceType": "github"
@@ -148,8 +148,8 @@
       "sourceType": "github"
     },
     "create-repository": {
-      "commit": "1d32a2e5525b13d18af44719d46439aaec39a260",
-      "computedHash": "bfbab66c690ef25befa0c3dacfd86e63afa26e5065c940ee9da87ccb154ece9a",
+      "commit": "94df314f63f467f0a1282a68d4984a03f37fdde0",
+      "computedHash": "52eea505ca882727f633a289cc830ac0008564fb6b3f4f6f16d0ba10c336dc2b",
       "skillPath": "skills/create-repository/SKILL.md",
       "source": "famiglio/rede",
       "sourceType": "github"
@@ -197,8 +197,8 @@
       "sourceType": "github"
     },
     "plan-work": {
-      "commit": "1d32a2e5525b13d18af44719d46439aaec39a260",
-      "computedHash": "a5ae50070567aa939fecea0c12554a00de4b1a1533a84abe2a26f3e35b87c3c3",
+      "commit": "94df314f63f467f0a1282a68d4984a03f37fdde0",
+      "computedHash": "bf2425ce22c5352738aec857ece590422d12fed523391fcdb8b463d42ef45dc2",
       "skillPath": "skills/plan-work/SKILL.md",
       "source": "famiglio/rede",
       "sourceType": "github"
@@ -246,8 +246,8 @@
       "sourceType": "github"
     },
     "rites-sync-version-node": {
-      "commit": "1f2510dbef978621d5596e206b49bf8ec508b453",
-      "computedHash": "41b0c59734df32d7044cc2c437b8b7ae42c8b123d6e8966638d45e8455cb7c03",
+      "commit": "7bac966c14f428b16b7e9f093ad0e9d8df8dc820",
+      "computedHash": "740bfd8f645caf5559743ea6ee7a6a695a476a45a32cdaf3af3b63b0efa6e018",
       "skillPath": "skills/rites-sync-version-node/SKILL.md",
       "source": "famiglio/rites",
       "sourceType": "github"
@@ -260,8 +260,8 @@
       "sourceType": "github"
     },
     "rites-sync-version-pnpm": {
-      "commit": "1f2510dbef978621d5596e206b49bf8ec508b453",
-      "computedHash": "9fb87f751283d76164fd798fbb10f51718dae508a9ed977b9f9e02c2542c0156",
+      "commit": "7bac966c14f428b16b7e9f093ad0e9d8df8dc820",
+      "computedHash": "7288aa99a8ce2562b454f571957470c03cb83678d888fac0224613a91e574c45",
       "skillPath": "skills/rites-sync-version-pnpm/SKILL.md",
       "source": "famiglio/rites",
       "sourceType": "github"
