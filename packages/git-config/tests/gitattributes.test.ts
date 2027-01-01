@@ -1,5 +1,5 @@
 /**
- * @file Tests `.gitattributes` with the real Git.
+ * @file Tests `gitattributes` with the real Git.
  */
 
 import { readFileSync } from 'node:fs';
@@ -9,9 +9,9 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { ASSETS, createSandbox, type Sandbox } from './git.js';
 
-const ATTRIBUTES = readFileSync(path.join(ASSETS, '.gitattributes'), 'utf8');
+const ATTRIBUTES = readFileSync(path.join(ASSETS, 'gitattributes'), 'utf8');
 
-describe('.gitattributes', () => {
+describe('gitattributes', () => {
   let sandbox: Sandbox;
 
   beforeEach(() => {

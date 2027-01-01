@@ -27,7 +27,7 @@ Spellbook is a pnpm and Turborepo monorepo of opinionated `@famiglio/*` packages
 | [`@famiglio/commitlint-config`](./packages/commitlint-config) | Commitlint rules for Conventional Commits with workspace package scopes.                  |
 | [`@famiglio/cz-config`](./packages/cz-config)                 | `czg` prompt for writing Conventional Commits with workspace package scopes.              |
 | [`@famiglio/ide-config`](./packages/ide-config)               | EditorConfig file, VS Code settings, and extension recommendations in one package.        |
-| [`@famiglio/git-config`](./packages/git-config)               | Shared Git configuration, aliases, `.gitattributes`, and `.gitignore` templates.          |
+| [`@famiglio/git-config`](./packages/git-config)               | Reference Git settings, aliases, attributes and ignore patterns, to copy by hand.         |
 | [`@famiglio/shared-spells`](./packages/shared-spells)         | Shared ignore patterns, import groups, commit types, and workspace scope discovery.       |
 
 Each package `README.md` explains how to install and use it.

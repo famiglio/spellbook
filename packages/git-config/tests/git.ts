@@ -4,7 +4,13 @@
  */
 
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -51,25 +57,22 @@ export interface Sandbox {
 }
 
 /**
- * Creates a home folder whose global configuration includes files of the
- * package, and an empty repository in it.
+ * Creates a home folder whose global configuration is a copy of files of
+ * the package, as the README says, and an empty repository in it.
  *
- * @param includes - The configuration files of the package to include.
+ * @param files - The configuration files of the package to copy, in order.
  * @returns The functions to use and delete the folder.
  */
-export function createSandbox(...includes: string[]): Sandbox {
+export function createSandbox(...files: string[]): Sandbox {
   const home = mkdtempSync(path.join(tmpdir(), 'git-config-'));
   const repository = path.join(home, 'repository');
   const globalConfig = path.join(home, 'global.gitconfig');
   mkdirSync(repository);
   writeFileSync(
     globalConfig,
-    includes
-      .map(
-        (file) =>
-          `[include]\npath=${JSON.stringify(path.join(ASSETS, file))}\n`,
-      )
-      .join(''),
+    files
+      .map((file) => readFileSync(path.join(ASSETS, file), 'utf8'))
+      .join('\n'),
   );
 
   // A Git hook sets variables such as GIT_DIR, which would point Git at the

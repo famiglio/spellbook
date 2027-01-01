@@ -1,5 +1,5 @@
 /**
- * @file Tests the `.gitconfig*` files with the real Git.
+ * @file Tests the `gitconfig*` files with the real Git.
  */
 
 import { writeFileSync } from 'node:fs';
@@ -9,11 +9,11 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { createSandbox, type Sandbox } from './git.js';
 
-describe('.gitconfig', () => {
+describe('gitconfig', () => {
   let sandbox: Sandbox;
 
   beforeEach(() => {
-    sandbox = createSandbox('.gitconfig');
+    sandbox = createSandbox('gitconfig');
   });
 
   afterEach(() => {
@@ -21,7 +21,7 @@ describe('.gitconfig', () => {
   });
 
   /**
-   * Writes the personal settings that `.gitconfig` includes.
+   * Writes the personal settings that `gitconfig` includes.
    */
   function setIdentity(): void {
     writeFileSync(
@@ -150,13 +150,13 @@ describe('.gitconfig', () => {
 
 describe('the platform files', () => {
   it.each([
-    ['.gitconfig-linux', 'nano', 'cache --timeout=3600'],
-    ['.gitconfig-macos', 'code --wait', 'osxkeychain'],
-    ['.gitconfig-windows', 'code --wait', 'manager'],
+    ['gitconfig-linux', 'nano', 'cache --timeout=3600'],
+    ['gitconfig-macos', 'code --wait', 'osxkeychain'],
+    ['gitconfig-windows', 'code --wait', 'manager'],
   ])(
-    '%s sets the editor and the credential helper next to .gitconfig',
+    '%s sets the editor and the credential helper next to gitconfig',
     (file, editor, helper) => {
-      const sandbox = createSandbox(file, '.gitconfig');
+      const sandbox = createSandbox(file, 'gitconfig');
       try {
         const read = (name: string): string =>
           sandbox.git('config', '--global', '--includes', name).stdout.trim();
