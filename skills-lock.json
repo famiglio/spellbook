@@ -21,6 +21,48 @@
       "source": "famiglio/rede",
       "sourceType": "github"
     },
+    "cantrips-configure-check-workflows": {
+      "commit": "04eff9a1ad26a85f31afe50e7fad9d66dfffb222",
+      "computedHash": "6a7f0dfdcf738c08a71e28ebaf745b63166accb9adfab3523c301f2409e825d2",
+      "skillPath": "skills/cantrips-configure-check-workflows/SKILL.md",
+      "source": "famiglio/cantrips",
+      "sourceType": "github"
+    },
+    "cantrips-configure-create-herald-token": {
+      "commit": "04eff9a1ad26a85f31afe50e7fad9d66dfffb222",
+      "computedHash": "6bee87ac9e90507f8e15dc2fc0260a05ae837192f14f590513c356f2ef2821fb",
+      "skillPath": "skills/cantrips-configure-create-herald-token/SKILL.md",
+      "source": "famiglio/cantrips",
+      "sourceType": "github"
+    },
+    "cantrips-configure-create-release": {
+      "commit": "04eff9a1ad26a85f31afe50e7fad9d66dfffb222",
+      "computedHash": "90be6d301a83f0f69f2eb2953d0081a63a6021f83ec2aa633887a128ab8a6719",
+      "skillPath": "skills/cantrips-configure-create-release/SKILL.md",
+      "source": "famiglio/cantrips",
+      "sourceType": "github"
+    },
+    "cantrips-configure-install-coderabbit-cli": {
+      "commit": "04eff9a1ad26a85f31afe50e7fad9d66dfffb222",
+      "computedHash": "e46b72fb3703cf5b198b5749fb718987eb35130e2dc47f6e25fd6dcf9106d0aa",
+      "skillPath": "skills/cantrips-configure-install-coderabbit-cli/SKILL.md",
+      "source": "famiglio/cantrips",
+      "sourceType": "github"
+    },
+    "cantrips-configure-open-version-pr": {
+      "commit": "04eff9a1ad26a85f31afe50e7fad9d66dfffb222",
+      "computedHash": "4895860a4dfe39a4e0cbd1f23c65dd7e63b7d807ee7a007f3a7dc5058b15253a",
+      "skillPath": "skills/cantrips-configure-open-version-pr/SKILL.md",
+      "source": "famiglio/cantrips",
+      "sourceType": "github"
+    },
+    "cantrips-configure-setup-pnpm": {
+      "commit": "04eff9a1ad26a85f31afe50e7fad9d66dfffb222",
+      "computedHash": "4a86676ad958f91df50256594ab2c56ce542f72d4666d7d360409d40884f7f7c",
+      "skillPath": "skills/cantrips-configure-setup-pnpm/SKILL.md",
+      "source": "famiglio/cantrips",
+      "sourceType": "github"
+    },
     "claim-issue": {
       "commit": "72db8b1bac09f75f0a1efaa2b0d628d851f1de33",
       "computedHash": "e9071b75d62663d8a1b66f95fcc935a0aa942cfd216876eed780569d86c25f90",
