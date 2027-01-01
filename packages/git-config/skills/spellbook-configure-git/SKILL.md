@@ -14,43 +14,31 @@ metadata:
 
    ```sh
    ls -la .gitconfig .gitattributes .gitignore 2> /dev/null || true
-   git config --global --list --show-origin
+   git config --local --get-all include.path
+   git config --global --get-regexp '^(include\.path|core\.attributesfile|core\.excludesfile)$'
+   cat package.json
    ```
 
-2. Ask the user whether they want **project-local** setup (recommended for teams) or **global** setup (personal defaults). Never change global Git settings or overwrite existing `.gitconfig`, `.gitattributes`, or `.gitignore` files without asking first.
+2. Ask the user whether they want **project-local** setup (recommended for teams) or **global** setup (personal defaults). For global setup, go to step 7. For project-local setup, say what will change before you start: a dev dependency, `.gitattributes`, `.gitignore`, `include.path` in `.git/config`, and the `prepare` script. Never overwrite or delete an existing file without asking first.
 
-3. Install `@famiglio/git-config` (as a dev dependency for project-local setup, or globally for global setup):
+3. Install `@famiglio/git-config` as a dev dependency, if `package.json` does not have it yet:
 
    ```sh
-   # Project-local
    pnpm add -D @famiglio/git-config
-   
-   # Global
-   pnpm add -g @famiglio/git-config
    ```
 
-4. Apply the configuration from `@famiglio/git-config` (keep unrelated entries and ask before overwriting existing files):
+4. Copy the files that are missing, and include `.gitconfig` from the package:
 
    ```sh
-   # Project-local: copy missing .gitattributes/.gitignore (or diff and merge), and include .gitconfig from the package. The pattern also replaces the includes of version 6.
    cp -n node_modules/@famiglio/git-config/assets/.gitattributes .gitattributes
    cp -n node_modules/@famiglio/git-config/assets/.gitignore .gitignore
-   git config --local --replace-all include.path ../node_modules/@famiglio/git-config/assets/.gitconfig '(^\.\./\.gitconfig$|@famiglio/git-config/)'
+   git config --local --replace-all include.path ../node_modules/@famiglio/git-config/assets/.gitconfig '@famiglio/git-config/'
    git config --show-origin --get alias.lg
-   
-   # Global: locate the package, add the platform config (this is for Linux: use $PKG_ROOT/.gitconfig-macos or $PKG_ROOT/.gitconfig-windows on the others) and .gitconfig, set attributes/excludes if unset, and create ~/.gitconfig.local
-   PKG_ROOT="$(pnpm root --global)/@famiglio/git-config/assets"
-   git config --global --get-all include.path
-   git config --global --add include.path "$PKG_ROOT/.gitconfig-linux"
-   git config --global --add include.path "$PKG_ROOT/.gitconfig"
-   git config --global core.attributesFile "$PKG_ROOT/.gitattributes"
-   git config --global core.excludesFile "$PKG_ROOT/.gitignore"
-   touch ~/.gitconfig.local
    ```
 
-   If `.gitattributes` or `.gitignore` already exists in project-local mode, run `diff` against the files in `node_modules/@famiglio/git-config/assets/` and merge missing rules by hand without overwriting project rules. In global mode, check `core.attributesFile` and `core.excludesFile` before setting them and ask if they are already configured.
+   If `.gitattributes` or `.gitignore` already exists, run `diff` against the files in `node_modules/@famiglio/git-config/assets/` and merge missing rules by hand without overwriting project rules. Git skips an include that does not exist without an error, so check that the last command names the file in `node_modules`.
 
-5. In project-local mode, add the local include command to `package.json`'s `prepare` script (appending with `&&` if `prepare` already exists) because Git does not share `.git/config` across clones:
+5. Git does not share `.git/config` across clones, so the include command has to run in each one. The `prepare` script does it, but it runs on every `pnpm install` for everyone who works on the project: show it to the user, and add it to `package.json` only if they agree. Append it with `&&` if `prepare` already exists:
 
    ```json
    {
@@ -60,13 +48,20 @@ metadata:
    }
    ```
 
-   Then commit `.gitattributes`, `.gitignore`, `package.json`, and `pnpm-lock.yaml`. A `.gitconfig` link in the project, from version 6, is not needed any more: delete it. Git skips an include that does not exist without an error, so check that `git config --show-origin --get alias.lg` names the file in `node_modules`.
-
-6. In global mode, keep personal identity and signing keys (`user.name`, `user.email`, `commit.gpgsign`) in `~/.gitconfig.local`, which loads last.
-
-7. Verify the active configuration and repository files:
+6. Version 6 of the package used a `.gitconfig` link in the project. Check if there is one:
 
    ```sh
-   git config --list --show-origin
+   readlink .gitconfig
+   ```
+
+   Only if it points to `@famiglio/git-config`, tell the user that it is not needed any more, and ask if they want to remove the link and its `../.gitconfig` include. In every other case, `.gitconfig` belongs to the project: leave it and its include as they are. Then go to step 8.
+
+7. For global setup, do not run the commands yourself, because they change Git for every repository of the user. Give the user the commands of [As a Global Git Config](https://github.com/famiglio/spellbook/tree/main/packages/git-config#as-a-global-git-config) to read and run, with the platform file of their system from the global package: `node_modules/@famiglio/git-config/assets/.gitconfig-linux`, `node_modules/@famiglio/git-config/assets/.gitconfig-macos`, or `node_modules/@famiglio/git-config/assets/.gitconfig-windows`. Before that, tell them about each value from step 1 that the commands would replace, such as their own `core.attributesFile` or `core.excludesFile`. Personal identity and signing keys (`user.name`, `user.email`, `commit.gpgsign`) go in `~/.gitconfig.local`, which loads last.
+
+8. Verify the active configuration and the repository files, and tell the user what changed. In project-local setup, the files to commit are `.gitattributes`, `.gitignore`, `package.json`, and `pnpm-lock.yaml`:
+
+   ```sh
+   git config --show-origin --get-all include.path
+   git config --show-origin --get alias.lg
    git status --short
    ```
