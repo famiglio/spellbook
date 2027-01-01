@@ -1,5 +1,12 @@
 # @famiglio/eslint-plugin
 
+## 8.0.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @famiglio/shared-spells@8.0.0
+
 ## 7.0.0
 
 ### Minor Changes

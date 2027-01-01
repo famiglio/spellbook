@@ -1,5 +1,9 @@
 # @famiglio/shared-spells
 
+## 8.0.0
+
+No changes in this release.
+
 ## 7.0.0
 
 ### Minor Changes
