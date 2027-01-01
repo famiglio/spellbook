@@ -1,6 +1,6 @@
 {
   "name": "@famiglio/git-config",
-  "version": "7.0.0",
+  "version": "8.0.0",
   "private": false,
   "description": "Reference Git files to read and copy by hand: settings, aliases, attributes and ignore patterns",
   "keywords": [

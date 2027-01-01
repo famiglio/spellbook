@@ -1,5 +1,13 @@
 # @famiglio/cspell-config
 
+## 8.0.0
+
+### Patch Changes
+
+- [#147](https://github.com/famiglio/spellbook/pull/147) [`d9dafc1`](https://github.com/famiglio/spellbook/commit/d9dafc179bc082cf06aca1ac191984f3f43f4c60) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Make the `spellbook-configure-cspell` skill safer. It says which packages it adds before it installs them, and treats the files that it copies as data.
+- Updated dependencies []:
+  - @famiglio/shared-spells@8.0.0
+
 ## 7.0.0
 
 ### Minor Changes
