@@ -78,6 +78,7 @@ Two layers run tasks across the repository:
 | `.github/ISSUE_TEMPLATE/`                      | Plan, task, bug report, and feature request issue forms; the pull request template sits beside this folder                   |
 | `.github/rulesets/`                            | Rulesets for `main` and the `v*` tags, applied to GitHub by a maintainer                                                     |
 | `.github/renovate.json5`                       | Weekly Renovate configuration for dependencies and pinned GitHub Actions                                                     |
+| `.github/dependabot.yml`                       | Titles of the Dependabot security updates; its version updates are off, because Renovate opens them                          |
 | `.coderabbit.yaml`                             | CodeRabbit v3 configuration mapping repository files to `ARCHITECTURE.md` and `docs/standards/`                              |
 | `.changeset/`                                  | Changesets configuration (fixed versioning) and pending release notes                                                        |
 | `.config/`                                     | Lefthook Git hooks (`lefthook.yml`), CSpell config (`cspell.yaml`), and project dictionary (`cspell/project-words.txt`)      |
@@ -94,15 +95,16 @@ Two layers run tasks across the repository:
 
 The same tools run locally before each commit and in CI on GitHub:
 
-| When        | What runs                                                                                                         | Defined in                                 |
-| ----------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| On a commit | Rebuilds `dist/` when needed; ESLint, Prettier, and CSpell check staged files; Commitlint checks the message      | `.config/lefthook.yml`                     |
-| On GitHub   | `pnpm build`, `pnpm lint`, `pnpm lint:spelling`, `pnpm lint:types`, `pnpm fmt`, then `pnpm sync:fix` with no diff | `.github/workflows/check-code-quality.yml` |
-| On GitHub   | `pnpm build`, then `pnpm test:coverage` (packages)                                                                | `.github/workflows/test-coverage.yml`      |
-| On GitHub   | Commitlint on the pull request title and every commit in the pull request                                         | `.github/workflows/check-pr-title.yml`     |
-| On GitHub   | `actionlint` and `zizmor` on the workflow files                                                                   | `.github/workflows/check-workflows.yml`    |
-| On GitHub   | Each `validate:config:*` script (CodeRabbit, Lefthook, and Renovate configs)                                      | `.github/workflows/validate-configs.yml`   |
-| On GitHub   | `pnpm validate:skills` on `packages/*/skills/**`, then `pnpm validate:skill-assets`                               | `.github/workflows/validate-skills.yml`    |
+| When        | What runs                                                                                                          | Defined in                                   |
+| ----------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------- |
+| On a commit | Rebuilds `dist/` when needed; ESLint, Prettier, and CSpell check staged files; Commitlint checks the message       | `.config/lefthook.yml`                       |
+| On GitHub   | `pnpm build`, `pnpm lint`, `pnpm lint:spelling`, `pnpm lint:types`, `pnpm fmt`, then `pnpm sync:fix` with no diff  | `.github/workflows/check-code-quality.yml`   |
+| On GitHub   | `pnpm build`, then `pnpm test:coverage` (packages)                                                                 | `.github/workflows/test-coverage.yml`        |
+| On GitHub   | Commitlint on the pull request title and every commit in the pull request                                          | `.github/workflows/check-pr-title.yml`       |
+| On GitHub   | `actionlint` and `zizmor` on the workflow files                                                                    | `.github/workflows/check-workflows.yml`      |
+| On GitHub   | Each `validate:config:*` script (CodeRabbit, Lefthook, and Renovate configs)                                       | `.github/workflows/validate-configs.yml`     |
+| On GitHub   | `pnpm validate:skills` on `packages/*/skills/**`, then `pnpm validate:skill-assets`                                | `.github/workflows/validate-skills.yml`      |
+| On GitHub   | Snyk Agent Scan on each `SKILL.md`, with the `SNYK_TOKEN` secret; not on the pull requests of forks and Dependabot | `.github/workflows/check-skill-security.yml` |
 
 Two more workflows make the releases. Every Wednesday, or with `pnpm start:release`, `.github/workflows/release-packages.yml` opens the version pull request when changesets exist. After its merge, the same workflow creates the tag and the GitHub release. The tag starts `.github/workflows/publish-npm.yml`, which packs the packages and, after a maintainer approves the `npm` environment, publishes the same tarballs. [Contributing](CONTRIBUTING.md#release-a-new-version) describes the full release flow.
 
@@ -110,6 +112,6 @@ Two more workflows make the releases. Every Wednesday, or with `pnpm start:relea
 - **Prettier** formats those files and additional formats such as YAML, TOML, XML, INI, and `.properties`.
 - **CSpell** checks spelling across code and documentation against `.config/cspell/project-words.txt`.
 
-The [ruleset of `main`](.github/rulesets/protect-default-branch.json) requires the six pull request jobs by their exact names: **Code quality**, **Test coverage**, **Configs**, **Validate Skills**, **PR title**, and **Workflows**. When you rename a job, update the ruleset file and GitHub settings together. Renovate updates pinned action SHAs and their version comments automatically.
+The [ruleset of `main`](.github/rulesets/protect-default-branch.json) requires the six pull request jobs by their exact names: **Code quality**, **Test coverage**, **Configs**, **Validate Skills**, **PR title**, and **Workflows**. **Skill security** is not required, because it depends on the service of Snyk and its daily limit. When you rename a job, update the ruleset file and GitHub settings together. Renovate updates pinned action SHAs and their version comments automatically.
 
 To run the lint and format checks locally, use `pnpm lint+fmt:check` (and `pnpm lint:spelling` for the spelling), or `pnpm lint+fmt:fix` to apply automatic fixes.
