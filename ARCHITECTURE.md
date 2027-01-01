@@ -78,6 +78,7 @@ Two layers run tasks across the repository:
 | `.github/ISSUE_TEMPLATE/`                      | Plan, task, bug report, and feature request issue forms; the pull request template sits beside this folder                   |
 | `.github/rulesets/`                            | Rulesets for `main` and the `v*` tags, applied to GitHub by a maintainer                                                     |
 | `.github/renovate.json5`                       | Weekly Renovate configuration for dependencies and pinned GitHub Actions                                                     |
+| `.github/dependabot.yml`                       | Titles of the Dependabot security updates; its version updates are off, because Renovate opens them                          |
 | `.coderabbit.yaml`                             | CodeRabbit v3 configuration mapping repository files to `ARCHITECTURE.md` and `docs/standards/`                              |
 | `.changeset/`                                  | Changesets configuration (fixed versioning) and pending release notes                                                        |
 | `.config/`                                     | Lefthook Git hooks (`lefthook.yml`), CSpell config (`cspell.yaml`), and project dictionary (`cspell/project-words.txt`)      |
