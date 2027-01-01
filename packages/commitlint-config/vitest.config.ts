@@ -9,6 +9,9 @@ export default defineConfig({
   test: {
     name: '@famiglio/commitlint-config',
     include: ['tests/**/*.test.ts'],
+    // The tests load the real tool, which can take more than the default of 5
+    // seconds on a slow computer, such as a busy GitHub runner.
+    testTimeout: 30_000,
     restoreMocks: true,
     unstubEnvs: true,
     coverage: {
