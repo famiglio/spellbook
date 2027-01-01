@@ -51,4 +51,15 @@ jobs:
       - name: Scan the skills
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: uvx "snyk-agent-scan@${AGENT_SCAN_VERSION}" scan --ci --dangerously-run-mcp-servers packages/*/skills/*/SKILL.md
+        run: |
+          shopt -s extglob
+          uvx "snyk-agent-scan@${AGENT_SCAN_VERSION}" scan --ci --dangerously-run-mcp-servers packages/!(git-config)/skills/*/SKILL.md
+
+      # The purpose of this skill is to change the Git configuration of a project,
+      # which Snyk reports as a low modifying_system_services risk. Only this skill
+      # may have it. Remove the exception if Snyk stops reporting it.
+      - name: Scan the Git skill
+        if: ${{ !cancelled() }}
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: uvx "snyk-agent-scan@${AGENT_SCAN_VERSION}" scan --ci --ignore-risks modifying_system_services --dangerously-run-mcp-servers packages/git-config/skills/*/SKILL.md
