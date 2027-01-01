@@ -1,105 +1,102 @@
 # @famiglio/git-config
 
-A shareable Git configuration with settings, aliases, attributes and ignore patterns, providing sensible defaults for cross-platform development.
+Reference Git files: settings, aliases, attributes and ignore patterns, with sensible defaults for every platform.
 
-## Installation
-
-```bash
-pnpm add @famiglio/git-config
-```
+> [!CAUTION]
+> These files are a reference, not a configuration to install. Git settings belong to you: read a file first, and copy by hand only the parts that you want. Nothing in this package changes your Git configuration, and no script or AI agent should do it for you. The files have no dot in their names, so Git does not use them by mistake.
 
 ## Files
 
-| File                                              | Description                                                                                |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| [.gitconfig](./assets/.gitconfig)                 | Main Git configuration with aliases and sensible defaults                                  |
-| [.gitconfig-linux](./assets/.gitconfig-linux)     | Linux-specific settings (editor, credential cache)                                         |
-| [.gitconfig-macos](./assets/.gitconfig-macos)     | macOS-specific settings (VS Code editor, Keychain credentials)                             |
-| [.gitconfig-windows](./assets/.gitconfig-windows) | Windows-specific settings (VS Code editor, Git Credential Manager, symlinks)               |
-| [.gitattributes](./assets/.gitattributes)         | Line ending normalization, language-aware diffs, binary file handling                      |
-| [.gitignore](./assets/.gitignore)                 | Comprehensive global ignore patterns for macOS, Windows, Linux, editors, and build outputs |
+| File                                            | What it has                                                    | Where you can copy it              |
+| ----------------------------------------------- | -------------------------------------------------------------- | ---------------------------------- |
+| [gitconfig](./assets/gitconfig)                 | Settings and aliases for every system                          | `~/.gitconfig`                     |
+| [gitconfig-linux](./assets/gitconfig-linux)     | Editor and credential cache for Linux                          | `~/.gitconfig`, before `gitconfig` |
+| [gitconfig-macos](./assets/gitconfig-macos)     | VS Code and Keychain for macOS                                 | `~/.gitconfig`, before `gitconfig` |
+| [gitconfig-windows](./assets/gitconfig-windows) | VS Code, Git Credential Manager and symbolic links for Windows | `~/.gitconfig`, before `gitconfig` |
+| [gitattributes](./assets/gitattributes)         | Line endings, diffs for each language, and binary files        | `.gitattributes`, in your project  |
+| [gitignore](./assets/gitignore)                 | Files to ignore of systems, editors, tools, secrets and builds | `.gitignore`, in your project      |
+
+You can read them on GitHub with the links above, or install the package to have them in `node_modules/@famiglio/git-config/assets/`:
+
+```bash
+pnpm add -D @famiglio/git-config
+```
 
 ## Usage
 
-### As a Global Git Config
+Do each part by hand, and only the ones that you need.
 
-```bash
-# Install globally first
-pnpm add --global @famiglio/git-config
+### Ignore Files in a Project
 
-PKG_DIR="$(pnpm root --global)/@famiglio/git-config/assets"
+1. Read [gitignore](./assets/gitignore). It ignores common names such as `build/`, `out/`, `logs/` and `*.crt`: remove the lines for files that your project keeps in Git.
+2. If your project has no `.gitignore`, copy the file to its root and rename it `.gitignore`. If it has one, add only the lines that are missing.
+3. Run `git status`, and check that no file that you need is missing.
 
-# Preserve existing unrelated include.path values
-EXISTING_PATHS=()
-while IFS= read -r line; do
-  [ -n "$line" ] && EXISTING_PATHS+=("$line")
-done < <(git config --global --get-all include.path 2> /dev/null || true)
+Git keeps the files that it already tracks, also when a new line ignores them.
 
-# Clear all include.path values
-git config --global --unset-all include.path 2> /dev/null || true
+### Set the Line Endings of a Project
 
-# Restore unrelated paths: the ones of this package, in any version, go
-for path in "${EXISTING_PATHS[@]}"; do
-  if [[ "$path" != *"/@famiglio/git-config/"* ]]; then
-    git config --global --add include.path "$path"
-  fi
-done
+1. Read [gitattributes](./assets/gitattributes).
+2. If your project has no `.gitattributes`, copy the file to its root and rename it `.gitattributes`. If it has one, add only the lines that are missing.
+3. If the project has files with CRLF, Git changes them to LF the next time that you commit them. To change them all at once, run `git add --renormalize .` and commit the result alone.
 
-# Platform config for this OS, selected at setup time
-# (use .gitconfig-linux, .gitconfig-macos, or .gitconfig-windows)
-git config --global --add include.path "$PKG_DIR/.gitconfig-linux"
+### Change Your Git Settings
 
-# Main config (appended after the platform config)
-git config --global --add include.path "$PKG_DIR/.gitconfig"
+These settings change how Git works in all your repositories. Read [Configuration Details](#configuration-details) first: for example, `pull.rebase` makes `git pull` rebase your commits, and `core.filemode=false` makes Git ignore changes of the executable bit.
 
-# Link gitattributes
-git config --global core.attributesFile "$PKG_DIR/.gitattributes"
-
-# Link global gitignore
-git config --global core.excludesFile "$PKG_DIR/.gitignore"
-```
-
-### As a Project-Local Config
-
-Copy `.gitattributes` and `.gitignore`, so that they exist as real files in a fresh clone, before the dependencies are installed. `-i` asks before it overwrites a file; merge the rules of the project by hand if it has some:
-
-```bash
-cp -i node_modules/@famiglio/git-config/assets/.gitattributes .gitattributes
-cp -i node_modules/@famiglio/git-config/assets/.gitignore .gitignore
-```
-
-Then include `.gitconfig` from the package, so that it follows each update of the package. Git resolves the path from `.git/config`, so it starts with `../`:
-
-```bash
-git config --local --replace-all include.path ../node_modules/@famiglio/git-config/assets/.gitconfig '@famiglio/git-config/'
-```
-
-Git does not share `.git/config`, so every clone runs that command. Add it to the `prepare` script of `package.json`, which `pnpm install` runs. When the project already has a `prepare` script, append the command with `&&` instead of replacing it:
-
-```json
-"prepare": "git config --local --replace-all include.path ../node_modules/@famiglio/git-config/assets/.gitconfig \"@famiglio/git-config/\""
-```
-
-> [!WARNING]
-> Git skips an `include.path` that does not exist, without an error. Check that the include works with `git config --show-origin --get alias.lg`: it names the file in `node_modules`.
-
-### Move from version 6
-
-Version 7 moves the files to `assets/`. The exports, such as `@famiglio/git-config/gitconfig`, keep their names.
-
-1. Replace the old include, `../.gitconfig` or `../node_modules/@famiglio/git-config/.gitconfig`, with the new one, and change the `prepare` script in the same way:
+1. See what you have now, and make a copy of your file:
 
    ```bash
-   git config --local --replace-all include.path ../node_modules/@famiglio/git-config/assets/.gitconfig '(^\.\./\.gitconfig$|@famiglio/git-config/)'
+   git config --global --list --show-origin
+   cp ~/.gitconfig ~/.gitconfig.backup
    ```
 
-2. Delete the `.gitconfig` link of the project, if it has one: `rm .gitconfig`.
-3. For the global setup, run it again, with the new `PKG_DIR`.
-4. Change the scripts that copy a file of the package, such as `npm:@famiglio/git-config/.gitattributes`, to the path in `assets/`.
+2. Open `~/.gitconfig` in your editor. On Windows, it is `C:\Users\<your name>\.gitconfig`.
+3. Copy the parts that you want of the file for your system: [gitconfig-linux](./assets/gitconfig-linux), [gitconfig-macos](./assets/gitconfig-macos) or [gitconfig-windows](./assets/gitconfig-windows). If you already have a `credential.helper`, keep yours.
+4. Copy the parts that you want of [gitconfig](./assets/gitconfig) after them. When a setting is there twice, Git uses the last one.
+5. Keep your `user.name` and `user.email`. With `useConfigOnly`, Git refuses to commit without them. They can also be in `~/.gitconfig.local`, which the end of `gitconfig` loads.
+6. Check the result:
+
+   ```bash
+   git config --global --list --show-origin
+   ```
+
+To use the settings in only one repository, copy them to its `.git/config` instead. Git does not share that file, so other people do not get them.
+
+## Move from Version 7
+
+Version 8 removes the dot from the names of the files, and you copy them instead of linking to them. The exports, such as `@famiglio/git-config/gitconfig`, keep their names, but the paths in `node_modules` change.
+
+> [!WARNING]
+> Git skips an `include.path` that does not exist, without an error: after the update, the settings that you included from the package stop working.
+
+1. Before the update, see if your Git configuration points to the package, in the project and in your user:
+
+   ```bash
+   git config --show-origin --get-regexp '.*' '@famiglio/git-config/'
+   ```
+
+2. Copy the settings that you want to keep, as [Change Your Git Settings](#change-your-git-settings) says.
+3. Remove each setting that the first command shows. For an include of the project:
+
+   ```bash
+   git config --local --unset-all include.path '@famiglio/git-config/'
+   ```
+
+   For the global setup of version 7. A command that finds nothing to remove changes nothing:
+
+   ```bash
+   git config --global --unset-all include.path '@famiglio/git-config/'
+   git config --global --unset core.attributesFile '@famiglio/git-config/'
+   git config --global --unset core.excludesFile '@famiglio/git-config/'
+   ```
+
+4. Remove the `git config` command from the `prepare` script of `package.json`, if you added it. It would add the old include again.
+5. Change the scripts that copy a file of the package: `assets/.gitattributes` is now `assets/gitattributes`.
 
 ## Configuration Details
 
-### Main Configuration (`.gitconfig`)
+### Main Configuration (`gitconfig`)
 
 **User Settings**
 
@@ -116,13 +113,13 @@ Version 7 moves the files to `assets/`. The exports, such as `@famiglio/git-conf
 - `core.filemode = false` — Ignores executable bit changes across filesystems
 - `core.quotepath = false` — Displays non-ASCII characters without escaping
 
-> `.gitconfig` does not set `core.excludesFile`. The [global setup](#as-a-global-git-config) sets it; for a project, copy `.gitignore` instead.
+> `gitconfig` does not set `core.excludesFile`. To ignore files in a project, copy `gitignore` instead.
 
 **Pull & Fetch**
 
 - `pull.rebase = true` — Rebases local commits on top of fetched changes
 - `fetch.prune = true` — Removes stale remote-tracking branches
-- `fetch.pruneTags = false` _(disabled by default; commented out in `.gitconfig`)_ — Removes stale local tags when opted in (set `git config --local fetch.pruneTags true` or uncomment in `.gitconfig`)
+- `fetch.pruneTags = false` _(disabled by default; commented out in the file)_ — Removes stale local tags when opted in (set `git config --local fetch.pruneTags true` or uncomment it)
 
 **Push**
 
@@ -162,34 +159,34 @@ Version 7 moves the files to `assets/`. The exports, such as `@famiglio/git-conf
 | `last`    | `log -1 HEAD --stat`       | Latest commit with stats               |
 | `lg`      | `log --graph --pretty=...` | Colorized commit graph                 |
 
-**Platform Files** (`.gitconfig` does not include them: the [global setup](#as-a-global-git-config) adds the one for your system)
+**Platform Files** (`gitconfig` does not include them: copy the one for your system)
 
-- Linux → `.gitconfig-linux`
-- macOS → `.gitconfig-macos`
-- Windows → `.gitconfig-windows`
+- Linux → `gitconfig-linux`
+- macOS → `gitconfig-macos`
+- Windows → `gitconfig-windows`
 
 **Local Overrides**
 
 - `~/.gitconfig.local` — For user.name, user.email, signing keys (untracked)
 
-### Linux (`.gitconfig-linux`)
+### Linux (`gitconfig-linux`)
 
 - Editor: `nano`
 - Credentials: `cache --timeout=3600` (1-hour in-memory cache)
 
-### macOS (`.gitconfig-macos`)
+### macOS (`gitconfig-macos`)
 
 - Editor: `code --wait` (VS Code)
 - Credentials: `osxkeychain` (native Keychain)
 
-### Windows (`.gitconfig-windows`)
+### Windows (`gitconfig-windows`)
 
 - Editor: `code --wait` (VS Code)
 - `core.fscache = true` — Filesystem caching for large repos
 - `core.symlinks = true` — Native symbolic links support
 - Credentials: `manager` (Git Credential Manager)
 
-### Git Attributes (`.gitattributes`)
+### Git Attributes (`gitattributes`)
 
 - **Default**: `text=auto eol=lf` — Normalizes to LF on all platforms
 - **Windows scripts**: `*.bat`, `*.cmd` → CRLF
@@ -198,7 +195,7 @@ Version 7 moves the files to `assets/`. The exports, such as `@famiglio/git-conf
 - **Binary files**: Images, fonts, documents, audio/video, archives
 - **Lock files**: Marked `linguist-generated=true` for GitHub stats
 
-### Global Gitignore (`.gitignore`)
+### Ignore Patterns (`gitignore`)
 
 Comprehensive patterns covering:
 
@@ -214,7 +211,7 @@ Comprehensive patterns covering:
 
 ## Related Standards
 
-`.gitattributes` follows the rule [`same-line-endings`](https://github.com/famiglio/spellbook/tree/main/docs/standards/repository.md#same-line-endings) of the repository standard, and `.gitignore` the rule [`complete-gitignore`](https://github.com/famiglio/spellbook/tree/main/docs/standards/repository.md#complete-gitignore). Lock files stay in Git, as [`committed-lock-file`](https://github.com/famiglio/spellbook/tree/main/docs/standards/dependencies.md#committed-lock-file) says.
+`gitattributes` follows the rule [`same-line-endings`](https://github.com/famiglio/spellbook/tree/main/docs/standards/repository.md#same-line-endings) of the repository standard, and `gitignore` the rule [`complete-gitignore`](https://github.com/famiglio/spellbook/tree/main/docs/standards/repository.md#complete-gitignore). Lock files stay in Git, as [`committed-lock-file`](https://github.com/famiglio/spellbook/tree/main/docs/standards/dependencies.md#committed-lock-file) says.
 
 ## License
 

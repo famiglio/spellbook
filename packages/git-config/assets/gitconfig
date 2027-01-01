@@ -75,9 +75,8 @@ last=log -1 HEAD --stat
 # Display a colorized, abbreviated commit graph
 lg=log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
 
-# Platform-specific settings (.gitconfig-linux, .gitconfig-macos,
-# .gitconfig-windows) are selected at setup time and included from the
-# global config, not selected by repository location.
+# The editor and the credential helper depend on the system: see gitconfig-linux,
+# gitconfig-macos and gitconfig-windows.
 
 # Load untracked local overrides (e.g., user.name, user.email, signing keys)
 [include]

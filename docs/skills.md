@@ -12,7 +12,7 @@
 | `spellbook-configure-commitlint` | `@famiglio/commitlint-config` | Check Conventional Commits with workspace scopes, and write messages that pass. |
 | `spellbook-configure-czg`        | `@famiglio/cz-config`         | Set up and customize the czg commit prompt.                                     |
 | `spellbook-configure-editor`     | `@famiglio/ide-config`        | Add and update `.editorconfig` and the `.vscode/` settings and recommendations. |
-| `spellbook-configure-git`        | `@famiglio/git-config`        | Add and update the Git configuration, aliases, attributes and ignore patterns.  |
+| `spellbook-configure-git`        | `@famiglio/git-config`        | Read the reference Git files, and learn how to apply them by hand.              |
 | `spellbook-configure-typescript` | `@famiglio/typescript-config` | Choose a `tsconfig` preset, and write code that its strict options accept.      |
 | `spellbook-reuse-shared-spells`  | `@famiglio/shared-spells`     | Use the shared ignores, import groups, commit types and workspace discovery.    |
 

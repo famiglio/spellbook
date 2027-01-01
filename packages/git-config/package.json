@@ -2,7 +2,7 @@
   "name": "@famiglio/git-config",
   "version": "7.0.0",
   "private": false,
-  "description": "A shareable Git configuration with settings, aliases, attributes and ignore patterns",
+  "description": "Reference Git files to read and copy by hand: settings, aliases, attributes and ignore patterns",
   "keywords": [
     "git"
   ],
@@ -23,17 +23,16 @@
   },
   "type": "module",
   "exports": {
-    "./gitattributes": "./assets/.gitattributes",
-    "./gitconfig": "./assets/.gitconfig",
-    "./gitconfig-linux": "./assets/.gitconfig-linux",
-    "./gitconfig-macos": "./assets/.gitconfig-macos",
-    "./gitconfig-windows": "./assets/.gitconfig-windows",
-    "./gitignore": "./assets/.gitignore",
+    "./gitattributes": "./assets/gitattributes",
+    "./gitconfig": "./assets/gitconfig",
+    "./gitconfig-linux": "./assets/gitconfig-linux",
+    "./gitconfig-macos": "./assets/gitconfig-macos",
+    "./gitconfig-windows": "./assets/gitconfig-windows",
+    "./gitignore": "./assets/gitignore",
     "./package.json": "./package.json"
   },
   "files": [
     "assets/**",
-    "assets/.gitignore",
     "skills/**"
   ],
   "scripts": {

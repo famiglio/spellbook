@@ -1,5 +1,5 @@
 /**
- * @file Tests `.gitignore` with the real Git.
+ * @file Tests `gitignore` with the real Git.
  */
 
 import { readFileSync } from 'node:fs';
@@ -9,14 +9,14 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { ASSETS, createSandbox, type Sandbox } from './git.js';
 
-describe('.gitignore', () => {
+describe('gitignore', () => {
   let sandbox: Sandbox;
 
   beforeAll(() => {
     sandbox = createSandbox();
     sandbox.write(
       '.gitignore',
-      readFileSync(path.join(ASSETS, '.gitignore'), 'utf8'),
+      readFileSync(path.join(ASSETS, 'gitignore'), 'utf8'),
     );
   });
 
